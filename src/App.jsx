@@ -12,7 +12,7 @@ function Demo({ title }) {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/admin" element={<DashboardLayout user={ADMIN} counts={{ notifications: 4 }} />}>
           <Route index element={<Demo title="لوحة التحكم" />} />
