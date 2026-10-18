@@ -1,0 +1,168 @@
+/* =========================================================
+   صوت المواطن — الهوية البصرية الكاملة
+   المصدر: ملف «تصميم واجهات نظام الشكاوى البلدية — UI/UX»
+   ودليل الهوية البصرية. لا تُضاف قيم خارج هذا الملف.
+   ========================================================= */
+@import 'tailwindcss';
+
+/* ---------- الخط المعتمد: حيّاكم الله ---------- */
+@font-face { font-family: 'Hayyakum Allah'; src: url('./assets/fonts/HayyakumAllah-Light.ttf') format('truetype');   font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Hayyakum Allah'; src: url('./assets/fonts/HayyakumAllah-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Hayyakum Allah'; src: url('./assets/fonts/HayyakumAllah-Medium.ttf') format('truetype');  font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Hayyakum Allah'; src: url('./assets/fonts/HayyakumAllah-Bold.ttf') format('truetype');    font-weight: 700; font-style: normal; font-display: swap; }
+
+/* ألوان Tailwind الافتراضية مُلغاة حتى لا يُستخدم لون خارج الهوية */
+@theme {
+  --color-*: initial;
+
+  /* ---------- الخط ---------- */
+  /* المعتمد: «حيّاكم الله» — Light 300 · Regular 400 · Medium 500 · Bold 700 */
+  --font-sans: 'Hayyakum Allah', system-ui, sans-serif;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* ---------- الألوان المعتمدة (12) ---------- */
+  /* Forest — اللون الأساسي */
+  --color-forest-500: #428177; /* الأزرار والعناصر التفاعلية */
+  --color-forest-700: #054239; /* القائمة الجانبية والعناوين */
+  --color-forest-900: #002623; /* التذييل وخلفيات داكنة محدودة */
+  /* Golden Wheat — اللون المساعد */
+  --color-wheat-100: #edebe0; /* الخلفيات الهادئة */
+  --color-wheat-400: #b9a779; /* التفاصيل والعناصر المساعدة */
+  --color-wheat-600: #988561; /* العناصر الثانوية */
+  /* Deep Umber — لون الإبراز */
+  --color-umber-500: #6b1f2a; /* التنبيهات المهمة */
+  --color-umber-700: #4a151e; /* استخدام داكن محدود */
+  --color-umber-900: #260f14; /* استخدام داكن محدود */
+  /* Charcoal — المحايدة */
+  --color-white: #ffffff;
+  --color-ink-2: #3d3a3b; /* النصوص الثانوية */
+  --color-ink: #161616; /* النصوص الأساسية */
+
+  /* ---------- الألوان المشتقة للواجهة ---------- */
+  --color-page: #f6f5f0; /* خلفية الصفحات الداخلية */
+  --color-line: #e2dfd3; /* حدود البطاقات والفواصل */
+  --color-line-2: #eeece4; /* فواصل الصفوف، مسار شريط التقدم، شبكة الرسوم */
+  --color-field: #d6d2c4; /* حدود الحقول، المفتاح المغلق، أدوات الخريطة */
+  --color-check: #b5b09f; /* حد مربع الاختيار، إطار «مغلقة» */
+  --color-step: #cfcab8; /* دائرة الخطوة غير النشطة */
+  --color-placeholder: #8d887a; /* النص التلميحي، الخطوة غير النشطة */
+  --color-disabled: #e9e7df; /* خلفية الزر المعطّل */
+  --color-disabled-text: #9a9588; /* نص المعطّل */
+  --color-forest-50: #e5efed; /* تظليل أخضر: الصف المحدد، النجاح، حلقة التركيز */
+  --color-forest-100: #c5dbd7; /* حد رسالة النجاح، ضغط الزر الثانوي */
+  --color-wheat-50: #f5f2e8; /* تظليل ذهبي: رؤوس الجداول، رفع الملفات، المعلومة */
+  --color-wheat-200: #e3dcc6; /* حد رسالة المعلومة */
+  --color-wheat-800: #5f5236; /* نص رسالة المعلومة */
+  --color-umber-50: #f5e8ea; /* تظليل عنابي: الخطأ، «مرفوضة»، الأولوية العالية */
+  --color-umber-100: #e3c5ca; /* حد رسالة الخطأ */
+  --color-error-bg: #fdf8f8; /* خلفية حقل به خطأ */
+  --color-unread: #f7faf9; /* خلفية إشعار غير مقروء */
+  --color-side-active: rgba(66, 129, 119, 0.55); /* القائمة الجانبية — العنصر النشط (يظهر #27655b فوق #054239) */
+  --color-side-line: rgba(185, 167, 121, 0.35); /* القائمة الجانبية — الفواصل (يظهر #44654f فوق #054239) */
+  --color-side-text: #cfdcd9; /* القائمة الجانبية — النص */
+  --color-side-muted: #a9c0bb; /* القائمة الجانبية — نص خافت */
+  --color-footer-text: #b9cdc9; /* نص التذييل */
+  --color-hero-text: #cfe0dc; /* نص ثانوي في الواجهة الترحيبية */
+  --color-hero-text-2: #dbe7e4; /* نص اللوحة الجانبية لصفحة الدخول */
+  --color-img-1: #f1efe7; /* مكان الصورة — خط 1 */
+  --color-img-2: #e8e5da; /* مكان الصورة — خط 2 */
+  --color-img-border: #dcd8ca; /* مكان الصورة — حد */
+  --color-star-off: #ddd8c8; /* نجمة التقييم الفارغة */
+  --color-hero-ring: rgba(185, 167, 121, 0.18); /* الدائرة الزخرفية في الواجهة الترحيبية — حد 24px */
+  --color-auth-ring: rgba(185, 167, 121, 0.2); /* الدائرة الزخرفية في لوحة صفحة الدخول — حد 22px */
+  --color-logo-bg: rgba(255, 255, 255, 0.6); /* خلفية مكان الشعار */
+
+  /* ---------- حالات الشكوى السبع ---------- */
+  --color-st-received-bg: #ecebe6;   --color-st-received-text: #3d3a3b;
+  --color-st-review-bg: #f3eedf;     --color-st-review-text: #7a6a45;
+  --color-st-assigned-bg: #e5efed;   --color-st-assigned-text: #054239;
+  --color-st-progress-bg: #428177;   --color-st-progress-text: #ffffff;
+  --color-st-resolved-bg: #054239;   --color-st-resolved-text: #ffffff;
+  --color-st-closed-bg: #ffffff;     --color-st-closed-text: #3d3a3b; --color-st-closed-border: #b5b09f;
+  --color-st-rejected-bg: #f5e8ea;   --color-st-rejected-text: #6b1f2a;
+
+  /* ---------- علامات الخريطة ---------- */
+  --color-pin-received: #8d887a;
+  --color-pin-review: #b9a779;
+  --color-pin-assigned: #7aa79f;
+  --color-pin-progress: #428177;
+  --color-pin-resolved: #054239;
+  --color-pin-rejected: #6b1f2a;
+  --color-map-ground: #ece9df;
+  --color-map-building: #fbfaf6;
+  --color-map-building-line: #e3dfd2;
+  --color-map-park: #d6e6df;
+  --color-map-water: #cde0db;
+  --color-map-label: #a59f8c;
+  --color-map-park-label: #5f8f84; /* اسم الحديقة على الخريطة */
+
+  /* ---------- الرسوم البيانية (بالترتيب) ---------- */
+  --color-chart-1: #054239;
+  --color-chart-2: #428177;
+  --color-chart-3: #b9a779;
+  --color-chart-4: #988561;
+  --color-chart-5: #3d3a3b;
+  --color-chart-6: #d9d3bf;
+  --color-chart-7: #6b1f2a; /* للمرفوض والتنبيه فقط */
+
+  /* ---------- أحجام الخطوط (حجم / ارتفاع السطر) ---------- */
+  --text-display: 32px;   --text-display--line-height: 44px; /* عنوان الواجهة الترحيبية — Bold */
+  --text-h1: 24px;        --text-h1--line-height: 34px;      /* عنوان الصفحة — Bold */
+  --text-h2: 22px;        --text-h2--line-height: 30px;      /* عنوان بطاقة الدخول والنافذة — Bold */
+  --text-stat: 24px;      --text-stat--line-height: 32px;    /* رقم الإحصائية — Bold */
+  --text-h3: 18px;        --text-h3--line-height: 28px;      /* عنوان قسم — Bold */
+  --text-h4: 15px;        --text-h4--line-height: 22px;      /* عنوان البطاقة — Bold */
+  --text-body-lg: 15px;   --text-body-lg--line-height: 26px; /* نص أساسي كبير — Regular */
+  --text-body: 14px;      --text-body--line-height: 22px;    /* نص أساسي، الحقول، القائمة — Regular */
+  --text-btn: 14px;       --text-btn--line-height: 20px;     /* الأزرار — Medium */
+  --text-table: 13px;     --text-table--line-height: 20px;   /* الجداول — Regular / الرأس Medium */
+  --text-label: 12px;     --text-label--line-height: 18px;   /* تسمية الحقل، رسائل الحقل، التواريخ */
+  --text-badge: 12px;     --text-badge--line-height: 16px;   /* الشارات — Medium */
+  --text-caption: 11px;   --text-caption--line-height: 16px; /* أصغر نص مسموح — Medium */
+
+  /* ---------- الحواف ---------- */
+  --radius-check: 4px;    /* مربع الاختيار */
+  --radius-tag: 6px;      /* علامة «متأخرة»، الأولوية، الترقيم */
+  --radius-btn: 10px;     /* الأزرار، الحقول، عناصر القائمة */
+  --radius-icon: 12px;    /* مربع أيقونة الإحصائية، الخريطة، الرسائل */
+  --radius-card: 14px;    /* البطاقات */
+  --radius-modal: 20px;   /* بطاقة الدخول، النوافذ، الواجهة الترحيبية */
+
+  /* ---------- الظلال (فقط هذه) ---------- */
+  --shadow-auth: 0 4px 18px rgba(5, 66, 57, 0.06);
+  --shadow-modal: 0 8px 28px rgba(0, 38, 35, 0.22);
+  --shadow-focus: 0 0 0 3px #e5efed;
+  --shadow-focus-error: 0 0 0 3px #f5e8ea;
+}
+
+/* ---------- أبعاد ثابتة للتخطيط والعناصر ---------- */
+:root {
+  --sidebar-w: 240px;        /* القائمة الجانبية — حاسوب */
+  --sidebar-w-tablet: 72px;  /* القائمة الجانبية — لوحي */
+  --header-h: 64px;          /* الشريط العلوي وشريط التنقل العام */
+  --footer-h: 56px;          /* التذييل العام */
+  --bottomnav-h: 64px;       /* القائمة السفلية — هاتف */
+  --card-pad: 16px;
+  --btn-h-lg: 44px;
+  --btn-h: 40px;
+  --btn-h-sm: 32px;
+  --input-h: 40px;
+  --textarea-min-h: 96px;
+  --table-head-h: 40px;
+  --table-row-h: 48px;
+  --tab-h: 40px;
+  --modal-w: 420px;
+  --auth-card-w: 420px;
+  --stat-icon: 42px;
+  --map-h-sm: 220px;
+  --map-h-md: 280px;
+  --map-h-lg: 560px;
+}
+
+html,
+body {
+  @apply bg-page text-ink font-sans text-body;
+}

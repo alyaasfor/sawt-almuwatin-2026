@@ -1,0 +1,46 @@
+// T3 — Sidebar menus per role · Alia
+
+import {
+  Bell,
+  Building2,
+  ChartColumn,
+  CircleUserRound,
+  History,
+  LayoutGrid,
+  List,
+  MapPin,
+  Plus,
+  Users,
+} from 'lucide-react'
+
+export const PORTAL_NAMES = {
+  citizen: 'بوابة المواطن',
+  officer: 'بوابة المسؤول المختص',
+  admin: 'بوابة مدير النظام',
+}
+
+export const MENUS = {
+  citizen: [
+    { to: '/citizen', label: 'لوحة التحكم', icon: LayoutGrid, end: true },
+    { to: '/citizen/new', label: 'تقديم شكوى', icon: Plus },
+    { to: '/citizen/complaints', label: 'شكاواي', icon: List },
+    { to: '/citizen/notifications', label: 'الإشعارات', icon: Bell, countKey: 'notifications' },
+    { to: '/citizen/profile', label: 'الملف الشخصي', icon: CircleUserRound },
+  ],
+  officer: [
+    { to: '/officer', label: 'لوحة التحكم', icon: LayoutGrid, end: true },
+    { to: '/officer/complaints', label: 'الشكاوى المسندة إليّ', icon: List },
+    { to: '/officer/notifications', label: 'الإشعارات', icon: Bell, countKey: 'notifications' },
+    { to: '/officer/profile', label: 'الملف الشخصي', icon: CircleUserRound },
+  ],
+  admin: [
+    { to: '/admin', label: 'لوحة التحكم', icon: LayoutGrid, end: true },
+    { to: '/admin/complaints', label: 'إدارة الشكاوى', icon: List },
+    { to: '/admin/map', label: 'خريطة الشكاوى', icon: MapPin },
+    { to: '/admin/reports', label: 'الإحصائيات والتقارير', icon: ChartColumn },
+    { to: '/admin/departments', label: 'الأقسام والمسؤولون', icon: Building2 },
+    { to: '/admin/users', label: 'المستخدمون والموظفون', icon: Users },
+    { to: '/admin/audit-log', label: 'سجل التغييرات', icon: History },
+    { to: '/admin/notifications', label: 'الإشعارات', icon: Bell, countKey: 'notifications' },
+  ],
+}
