@@ -39,6 +39,7 @@ const ROLES = {
 
 // Late text by number of days
 function lateText(days) {
+  if (!days || days < 1) return 'متأخرة'
   if (days === 1) return 'متأخرة يومًا'
   if (days === 2) return 'متأخرة يومين'
   if (days <= 10) return `متأخرة ${days} أيام`

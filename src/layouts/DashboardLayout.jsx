@@ -10,24 +10,25 @@ export default function DashboardLayout({ user, counts = {}, onLogout }) {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const openDrawer = () => setDrawerOpen(true)
   const closeDrawer = () => setDrawerOpen(false)
+  const sidebarProps = { user, counts, onLogout }
 
   return (
     <div className="flex h-dvh bg-page">
       <div className="hidden md:block">
-        <Sidebar user={user} counts={counts} onLogout={onLogout} />
+        <Sidebar {...sidebarProps} />
       </div>
 
       {drawerOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
           <button type="button" onClick={closeDrawer} className="absolute inset-0 bg-forest-900/40" aria-label="إغلاق" />
           <div className="absolute inset-y-0 start-0">
-            <Sidebar user={user} counts={counts} drawer onNavigate={closeDrawer} onLogout={onLogout} />
+            <Sidebar {...sidebarProps} drawer onNavigate={closeDrawer} />
           </div>
         </div>
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Topbar user={user} notifications={counts.notifications} onMenuClick={openDrawer} />
+        <Topbar user={user} counts={counts} onMenuClick={openDrawer} />
 
         <main className="flex flex-1 flex-col gap-3 overflow-y-auto p-4 md:gap-4 md:p-6">
           <Outlet />

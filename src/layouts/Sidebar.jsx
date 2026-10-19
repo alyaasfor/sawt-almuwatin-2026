@@ -7,24 +7,26 @@ import Avatar from '../components/Avatar'
 
 // Hidden on tablet (icons only) unless the sidebar is opened as a drawer
 const COMPACT_HIDE = 'md:max-lg:hidden'
+const ROW = 'flex h-10 items-center gap-2.5 rounded-btn px-3 text-body whitespace-nowrap md:max-lg:justify-center [&>svg]:shrink-0'
+const ICON_PROPS = { size: 18 }
 
 // Logo and system name
-function Brand({ role, compact }) {
+function Brand({ role, compactHide }) {
   return (
     <div className="mb-2 flex items-center gap-2 border-b border-side-line pb-3">
       <span className="flex h-9 w-10 shrink-0 items-center justify-center rounded-btn border-[1.5px] border-dashed border-wheat-400 text-caption text-wheat-400">
         شعار
       </span>
-      <div className={compact}>
-        <b className="block text-body font-bold whitespace-nowrap text-white">نظام الشكاوى البلدية</b>
-        <small className="text-label whitespace-nowrap text-wheat-400">{PORTAL_NAMES[role]}</small>
+      <div className={`whitespace-nowrap ${compactHide}`}>
+        <b className="block text-body font-bold text-white">نظام الشكاوى البلدية</b>
+        <small className="text-label text-wheat-400">{PORTAL_NAMES[role]}</small>
       </div>
     </div>
   )
 }
 
 // Single menu link
-function MenuItem({ item, count, compact, onNavigate }) {
+function MenuItem({ item, count, compactHide, onNavigate }) {
   const Icon = item.icon
 
   return (
@@ -33,17 +35,17 @@ function MenuItem({ item, count, compact, onNavigate }) {
       end={item.end}
       onClick={onNavigate}
       className={({ isActive }) =>
-        `relative flex h-10 items-center gap-2.5 rounded-btn px-3 text-body whitespace-nowrap md:max-lg:justify-center ${
+        `relative ${ROW} ${
           isActive
             ? 'bg-side-active font-medium text-white before:absolute before:inset-y-1.5 before:-start-3 before:w-0.75 before:rounded-full before:bg-wheat-400'
             : 'text-side-text hover:bg-side-active/50'
         }`
       }
     >
-      <Icon size={18} strokeWidth={1.5} className="shrink-0 text-wheat-400" />
-      <span className={compact}>{item.label}</span>
+      <Icon {...ICON_PROPS} className="text-wheat-400" />
+      <span className={compactHide}>{item.label}</span>
       {count > 0 && (
-        <span className={`ms-auto flex h-4.5 items-center rounded-full bg-wheat-400 px-1.5 text-caption font-bold text-forest-900 ${compact}`}>
+        <span className={`ms-auto flex h-4.5 items-center rounded-full bg-wheat-400 px-1.5 text-caption font-bold text-forest-900 ${compactHide}`}>
           {count}
         </span>
       )}
@@ -52,12 +54,12 @@ function MenuItem({ item, count, compact, onNavigate }) {
 }
 
 // User card at the bottom
-function UserCard({ user, compact }) {
+function UserCard({ user, compactHide }) {
   return (
     <div className="mt-2 flex items-center gap-2 border-t border-side-line pt-3 md:max-lg:justify-center">
-      <Avatar name={user.name} className="bg-forest-500 text-white" />
-      <div className={`min-w-0 ${compact}`}>
-        <b className="block truncate text-[13px] font-medium text-white">{user.name}</b>
+      <Avatar name={user.name} colors="bg-forest-500 text-white" />
+      <div className={`min-w-0 ${compactHide}`}>
+        <b className="block truncate text-table font-medium text-white">{user.name}</b>
         <small className="block truncate text-label text-side-muted">{user.subtitle}</small>
       </div>
     </div>
@@ -65,28 +67,24 @@ function UserCard({ user, compact }) {
 }
 
 export default function Sidebar({ user, counts = {}, drawer = false, onNavigate, onLogout }) {
-  const compact = drawer ? '' : COMPACT_HIDE
+  const compactHide = drawer ? '' : COMPACT_HIDE
 
   return (
     <aside className="flex h-full w-60 flex-col bg-forest-700 px-3 py-4 md:max-lg:w-18">
-      <Brand role={user.role} compact={compact} />
+      <Brand role={user.role} compactHide={compactHide} />
 
       <nav className="flex flex-col gap-0.5">
         {MENUS[user.role].map((item) => (
-          <MenuItem key={item.to} item={item} count={counts[item.countKey]} compact={compact} onNavigate={onNavigate} />
+          <MenuItem key={item.to} item={item} count={counts[item.countKey]} compactHide={compactHide} onNavigate={onNavigate} />
         ))}
       </nav>
 
-      <button
-        type="button"
-        onClick={onLogout}
-        className="mt-auto flex h-10 items-center gap-2.5 rounded-btn px-3 text-body text-side-muted hover:text-white md:max-lg:justify-center"
-      >
-        <LogOut size={18} strokeWidth={1.5} className="shrink-0" />
-        <span className={compact}>تسجيل الخروج</span>
+      <button type="button" onClick={onLogout} className={`mt-auto ${ROW} text-side-muted hover:text-white`}>
+        <LogOut {...ICON_PROPS} />
+        <span className={compactHide}>تسجيل الخروج</span>
       </button>
 
-      <UserCard user={user} compact={compact} />
+      <UserCard user={user} compactHide={compactHide} />
     </aside>
   )
 }
