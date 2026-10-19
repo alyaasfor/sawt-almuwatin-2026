@@ -1,8 +1,9 @@
 // T3 — Topbar · Alia
 
-import { Bell, Menu, Search } from 'lucide-react'
+import { Bell, Menu } from 'lucide-react'
 import { RoleBadge } from '../components/Badges'
 import Avatar from '../components/Avatar'
+import SearchBox from '../components/SearchBox'
 
 // Bell icon with unread counter
 function NotificationBell({ count }) {
@@ -25,15 +26,7 @@ export default function Topbar({ user, counts = {}, onMenuClick }) {
         <Menu size={24} />
       </button>
 
-      <label className="flex h-9 flex-1 items-center gap-2 rounded-btn border border-line px-3 md:max-w-[42%]">
-        <Search size={16} className="shrink-0 text-placeholder" />
-        <input
-          type="search"
-          aria-label="بحث"
-          placeholder="بحث برقم الشكوى أو العنوان…"
-          className="w-full bg-transparent text-table text-ink outline-none placeholder:font-light placeholder:text-placeholder"
-        />
-      </label>
+      <SearchBox placeholder="بحث برقم الشكوى أو العنوان…" className="flex-1 md:max-w-[42%]" />
 
       <div className="flex items-center gap-4">
         <span className="hidden md:inline-flex">

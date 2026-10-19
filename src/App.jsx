@@ -8,6 +8,7 @@ import PageHeader from './layouts/PageHeader'
 import Tabs from './components/Tabs'
 import Pagination from './components/Pagination'
 import StatCard from './components/StatCard'
+import SearchFilters from './components/SearchFilters'
 import { MENUS } from './constants/navigation'
 
 // Demo users — replaced by real login data later
@@ -32,10 +33,26 @@ const DEMO_STATS = [
   { icon: CircleAlert, value: 2, label: 'متأخرة عن المهلة', hint: 'تحتاج إجراءً', tone: 'warning' },
 ]
 
+// Temporary — to test SearchFilters
+const DEMO_FILTERS = [
+  { name: 'type', label: 'النوع', options: [{ value: 'all', label: 'الكل' }, { value: 'roads', label: 'الطرق' }, { value: 'lighting', label: 'الإنارة' }] },
+  { name: 'status', label: 'الحالة', options: [{ value: 'all', label: 'الكل' }, { value: 'in_progress', label: 'قيد المعالجة' }] },
+  { name: 'period', options: [{ value: '3m', label: 'آخر 3 أشهر' }, { value: '30d', label: 'آخر 30 يومًا' }] },
+]
+const EMPTY_FILTERS = { type: 'all', status: 'all', period: '3m' }
+
 // Placeholder page — replaced by real pages later
 function Demo({ title }) {
   const [status, setStatus] = useState('all')
   const [page, setPage] = useState(1)
+  const [search, setSearch] = useState('')
+  const [filters, setFilters] = useState(EMPTY_FILTERS)
+
+  const changeFilter = (name, value) => setFilters({ ...filters, [name]: value })
+  const clearFilters = () => {
+    setSearch('')
+    setFilters(EMPTY_FILTERS)
+  }
 
   return (
     <>
@@ -45,6 +62,15 @@ function Demo({ title }) {
           <StatCard key={stat.label} {...stat} />
         ))}
       </div>
+      <SearchFilters
+        search={search}
+        onSearch={setSearch}
+        placeholder="ابحث برقم الشكوى أو العنوان…"
+        filters={DEMO_FILTERS}
+        values={filters}
+        onChange={changeFilter}
+        onClear={clearFilters}
+      />
       <Tabs tabs={DEMO_TABS} value={status} onChange={setStatus} />
       <Pagination page={page} total={12} onChange={setPage} />
     </>
