@@ -2,9 +2,12 @@
 
 import { useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { Check, CircleAlert, Inbox, RefreshCw } from 'lucide-react'
 import DashboardLayout from './layouts/DashboardLayout'
 import PageHeader from './layouts/PageHeader'
 import Tabs from './components/Tabs'
+import Pagination from './components/Pagination'
+import StatCard from './components/StatCard'
 import { MENUS } from './constants/navigation'
 
 // Demo users — replaced by real login data later
@@ -21,14 +24,29 @@ const DEMO_TABS = [
   { value: 'resolved', label: 'تم الحل', count: 7 },
 ]
 
+// Temporary — to test StatCard
+const DEMO_STATS = [
+  { icon: Inbox, value: 5, label: 'شكاوى جديدة مسندة', hint: 'بانتظار البدء' },
+  { icon: RefreshCw, value: 7, label: 'قيد المعالجة' },
+  { icon: Check, value: 23, label: 'تم حلها هذا الشهر' },
+  { icon: CircleAlert, value: 2, label: 'متأخرة عن المهلة', hint: 'تحتاج إجراءً', tone: 'warning' },
+]
+
 // Placeholder page — replaced by real pages later
 function Demo({ title }) {
   const [status, setStatus] = useState('all')
+  const [page, setPage] = useState(1)
 
   return (
     <>
       <PageHeader title={title} subtitle="صفحة تجريبية داخل القالب" />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {DEMO_STATS.map((stat) => (
+          <StatCard key={stat.label} {...stat} />
+        ))}
+      </div>
       <Tabs tabs={DEMO_TABS} value={status} onChange={setStatus} />
+      <Pagination page={page} total={12} onChange={setPage} />
     </>
   )
 }
