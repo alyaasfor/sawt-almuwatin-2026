@@ -1,107 +1,159 @@
 // App entry — routes (demo pages for now) · Alia
 
-import { useState } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import { Check, CircleAlert, Inbox, RefreshCw } from 'lucide-react'
-import DashboardLayout from './layouts/DashboardLayout'
-import PageHeader from './layouts/PageHeader'
-import Tabs from './components/Tabs'
-import Pagination from './components/Pagination'
-import StatCard from './components/StatCard'
-import SearchFilters from './components/SearchFilters'
-import Card from './components/Card'
-import BarChart from './components/charts/BarChart'
-import DonutChart from './components/charts/DonutChart'
-import LineChart from './components/charts/LineChart'
-import HBarList from './components/charts/HBarList'
-import { MENUS } from './constants/navigation'
+import { useState } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Check, CircleAlert, Inbox, RefreshCw } from "lucide-react";
+import DashboardLayout from "./layouts/DashboardLayout";
+import PageHeader from "./layouts/PageHeader";
+import Tabs from "./components/Tabs";
+import Pagination from "./components/Pagination";
+import StatCard from "./components/StatCard";
+import SearchFilters from "./components/SearchFilters";
+import Card from "./components/Card";
+import BarChart from "./components/charts/BarChart";
+import DonutChart from "./components/charts/DonutChart";
+import LineChart from "./components/charts/LineChart";
+import HBarList from "./components/charts/HBarList";
+import Timeline from "./components/Timeline";
+import { MENUS } from "./constants/navigation";
 
 // Demo users — replaced by real login data later
 const DEMO_USERS = [
-  { name: 'أ. سارة الحربي', subtitle: 'مدير النظام', role: 'admin', notifications: 0 },
-  { name: 'محمد الشمري', subtitle: 'مواطن', role: 'citizen', notifications: 4 },
-  { name: 'م. خالد العتيبي', subtitle: 'قسم الطرق والحفريات', role: 'officer', notifications: 9 },
-]
+  {
+    name: "أ. سارة الحربي",
+    subtitle: "مدير النظام",
+    role: "admin",
+    notifications: 0,
+  },
+  { name: "محمد الشمري", subtitle: "مواطن", role: "citizen", notifications: 4 },
+  {
+    name: "م. خالد العتيبي",
+    subtitle: "قسم الطرق والحفريات",
+    role: "officer",
+    notifications: 9,
+  },
+];
 
 // Temporary — to test Tabs
 const DEMO_TABS = [
-  { value: 'all', label: 'الكل', count: 12 },
-  { value: 'in_progress', label: 'قيد المعالجة', count: 3 },
-  { value: 'resolved', label: 'تم الحل', count: 7 },
-]
+  { value: "all", label: "الكل", count: 12 },
+  { value: "in_progress", label: "قيد المعالجة", count: 3 },
+  { value: "resolved", label: "تم الحل", count: 7 },
+];
 
 // Temporary — to test StatCard
 const DEMO_STATS = [
-  { icon: Inbox, value: 5, label: 'شكاوى جديدة مسندة', hint: 'بانتظار البدء' },
-  { icon: RefreshCw, value: 7, label: 'قيد المعالجة' },
-  { icon: Check, value: 23, label: 'تم حلها هذا الشهر' },
-  { icon: CircleAlert, value: 2, label: 'متأخرة عن المهلة', hint: 'تحتاج إجراءً', tone: 'warning' },
-]
+  { icon: Inbox, value: 5, label: "شكاوى جديدة مسندة", hint: "بانتظار البدء" },
+  { icon: RefreshCw, value: 7, label: "قيد المعالجة" },
+  { icon: Check, value: 23, label: "تم حلها هذا الشهر" },
+  {
+    icon: CircleAlert,
+    value: 2,
+    label: "متأخرة عن المهلة",
+    hint: "تحتاج إجراءً",
+    tone: "warning",
+  },
+];
 
 // Temporary — to test SearchFilters
 const DEMO_FILTERS = [
-  { name: 'type', label: 'النوع', options: [{ value: 'all', label: 'الكل' }, { value: 'roads', label: 'الطرق' }, { value: 'lighting', label: 'الإنارة' }] },
-  { name: 'status', label: 'الحالة', options: [{ value: 'all', label: 'الكل' }, { value: 'in_progress', label: 'قيد المعالجة' }] },
-  { name: 'period', options: [{ value: '3m', label: 'آخر 3 أشهر' }, { value: '30d', label: 'آخر 30 يومًا' }] },
-]
-const EMPTY_FILTERS = { type: 'all', status: 'all', period: '3m' }
+  {
+    name: "type",
+    label: "النوع",
+    options: [
+      { value: "all", label: "الكل" },
+      { value: "roads", label: "الطرق" },
+      { value: "lighting", label: "الإنارة" },
+    ],
+  },
+  {
+    name: "status",
+    label: "الحالة",
+    options: [
+      { value: "all", label: "الكل" },
+      { value: "in_progress", label: "قيد المعالجة" },
+    ],
+  },
+  {
+    name: "period",
+    options: [
+      { value: "3m", label: "آخر 3 أشهر" },
+      { value: "30d", label: "آخر 30 يومًا" },
+    ],
+  },
+];
+const EMPTY_FILTERS = { type: "all", status: "all", period: "3m" };
 
 // Temporary — to test BarChart
 const DEMO_BARS = [
-  { label: 'الطرق', value: 42 },
-  { label: 'النظافة', value: 36 },
-  { label: 'الإنارة', value: 27 },
-  { label: 'المياه', value: 22 },
-  { label: 'الحدائق', value: 15 },
-  { label: 'البناء', value: 11 },
-]
+  { label: "الطرق", value: 42 },
+  { label: "النظافة", value: 36 },
+  { label: "الإنارة", value: 27 },
+  { label: "المياه", value: 22 },
+  { label: "الحدائق", value: 15 },
+  { label: "البناء", value: 11 },
+];
 
 // Temporary — to test DonutChart
 const DEMO_DONUT = [
-  { label: 'تم الاستلام', value: 51 },
-  { label: 'قيد المراجعة', value: 77 },
-  { label: 'محوّلة', value: 115 },
-  { label: 'قيد المعالجة', value: 180 },
-  { label: 'تم الحل', value: 603 },
-  { label: 'مغلقة', value: 218 },
-  { label: 'مرفوضة', value: 40 },
-]
+  { label: "تم الاستلام", value: 51 },
+  { label: "قيد المراجعة", value: 77 },
+  { label: "محوّلة", value: 115 },
+  { label: "قيد المعالجة", value: 180 },
+  { label: "تم الحل", value: 603 },
+  { label: "مغلقة", value: 218 },
+  { label: "مرفوضة", value: 40 },
+];
 
 // Temporary — to test LineChart
 const DEMO_LINES = [
-  { label: 'يوليو', incoming: 210, resolved: 150 },
-  { label: 'أغسطس', incoming: 230, resolved: 170 },
-  { label: 'سبتمبر', incoming: 220, resolved: 200 },
-  { label: 'أكتوبر', incoming: 300, resolved: 190 },
-  { label: 'نوفمبر', incoming: 280, resolved: 230 },
-  { label: 'ديسمبر', incoming: 320, resolved: 210 },
-]
+  { label: "يوليو", incoming: 210, resolved: 150 },
+  { label: "أغسطس", incoming: 230, resolved: 170 },
+  { label: "سبتمبر", incoming: 220, resolved: 200 },
+  { label: "أكتوبر", incoming: 300, resolved: 190 },
+  { label: "نوفمبر", incoming: 280, resolved: 230 },
+  { label: "ديسمبر", incoming: 320, resolved: 210 },
+];
 const DEMO_SERIES = [
-  { key: 'incoming', label: 'الواردة' },
-  { key: 'resolved', label: 'المحلولة' },
-]
+  { key: "incoming", label: "الواردة" },
+  { key: "resolved", label: "المحلولة" },
+];
 
 // Temporary — to test HBarList
 const DEMO_HBARS = [
-  { label: 'الطرق والحفريات', value: 3.4 },
-  { label: 'الإنارة', value: 2.1 },
-  { label: 'النظافة', value: 1.6 },
-  { label: 'المياه والصرف', value: 4.8 },
-  { label: 'الحدائق', value: 3.9 },
-]
+  { label: "الطرق والحفريات", value: 3.4 },
+  { label: "الإنارة", value: 2.1 },
+  { label: "النظافة", value: 1.6 },
+  { label: "المياه والصرف", value: 4.8 },
+  { label: "الحدائق", value: 3.9 },
+];
+
+// Temporary — to test Timeline
+const DEMO_TIMELINE = [
+  {
+    title: "بدأت المعالجة",
+    time: "15/10 — 09:20 ص",
+    actor: "قسم الطرق",
+    note: "تم تحديد موعد الردم والسفلتة يوم الأحد.",
+  },
+  { title: "تم التحويل إلى المختص", time: "14/10 — 01:05 م", actor: "الإدارة" },
+  { title: "قيد المراجعة", time: "14/10 — 11:30 ص" },
+  { title: "تم الاستلام", time: "14/10 — 10:12 ص" },
+];
 
 // Placeholder page — replaced by real pages later
 function Demo({ title }) {
-  const [status, setStatus] = useState('all')
-  const [page, setPage] = useState(1)
-  const [search, setSearch] = useState('')
-  const [filters, setFilters] = useState(EMPTY_FILTERS)
+  const [status, setStatus] = useState("all");
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
 
-  const changeFilter = (name, value) => setFilters({ ...filters, [name]: value })
+  const changeFilter = (name, value) =>
+    setFilters({ ...filters, [name]: value });
   const clearFilters = () => {
-    setSearch('')
-    setFilters(EMPTY_FILTERS)
-  }
+    setSearch("");
+    setFilters(EMPTY_FILTERS);
+  };
 
   return (
     <>
@@ -135,9 +187,12 @@ function Demo({ title }) {
         <Card title="متوسط زمن الحل حسب القسم (يوم)">
           <HBarList data={DEMO_HBARS} />
         </Card>
+        <Card title="سجل التحديثات">
+          <Timeline items={DEMO_TIMELINE} />
+        </Card>
       </div>
     </>
-  )
+  );
 }
 
 export default function App() {
@@ -148,7 +203,12 @@ export default function App() {
           <Route
             key={user.role}
             path={`/${user.role}`}
-            element={<DashboardLayout user={user} counts={{ notifications: user.notifications }} />}
+            element={
+              <DashboardLayout
+                user={user}
+                counts={{ notifications: user.notifications }}
+              />
+            }
           >
             {MENUS[user.role].map(({ to, label }) => (
               <Route key={to} path={to} element={<Demo title={label} />} />
@@ -158,5 +218,5 @@ export default function App() {
         <Route path="*" element={<Navigate to="/admin" />} />
       </Routes>
     </BrowserRouter>
-  )
+  );
 }
