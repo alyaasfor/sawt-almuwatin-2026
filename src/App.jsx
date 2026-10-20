@@ -12,6 +12,8 @@ import SearchFilters from './components/SearchFilters'
 import Card from './components/Card'
 import BarChart from './components/charts/BarChart'
 import DonutChart from './components/charts/DonutChart'
+import LineChart from './components/charts/LineChart'
+import HBarList from './components/charts/HBarList'
 import { MENUS } from './constants/navigation'
 
 // Demo users — replaced by real login data later
@@ -65,6 +67,29 @@ const DEMO_DONUT = [
   { label: 'مرفوضة', value: 40 },
 ]
 
+// Temporary — to test LineChart
+const DEMO_LINES = [
+  { label: 'يوليو', incoming: 210, resolved: 150 },
+  { label: 'أغسطس', incoming: 230, resolved: 170 },
+  { label: 'سبتمبر', incoming: 220, resolved: 200 },
+  { label: 'أكتوبر', incoming: 300, resolved: 190 },
+  { label: 'نوفمبر', incoming: 280, resolved: 230 },
+  { label: 'ديسمبر', incoming: 320, resolved: 210 },
+]
+const DEMO_SERIES = [
+  { key: 'incoming', label: 'الواردة' },
+  { key: 'resolved', label: 'المحلولة' },
+]
+
+// Temporary — to test HBarList
+const DEMO_HBARS = [
+  { label: 'الطرق والحفريات', value: 3.4 },
+  { label: 'الإنارة', value: 2.1 },
+  { label: 'النظافة', value: 1.6 },
+  { label: 'المياه والصرف', value: 4.8 },
+  { label: 'الحدائق', value: 3.9 },
+]
+
 // Placeholder page — replaced by real pages later
 function Demo({ title }) {
   const [status, setStatus] = useState('all')
@@ -103,6 +128,12 @@ function Demo({ title }) {
         </Card>
         <Card title="الشكاوى حسب القسم">
           <BarChart data={DEMO_BARS} />
+        </Card>
+        <Card title="الواردة مقابل المحلولة">
+          <LineChart data={DEMO_LINES} series={DEMO_SERIES} />
+        </Card>
+        <Card title="متوسط زمن الحل حسب القسم (يوم)">
+          <HBarList data={DEMO_HBARS} />
         </Card>
       </div>
     </>
