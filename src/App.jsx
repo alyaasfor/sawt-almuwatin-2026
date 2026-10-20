@@ -9,6 +9,9 @@ import Tabs from './components/Tabs'
 import Pagination from './components/Pagination'
 import StatCard from './components/StatCard'
 import SearchFilters from './components/SearchFilters'
+import Card from './components/Card'
+import BarChart from './components/charts/BarChart'
+import DonutChart from './components/charts/DonutChart'
 import { MENUS } from './constants/navigation'
 
 // Demo users — replaced by real login data later
@@ -40,6 +43,27 @@ const DEMO_FILTERS = [
   { name: 'period', options: [{ value: '3m', label: 'آخر 3 أشهر' }, { value: '30d', label: 'آخر 30 يومًا' }] },
 ]
 const EMPTY_FILTERS = { type: 'all', status: 'all', period: '3m' }
+
+// Temporary — to test BarChart
+const DEMO_BARS = [
+  { label: 'الطرق', value: 42 },
+  { label: 'النظافة', value: 36 },
+  { label: 'الإنارة', value: 27 },
+  { label: 'المياه', value: 22 },
+  { label: 'الحدائق', value: 15 },
+  { label: 'البناء', value: 11 },
+]
+
+// Temporary — to test DonutChart
+const DEMO_DONUT = [
+  { label: 'تم الاستلام', value: 51 },
+  { label: 'قيد المراجعة', value: 77 },
+  { label: 'محوّلة', value: 115 },
+  { label: 'قيد المعالجة', value: 180 },
+  { label: 'تم الحل', value: 603 },
+  { label: 'مغلقة', value: 218 },
+  { label: 'مرفوضة', value: 40 },
+]
 
 // Placeholder page — replaced by real pages later
 function Demo({ title }) {
@@ -73,6 +97,14 @@ function Demo({ title }) {
       />
       <Tabs tabs={DEMO_TABS} value={status} onChange={setStatus} />
       <Pagination page={page} total={12} onChange={setPage} />
+      <div className="grid gap-3 md:gap-4 lg:grid-cols-2">
+        <Card title="الشكاوى حسب الحالة">
+          <DonutChart data={DEMO_DONUT} />
+        </Card>
+        <Card title="الشكاوى حسب القسم">
+          <BarChart data={DEMO_BARS} />
+        </Card>
+      </div>
     </>
   )
 }

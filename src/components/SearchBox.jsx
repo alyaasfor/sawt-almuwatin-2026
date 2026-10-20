@@ -1,5 +1,4 @@
-// Shared search input (Topbar and SearchFilters) · Alia
-
+// T3 / K16 — Search box (shared) · Alia
 import { Search } from 'lucide-react'
 
 // Shared field look: search box and dropdowns
