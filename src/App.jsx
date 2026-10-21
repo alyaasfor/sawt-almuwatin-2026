@@ -12,6 +12,7 @@ import StatCard from './components/StatCard'
 import SearchFilters from './components/SearchFilters'
 import Card from './components/Card'
 import Button from './components/Button'
+import TextField from './components/TextField'
 import Timeline from './components/Timeline'
 import BarChart from './components/charts/BarChart'
 import DonutChart from './components/charts/DonutChart'
@@ -47,6 +48,16 @@ const DEMO_BUTTONS = [
   { label: 'معطّل', disabled: true },
   { label: 'كبير', size: 'lg' },
   { label: 'صغير', size: 'sm' },
+]
+
+const DEMO_FIELDS = [
+  { label: 'الاسم الكامل', required: true, placeholder: 'اكتب هنا…' },
+  { label: 'الحي', required: true, as: 'select', options: [{ value: '', label: 'اختر الحي' }, { value: 'rawda', label: 'حي الروضة' }] },
+  { label: 'رقم الجوال', required: true, dir: 'ltr', defaultValue: '05123', error: 'أدخل رقم جوال صحيحًا يبدأ بـ 05' },
+  { label: 'البريد الإلكتروني', type: 'email', dir: 'ltr', defaultValue: 'mohammed@mail.com', success: 'تم التحقق من الصيغة' },
+  { label: 'الاسم', readOnly: true, defaultValue: 'محمد' },
+  { label: 'كلمة المرور', type: 'password' },
+  { label: 'وصف المشكلة', as: 'textarea', placeholder: 'اكتب وصفًا مختصرًا…', className: 'sm:col-span-2' },
 ]
 
 const DEMO_STATS = [
@@ -182,6 +193,14 @@ function Demo({ title }) {
           </Button>
         ))}
       </div>
+
+      <Card title="حقول الإدخال">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {DEMO_FIELDS.map((field) => (
+            <TextField key={field.label} {...field} />
+          ))}
+        </div>
+      </Card>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {DEMO_STATS.map((stat) => (

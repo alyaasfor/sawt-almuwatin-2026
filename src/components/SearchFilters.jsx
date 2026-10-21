@@ -1,27 +1,19 @@
 // K16 — Search and filters · Alia
 
-import { ChevronDown } from 'lucide-react'
 import SearchBox, { FIELD } from './SearchBox'
+import Select from './Select'
 
 // Dropdown, e.g. «النوع: الكل»
 function FilterSelect({ name, label, options, value, onChange }) {
   return (
-    <div className="relative">
-      <select
-        name={name}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        aria-label={label}
-        className={`${FIELD} appearance-none border-field ps-3 pe-8 text-ink`}
-      >
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {label ? `${label}: ${option.label}` : option.label}
-          </option>
-        ))}
-      </select>
-      <ChevronDown size={16} className="pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2 text-wheat-600" />
-    </div>
+    <Select
+      name={name}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+      aria-label={label}
+      options={options.map((option) => ({ ...option, label: label ? `${label}: ${option.label}` : option.label }))}
+      className={`${FIELD} border-field ps-3 text-ink`}
+    />
   )
 }
 
