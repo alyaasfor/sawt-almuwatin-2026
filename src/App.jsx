@@ -11,6 +11,8 @@ import Pagination from './components/Pagination'
 import StatCard from './components/StatCard'
 import SearchFilters from './components/SearchFilters'
 import Card from './components/Card'
+import { StatusBadge } from './components/Badges'
+import { Checkbox, RadioCard, Toggle, Segmented } from './components/Choices'
 import Button from './components/Button'
 import TextField from './components/TextField'
 import Timeline from './components/Timeline'
@@ -79,6 +81,39 @@ const DEMO_TABS = [
   { value: 'in_progress', label: 'قيد المعالجة', count: 3 },
   { value: 'resolved', label: 'تم الحل', count: 7 },
 ]
+
+const DEMO_ROLES = [
+  { value: 'citizen', label: 'مواطن' },
+  { value: 'officer', label: 'مسؤول مختص' },
+  { value: 'admin', label: 'مدير النظام' },
+]
+
+const DEMO_STATUSES = [
+  { value: 'in_progress', label: 'قيد المعالجة' },
+  { value: 'resolved', label: 'تم الحل' },
+  { value: 'received', label: 'تم الاستلام', disabled: true },
+  { value: 'closed', label: 'مغلقة', disabled: true },
+]
+
+// All choice controls in one card
+function DemoChoices() {
+  const [role, setRole] = useState('citizen')
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Segmented name="role" options={DEMO_ROLES} value={role} onChange={setRole} />
+      <div className="grid gap-3 md:grid-cols-2">
+        {DEMO_STATUSES.map(({ value, label, disabled }) => (
+          <RadioCard key={value} name="status" value={value} defaultChecked={value === 'resolved'} disabled={disabled}>
+            <StatusBadge status={value} label={label} />
+          </RadioCard>
+        ))}
+      </div>
+      <Checkbox name="notifyCitizen" label="إرسال إشعار للمواطن" defaultChecked />
+      <Toggle name="emailNotifications" label="البريد الرسمي" defaultChecked />
+    </div>
+  )
+}
 
 const DEMO_CARDS = [
   {
@@ -158,6 +193,7 @@ const DEMO_CARDS = [
       />
     ),
   },
+  { title: 'عناصر الاختيار', content: <DemoChoices /> },
 ]
 
 // Placeholder page — replaced by real pages later
