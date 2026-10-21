@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Check, CircleAlert, Inbox, Plus, RefreshCw } from 'lucide-react'
 import DashboardLayout from './layouts/DashboardLayout'
+import PublicLayout from './layouts/PublicLayout'
 import PageHeader from './layouts/PageHeader'
 import Tabs from './components/Tabs'
 import Pagination from './components/Pagination'
@@ -25,6 +26,14 @@ const DEMO_USERS = [
   { name: 'م. خالد العتيبي', subtitle: 'قسم الطرق والحفريات', role: 'officer', notifications: 9 },
 ]
 
+// Public pages — replaced by real pages later
+const PUBLIC_PAGES = [
+  { path: '/', title: 'الصفحة الرئيسية' },
+  { path: '/login', title: 'تسجيل الدخول' },
+  { path: '/register', title: 'إنشاء حساب' },
+  { path: '/forgot-password', title: 'استعادة كلمة المرور' },
+]
+
 // ───── Temporary demo data — removed when real pages are built ─────
 
 const ALL = { value: 'all', label: 'الكل' }
@@ -36,7 +45,8 @@ const DEMO_BUTTONS = [
   { label: 'تنبيه ثانوي', variant: 'dangerOutline' },
   { label: 'رابط', variant: 'link' },
   { label: 'معطّل', disabled: true },
-
+  { label: 'كبير', size: 'lg' },
+  { label: 'صغير', size: 'sm' },
 ]
 
 const DEMO_STATS = [
@@ -206,6 +216,12 @@ export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
+        <Route element={<PublicLayout />}>
+          {PUBLIC_PAGES.map(({ path, title }) => (
+            <Route key={path} path={path} element={<PageHeader title={title} subtitle="صفحة تجريبية داخل القالب العام" />} />
+          ))}
+        </Route>
+
         {DEMO_USERS.map((user) => (
           <Route
             key={user.role}
@@ -217,7 +233,8 @@ export default function App() {
             ))}
           </Route>
         ))}
-        <Route path="*" element={<Navigate to="/admin" />} />
+
+        <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </BrowserRouter>
   )
