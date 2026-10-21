@@ -1,168 +1,184 @@
 // App entry — routes (demo pages for now) · Alia
 
-import { useState } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { Check, CircleAlert, Inbox, RefreshCw } from "lucide-react";
-import DashboardLayout from "./layouts/DashboardLayout";
-import PageHeader from "./layouts/PageHeader";
-import Tabs from "./components/Tabs";
-import Pagination from "./components/Pagination";
-import StatCard from "./components/StatCard";
-import SearchFilters from "./components/SearchFilters";
-import Card from "./components/Card";
-import BarChart from "./components/charts/BarChart";
-import DonutChart from "./components/charts/DonutChart";
-import LineChart from "./components/charts/LineChart";
-import HBarList from "./components/charts/HBarList";
-import Timeline from "./components/Timeline";
-import { MENUS } from "./constants/navigation";
+import { useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { Check, CircleAlert, Inbox, Plus, RefreshCw } from 'lucide-react'
+import DashboardLayout from './layouts/DashboardLayout'
+import PageHeader from './layouts/PageHeader'
+import Tabs from './components/Tabs'
+import Pagination from './components/Pagination'
+import StatCard from './components/StatCard'
+import SearchFilters from './components/SearchFilters'
+import Card from './components/Card'
+import Button from './components/Button'
+import Timeline from './components/Timeline'
+import BarChart from './components/charts/BarChart'
+import DonutChart from './components/charts/DonutChart'
+import LineChart from './components/charts/LineChart'
+import HBarList from './components/charts/HBarList'
+import { MENUS } from './constants/navigation'
 
 // Demo users — replaced by real login data later
 const DEMO_USERS = [
-  {
-    name: "أ. سارة الحربي",
-    subtitle: "مدير النظام",
-    role: "admin",
-    notifications: 0,
-  },
-  { name: "محمد الشمري", subtitle: "مواطن", role: "citizen", notifications: 4 },
-  {
-    name: "م. خالد العتيبي",
-    subtitle: "قسم الطرق والحفريات",
-    role: "officer",
-    notifications: 9,
-  },
-];
+  { name: 'أ. سارة الحربي', subtitle: 'مدير النظام', role: 'admin', notifications: 0 },
+  { name: 'محمد الشمري', subtitle: 'مواطن', role: 'citizen', notifications: 4 },
+  { name: 'م. خالد العتيبي', subtitle: 'قسم الطرق والحفريات', role: 'officer', notifications: 9 },
+]
 
-// Temporary — to test Tabs
-const DEMO_TABS = [
-  { value: "all", label: "الكل", count: 12 },
-  { value: "in_progress", label: "قيد المعالجة", count: 3 },
-  { value: "resolved", label: "تم الحل", count: 7 },
-];
+// ───── Temporary demo data — removed when real pages are built ─────
 
-// Temporary — to test StatCard
+const ALL = { value: 'all', label: 'الكل' }
+
+const DEMO_BUTTONS = [
+  { label: 'أساسي' },
+  { label: 'ثانوي', variant: 'secondary' },
+  { label: 'إجراء حسّاس', variant: 'danger' },
+  { label: 'تنبيه ثانوي', variant: 'dangerOutline' },
+  { label: 'رابط', variant: 'link' },
+  { label: 'معطّل', disabled: true },
+
+]
+
 const DEMO_STATS = [
-  { icon: Inbox, value: 5, label: "شكاوى جديدة مسندة", hint: "بانتظار البدء" },
-  { icon: RefreshCw, value: 7, label: "قيد المعالجة" },
-  { icon: Check, value: 23, label: "تم حلها هذا الشهر" },
-  {
-    icon: CircleAlert,
-    value: 2,
-    label: "متأخرة عن المهلة",
-    hint: "تحتاج إجراءً",
-    tone: "warning",
-  },
-];
+  { icon: Inbox, value: 5, label: 'شكاوى جديدة مسندة', hint: 'بانتظار البدء' },
+  { icon: RefreshCw, value: 7, label: 'قيد المعالجة' },
+  { icon: Check, value: 23, label: 'تم حلها هذا الشهر' },
+  { icon: CircleAlert, value: 2, label: 'متأخرة عن المهلة', hint: 'تحتاج إجراءً', tone: 'warning' },
+]
 
-// Temporary — to test SearchFilters
 const DEMO_FILTERS = [
+  { name: 'type', label: 'النوع', options: [ALL, { value: 'roads', label: 'الطرق' }, { value: 'lighting', label: 'الإنارة' }] },
+  { name: 'status', label: 'الحالة', options: [ALL, { value: 'in_progress', label: 'قيد المعالجة' }] },
+  { name: 'period', options: [{ value: '3m', label: 'آخر 3 أشهر' }, { value: '30d', label: 'آخر 30 يومًا' }] },
+]
+const EMPTY_FILTERS = { type: 'all', status: 'all', period: '3m' }
+
+const DEMO_TABS = [
+  { ...ALL, count: 12 },
+  { value: 'in_progress', label: 'قيد المعالجة', count: 3 },
+  { value: 'resolved', label: 'تم الحل', count: 7 },
+]
+
+const DEMO_CARDS = [
   {
-    name: "type",
-    label: "النوع",
-    options: [
-      { value: "all", label: "الكل" },
-      { value: "roads", label: "الطرق" },
-      { value: "lighting", label: "الإنارة" },
-    ],
+    title: 'الشكاوى حسب الحالة',
+    content: (
+      <DonutChart
+        data={[
+          { label: 'تم الاستلام', value: 51 },
+          { label: 'قيد المراجعة', value: 77 },
+          { label: 'محوّلة', value: 115 },
+          { label: 'قيد المعالجة', value: 180 },
+          { label: 'تم الحل', value: 603 },
+          { label: 'مغلقة', value: 218 },
+          { label: 'مرفوضة', value: 40 },
+        ]}
+      />
+    ),
   },
   {
-    name: "status",
-    label: "الحالة",
-    options: [
-      { value: "all", label: "الكل" },
-      { value: "in_progress", label: "قيد المعالجة" },
-    ],
+    title: 'الشكاوى حسب القسم',
+    content: (
+      <BarChart
+        data={[
+          { label: 'الطرق', value: 42 },
+          { label: 'النظافة', value: 36 },
+          { label: 'الإنارة', value: 27 },
+          { label: 'المياه', value: 22 },
+          { label: 'الحدائق', value: 15 },
+          { label: 'البناء', value: 11 },
+        ]}
+      />
+    ),
   },
   {
-    name: "period",
-    options: [
-      { value: "3m", label: "آخر 3 أشهر" },
-      { value: "30d", label: "آخر 30 يومًا" },
-    ],
+    title: 'الواردة مقابل المحلولة',
+    content: (
+      <LineChart
+        data={[
+          { label: 'يوليو', incoming: 210, resolved: 150 },
+          { label: 'أغسطس', incoming: 230, resolved: 170 },
+          { label: 'سبتمبر', incoming: 220, resolved: 200 },
+          { label: 'أكتوبر', incoming: 300, resolved: 190 },
+          { label: 'نوفمبر', incoming: 280, resolved: 230 },
+          { label: 'ديسمبر', incoming: 320, resolved: 210 },
+        ]}
+        series={[
+          { key: 'incoming', label: 'الواردة' },
+          { key: 'resolved', label: 'المحلولة' },
+        ]}
+      />
+    ),
   },
-];
-const EMPTY_FILTERS = { type: "all", status: "all", period: "3m" };
-
-// Temporary — to test BarChart
-const DEMO_BARS = [
-  { label: "الطرق", value: 42 },
-  { label: "النظافة", value: 36 },
-  { label: "الإنارة", value: 27 },
-  { label: "المياه", value: 22 },
-  { label: "الحدائق", value: 15 },
-  { label: "البناء", value: 11 },
-];
-
-// Temporary — to test DonutChart
-const DEMO_DONUT = [
-  { label: "تم الاستلام", value: 51 },
-  { label: "قيد المراجعة", value: 77 },
-  { label: "محوّلة", value: 115 },
-  { label: "قيد المعالجة", value: 180 },
-  { label: "تم الحل", value: 603 },
-  { label: "مغلقة", value: 218 },
-  { label: "مرفوضة", value: 40 },
-];
-
-// Temporary — to test LineChart
-const DEMO_LINES = [
-  { label: "يوليو", incoming: 210, resolved: 150 },
-  { label: "أغسطس", incoming: 230, resolved: 170 },
-  { label: "سبتمبر", incoming: 220, resolved: 200 },
-  { label: "أكتوبر", incoming: 300, resolved: 190 },
-  { label: "نوفمبر", incoming: 280, resolved: 230 },
-  { label: "ديسمبر", incoming: 320, resolved: 210 },
-];
-const DEMO_SERIES = [
-  { key: "incoming", label: "الواردة" },
-  { key: "resolved", label: "المحلولة" },
-];
-
-// Temporary — to test HBarList
-const DEMO_HBARS = [
-  { label: "الطرق والحفريات", value: 3.4 },
-  { label: "الإنارة", value: 2.1 },
-  { label: "النظافة", value: 1.6 },
-  { label: "المياه والصرف", value: 4.8 },
-  { label: "الحدائق", value: 3.9 },
-];
-
-// Temporary — to test Timeline
-const DEMO_TIMELINE = [
   {
-    title: "بدأت المعالجة",
-    time: "15/10 — 09:20 ص",
-    actor: "قسم الطرق",
-    note: "تم تحديد موعد الردم والسفلتة يوم الأحد.",
+    title: 'متوسط زمن الحل حسب القسم (يوم)',
+    content: (
+      <HBarList
+        data={[
+          { label: 'الطرق والحفريات', value: 3.4 },
+          { label: 'الإنارة', value: 2.1 },
+          { label: 'النظافة', value: 1.6 },
+          { label: 'المياه والصرف', value: 4.8 },
+          { label: 'الحدائق', value: 3.9 },
+        ]}
+      />
+    ),
   },
-  { title: "تم التحويل إلى المختص", time: "14/10 — 01:05 م", actor: "الإدارة" },
-  { title: "قيد المراجعة", time: "14/10 — 11:30 ص" },
-  { title: "تم الاستلام", time: "14/10 — 10:12 ص" },
-];
+  {
+    title: 'سجل التحديثات',
+    content: (
+      <Timeline
+        items={[
+          { title: 'بدأت المعالجة', time: '15/10 — 09:20 ص', actor: 'قسم الطرق', note: 'تم تحديد موعد الردم والسفلتة يوم الأحد.' },
+          { title: 'تم التحويل إلى المختص', time: '14/10 — 01:05 م', actor: 'الإدارة' },
+          { title: 'قيد المراجعة', time: '14/10 — 11:30 ص' },
+          { title: 'تم الاستلام', time: '14/10 — 10:12 ص' },
+        ]}
+      />
+    ),
+  },
+]
 
 // Placeholder page — replaced by real pages later
 function Demo({ title }) {
-  const [status, setStatus] = useState("all");
-  const [page, setPage] = useState(1);
-  const [search, setSearch] = useState("");
-  const [filters, setFilters] = useState(EMPTY_FILTERS);
+  const [status, setStatus] = useState('all')
+  const [page, setPage] = useState(1)
+  const [search, setSearch] = useState('')
+  const [filters, setFilters] = useState(EMPTY_FILTERS)
 
-  const changeFilter = (name, value) =>
-    setFilters({ ...filters, [name]: value });
+  const changeFilter = (name, value) => setFilters({ ...filters, [name]: value })
   const clearFilters = () => {
-    setSearch("");
-    setFilters(EMPTY_FILTERS);
-  };
+    setSearch('')
+    setFilters(EMPTY_FILTERS)
+  }
 
   return (
     <>
-      <PageHeader title={title} subtitle="صفحة تجريبية داخل القالب" />
+      <PageHeader
+        title={title}
+        subtitle="صفحة تجريبية داخل القالب"
+        actions={
+          <Button to="/citizen/new">
+            <Plus size={18} />
+            تقديم شكوى جديدة
+          </Button>
+        }
+      />
+
+      <div className="flex flex-wrap items-center gap-3">
+        {DEMO_BUTTONS.map(({ label, ...props }) => (
+          <Button key={label} {...props}>
+            {label}
+          </Button>
+        ))}
+      </div>
+
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {DEMO_STATS.map((stat) => (
           <StatCard key={stat.label} {...stat} />
         ))}
       </div>
+
       <SearchFilters
         search={search}
         onSearch={setSearch}
@@ -174,25 +190,16 @@ function Demo({ title }) {
       />
       <Tabs tabs={DEMO_TABS} value={status} onChange={setStatus} />
       <Pagination page={page} total={12} onChange={setPage} />
+
       <div className="grid gap-3 md:gap-4 lg:grid-cols-2">
-        <Card title="الشكاوى حسب الحالة">
-          <DonutChart data={DEMO_DONUT} />
-        </Card>
-        <Card title="الشكاوى حسب القسم">
-          <BarChart data={DEMO_BARS} />
-        </Card>
-        <Card title="الواردة مقابل المحلولة">
-          <LineChart data={DEMO_LINES} series={DEMO_SERIES} />
-        </Card>
-        <Card title="متوسط زمن الحل حسب القسم (يوم)">
-          <HBarList data={DEMO_HBARS} />
-        </Card>
-        <Card title="سجل التحديثات">
-          <Timeline items={DEMO_TIMELINE} />
-        </Card>
+        {DEMO_CARDS.map(({ title, content }) => (
+          <Card key={title} title={title}>
+            {content}
+          </Card>
+        ))}
       </div>
     </>
-  );
+  )
 }
 
 export default function App() {
@@ -203,12 +210,7 @@ export default function App() {
           <Route
             key={user.role}
             path={`/${user.role}`}
-            element={
-              <DashboardLayout
-                user={user}
-                counts={{ notifications: user.notifications }}
-              />
-            }
+            element={<DashboardLayout user={user} counts={{ notifications: user.notifications }} />}
           >
             {MENUS[user.role].map(({ to, label }) => (
               <Route key={to} path={to} element={<Demo title={label} />} />
@@ -218,5 +220,5 @@ export default function App() {
         <Route path="*" element={<Navigate to="/admin" />} />
       </Routes>
     </BrowserRouter>
-  );
+  )
 }

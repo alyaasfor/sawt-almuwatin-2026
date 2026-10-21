@@ -44,3 +44,14 @@ export const MENUS = {
     { to: '/admin/notifications', label: 'الإشعارات', icon: Bell, countKey: 'notifications' },
   ],
 }
+
+// Public pages: top links and footer links
+export const PUBLIC_LINKS = [
+  { to: '/', label: 'الرئيسية' },
+  { to: '/citizen/new', label: 'تقديم شكوى' },
+  { to: '/#track', label: 'متابعة شكوى' },
+  { to: '/#steps', label: 'خطوات الاستخدام' },
+  { to: '/#contact', label: 'تواصل معنا' },
+]
+
+export const FOOTER_LINKS = ['الأسئلة الشائعة', 'سياسة الخصوصية', 'الشروط', 'الرقم الموحّد 940']
