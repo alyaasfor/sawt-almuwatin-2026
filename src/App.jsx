@@ -6,6 +6,9 @@ import { Check, CircleAlert, Inbox, Plus, RefreshCw } from 'lucide-react'
 import DashboardLayout from './layouts/DashboardLayout'
 import PublicLayout from './layouts/PublicLayout'
 import PageHeader from './layouts/PageHeader'
+import AuthLayout from './layouts/AuthLayout'
+import LoginPage from './pages/public/LoginPage'
+import RegisterPage from './pages/public/RegisterPage'
 import Tabs from './components/Tabs'
 import Pagination from './components/Pagination'
 import StatCard from './components/StatCard'
@@ -21,6 +24,7 @@ import DonutChart from './components/charts/DonutChart'
 import LineChart from './components/charts/LineChart'
 import HBarList from './components/charts/HBarList'
 import { MENUS } from './constants/navigation'
+import { ROLE_OPTIONS } from './constants/roles'
 
 // Demo users — replaced by real login data later
 const DEMO_USERS = [
@@ -32,9 +36,18 @@ const DEMO_USERS = [
 // Public pages — replaced by real pages later
 const PUBLIC_PAGES = [
   { path: '/', title: 'الصفحة الرئيسية' },
-  { path: '/login', title: 'تسجيل الدخول' },
-  { path: '/register', title: 'إنشاء حساب' },
-  { path: '/forgot-password', title: 'استعادة كلمة المرور' },
+]
+
+// Auth pages — replaced by real pages later
+const TO_LOGIN = { to: '/login', label: 'تسجيل الدخول' }
+
+const AUTH_PAGES = [
+  {
+    path: '/forgot-password',
+    title: 'استعادة كلمة المرور',
+    subtitle: 'أدخل بريدك الإلكتروني لنرسل لك رابط إعادة التعيين',
+    side: { title: 'تذكّرت كلمة المرور؟', text: 'عُد إلى صفحة الدخول وأكمل من حيث توقفت.', link: TO_LOGIN },
+  },
 ]
 
 // ───── Temporary demo data — removed when real pages are built ─────
@@ -82,12 +95,6 @@ const DEMO_TABS = [
   { value: 'resolved', label: 'تم الحل', count: 7 },
 ]
 
-const DEMO_ROLES = [
-  { value: 'citizen', label: 'مواطن' },
-  { value: 'officer', label: 'مسؤول مختص' },
-  { value: 'admin', label: 'مدير النظام' },
-]
-
 const DEMO_STATUSES = [
   { value: 'in_progress', label: 'قيد المعالجة' },
   { value: 'resolved', label: 'تم الحل' },
@@ -101,7 +108,7 @@ function DemoChoices() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Segmented name="role" options={DEMO_ROLES} value={role} onChange={setRole} />
+      <Segmented name="role" options={ROLE_OPTIONS} value={role} onChange={setRole} />
       <div className="grid gap-3 md:grid-cols-2">
         {DEMO_STATUSES.map(({ value, label, disabled }) => (
           <RadioCard key={value} name="status" value={value} defaultChecked={value === 'resolved'} disabled={disabled}>
@@ -274,6 +281,21 @@ export default function App() {
         <Route element={<PublicLayout />}>
           {PUBLIC_PAGES.map(({ path, title }) => (
             <Route key={path} path={path} element={<PageHeader title={title} subtitle="صفحة تجريبية داخل القالب العام" />} />
+          ))}
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          {AUTH_PAGES.map(({ path, ...page }) => (
+            <Route
+              key={path}
+              path={path}
+              element={
+                <AuthLayout {...page}>
+                  <TextField label="البريد الإلكتروني" type="email" dir="ltr" required />
+                  <TextField label="كلمة المرور" type="password" required />
+                  <Button>متابعة</Button>
+                </AuthLayout>
+              }
+            />
           ))}
         </Route>
 

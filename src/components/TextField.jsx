@@ -4,13 +4,14 @@ import { useId } from 'react'
 import { CircleAlert, CircleCheck } from 'lucide-react'
 import Select from './Select'
 
-const CONTROL = 'w-full rounded-btn border bg-white px-3 text-body text-ink outline-none placeholder:text-placeholder read-only:bg-page read-only:text-ink-2'
+const CONTROL = 'w-full rounded-btn border bg-white px-3 text-body text-ink outline-none placeholder:text-placeholder'
+const READ_ONLY = 'read-only:bg-page read-only:text-ink-2'
 
-// Height per control type
-const HEIGHTS = {
-  input: 'h-10',
+// Size per control type; select is always «read-only» in CSS, so it skips that style
+const TYPES = {
+  input: `h-10 ${READ_ONLY}`,
   select: 'h-10',
-  textarea: 'min-h-24 py-2.5',
+  textarea: `min-h-24 py-2.5 ${READ_ONLY}`,
 }
 
 // Border and focus ring per state
@@ -35,7 +36,7 @@ export default function TextField({ label, required, error, success, as: Control
     required,
     'aria-invalid': Boolean(error),
     'aria-describedby': message ? `${id}-message` : undefined,
-    className: `${CONTROL} ${HEIGHTS[Control]} ${STATES[state]}`,
+    className: `${CONTROL} ${TYPES[Control]} ${STATES[state]}`,
     ...props,
   }
 
