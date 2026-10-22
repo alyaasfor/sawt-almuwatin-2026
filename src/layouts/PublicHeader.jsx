@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import { PUBLIC_LINKS } from '../constants/navigation'
+import { AUTH_LINKS, PUBLIC_LINKS } from '../constants/navigation'
 import Logo from '../components/Logo'
 import Button from '../components/Button'
 import { CONTAINER } from './container'
@@ -25,11 +25,15 @@ function Links({ className, onNavigate }) {
 }
 
 // Login and register buttons
-function AuthButtons({ className }) {
+function AuthButtons({ className, onNavigate }) {
   return (
     <div className={`flex gap-2 ${className}`}>
-      <Button to="/login" variant="secondary">تسجيل الدخول</Button>
-      <Button to="/register">إنشاء حساب</Button>
+      <Button to={AUTH_LINKS.login.to} variant="secondary" onClick={onNavigate}>
+        {AUTH_LINKS.login.label}
+      </Button>
+      <Button to={AUTH_LINKS.register.to} onClick={onNavigate}>
+        {AUTH_LINKS.register.label}
+      </Button>
     </div>
   )
 }
@@ -66,7 +70,7 @@ export default function PublicHeader() {
       {menuOpen && (
         <div className={`flex flex-col gap-4 border-t border-line py-4 lg:hidden ${CONTAINER}`}>
           <Links className="flex flex-col items-start gap-3" onNavigate={closeMenu} />
-          <AuthButtons className="[&>*]:flex-1" />
+          <AuthButtons className="[&>*]:flex-1" onNavigate={closeMenu} />
         </div>
       )}
     </header>

@@ -55,3 +55,10 @@ export const PUBLIC_LINKS = [
 ]
 
 export const FOOTER_LINKS = ['الأسئلة الشائعة', 'سياسة الخصوصية', 'الشروط', 'الرقم الموحّد 940']
+
+// Links between the auth pages
+export const AUTH_LINKS = {
+  login: { to: '/login', label: 'تسجيل الدخول' },
+  register: { to: '/register', label: 'إنشاء حساب' },
+  forgotPassword: { to: '/forgot-password', label: 'نسيت كلمة المرور؟' },
+}

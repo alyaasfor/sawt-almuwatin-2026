@@ -7,11 +7,12 @@ import TextField from '../../components/TextField'
 import Button from '../../components/Button'
 import { Checkbox, Segmented } from '../../components/Choices'
 import { ROLE_OPTIONS } from '../../constants/roles'
+import { AUTH_LINKS } from '../../constants/navigation'
 
 const SIDE = {
   title: 'أهلًا بعودتك',
   text: 'لديك حساب بالفعل؟ سجّل دخولك لمتابعة شكاواك.',
-  link: { to: '/login', label: 'تسجيل الدخول' },
+  link: AUTH_LINKS.login,
 }
 
 // Demo lists — loaded from the backend later
@@ -58,6 +59,11 @@ export default function RegisterPage() {
 
   const fields = [...NAME_FIELDS, PHONE_FIELD, ...ROLE_FIELDS[role], ...PASSWORD_FIELDS]
 
+  // Clear the password error as soon as the user edits a password field
+  const handleChange = (event) => {
+    if (PASSWORD_FIELDS.some((field) => field.name === event.target.name)) setErrors({})
+  }
+
   // Demo: check passwords match, then go to login; real request goes through authService later
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -67,12 +73,12 @@ export default function RegisterPage() {
       setErrors({ confirmPassword: 'كلمتا المرور غير متطابقتين' })
       return
     }
-    navigate('/login')
+    navigate(AUTH_LINKS.login.to)
   }
 
   return (
     <AuthLayout title="إنشاء حساب" subtitle="اختر نوع الحساب حسب صلاحيتك" side={SIDE}>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form onSubmit={handleSubmit} onChange={handleChange} className="flex flex-col gap-4">
         <Segmented name="role" options={ROLE_OPTIONS} value={role} onChange={setRole} />
         {role !== 'citizen' && <p className="text-label text-ink-2">حسابات الموظفين تُفعَّل بعد اعتماد مدير النظام.</p>}
 

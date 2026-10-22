@@ -7,11 +7,12 @@ import TextField from '../../components/TextField'
 import Button from '../../components/Button'
 import { Checkbox, Segmented } from '../../components/Choices'
 import { ROLE_OPTIONS } from '../../constants/roles'
+import { AUTH_LINKS } from '../../constants/navigation'
 
 const SIDE = {
   title: 'منصة واحدة لكل المستخدمين',
   text: 'قدّم شكواك وتابعها، أو عالج الشكاوى المسندة إليك حسب صلاحيتك. ليس لديك حساب؟',
-  link: { to: '/register', label: 'إنشاء حساب' },
+  link: AUTH_LINKS.register,
 }
 
 export default function LoginPage() {
@@ -38,8 +39,8 @@ export default function LoginPage() {
         <TextField name="password" type="password" label="كلمة المرور" autoComplete="current-password" required />
         <div className="flex items-center justify-between">
           <Checkbox name="remember" label="تذكّرني" />
-          <Button to="/forgot-password" variant="link">
-            نسيت كلمة المرور؟
+          <Button to={AUTH_LINKS.forgotPassword.to} variant="link">
+            {AUTH_LINKS.forgotPassword.label}
           </Button>
         </div>
         <Button type="submit" size="lg">
