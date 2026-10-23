@@ -2,6 +2,7 @@
 
 import Logo from '../components/Logo'
 import Button from '../components/Button'
+import { PAGE } from './container'
 
 // Same inner spacing for both sides
 const PADDING = 'p-5 md:p-7 lg:p-10'
@@ -9,17 +10,19 @@ const PADDING = 'p-5 md:p-7 lg:p-10'
 // side = { title, text, link: { to, label } }
 export default function AuthLayout({ title, subtitle, side, children }) {
   return (
-    <div className="flex flex-1 flex-col overflow-hidden rounded-modal border border-line bg-white shadow-auth lg:flex-row">
-      <SidePanel {...side} />
-      <section className={`flex flex-1 items-center justify-center ${PADDING}`}>
-        <div className="flex w-full max-w-105 flex-col gap-4">
-          <header>
-            <h1 className="text-h2 font-bold text-forest-700">{title}</h1>
-            {subtitle && <p className="text-table text-ink-2">{subtitle}</p>}
-          </header>
-          {children}
-        </div>
-      </section>
+    <div className={PAGE}>
+      <div className="flex flex-1 flex-col overflow-hidden rounded-modal border border-line bg-white shadow-auth lg:flex-row">
+        <SidePanel {...side} />
+        <section className={`flex flex-1 items-center justify-center ${PADDING}`}>
+          <div className="flex w-full max-w-105 flex-col gap-4">
+            <header>
+              <h1 className="text-h2 font-bold text-forest-700">{title}</h1>
+              {subtitle && <p className="text-table text-ink-2">{subtitle}</p>}
+            </header>
+            {children}
+          </div>
+        </section>
+      </div>
     </div>
   )
 }

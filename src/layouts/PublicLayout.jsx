@@ -3,13 +3,13 @@
 import { Outlet } from 'react-router-dom'
 import PublicHeader from './PublicHeader'
 import PublicFooter from './PublicFooter'
-import { CONTAINER } from './container'
 
+// Each page sets its own width (PAGE), so a section can span the full screen
 export default function PublicLayout() {
   return (
     <div className="flex min-h-dvh flex-col bg-page">
       <PublicHeader />
-      <main className={`${CONTAINER} flex flex-1 flex-col gap-4 py-6`}>
+      <main className="flex flex-1 flex-col">
         <Outlet />
       </main>
       <PublicFooter />
