@@ -1,11 +1,18 @@
-// App entry — public routes · Alia
+// App entry — routes · Alia
 
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import PublicLayout from './layouts/PublicLayout'
+import DashboardLayout from './layouts/DashboardLayout'
+import PageHeader from './layouts/PageHeader'
 import HomePage from './pages/public/HomePage'
 import LoginPage from './pages/public/LoginPage'
 import RegisterPage from './pages/public/RegisterPage'
 import ForgotPasswordPage from './pages/public/ForgotPasswordPage'
+import CitizenDashboard from './pages/citizen/CitizenDashboard'
+import { MENUS } from './constants/navigation'
+
+// Demo user — replaced by the logged-in user (AuthContext) later
+const CITIZEN = { name: 'محمد الشمري', subtitle: 'مواطن', role: 'citizen', notifications: 4 }
 
 export default function App() {
   return (
@@ -16,6 +23,14 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        </Route>
+
+        <Route path="/citizen" element={<DashboardLayout user={CITIZEN} counts={{ notifications: CITIZEN.notifications }} />}>
+          <Route index element={<CitizenDashboard />} />
+          {/* Pages not built yet */}
+          {MENUS.citizen.slice(1).map(({ to, label }) => (
+            <Route key={to} path={to} element={<PageHeader title={label} subtitle="قريبًا" />} />
+          ))}
         </Route>
 
         <Route path="*" element={<Navigate to="/" />} />

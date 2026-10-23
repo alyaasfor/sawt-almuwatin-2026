@@ -12,3 +12,6 @@ export const COMPLAINT_TYPES = [
   { value: 'visual', label: 'التشوّه البصري', icon: Frame },
   { value: 'other', label: 'أخرى', icon: Ellipsis },
 ]
+
+// Type key → Arabic label, e.g. roads → الطرق والحفر
+export const TYPE_LABELS = Object.fromEntries(COMPLAINT_TYPES.map(({ value, label }) => [value, label]))
