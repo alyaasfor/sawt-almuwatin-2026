@@ -9,10 +9,17 @@ import LoginPage from './pages/public/LoginPage'
 import RegisterPage from './pages/public/RegisterPage'
 import ForgotPasswordPage from './pages/public/ForgotPasswordPage'
 import CitizenDashboard from './pages/citizen/CitizenDashboard'
+import NewComplaintPage from './pages/citizen/NewComplaintPage'
 import { MENUS } from './constants/navigation'
 
 // Demo user — replaced by the logged-in user (AuthContext) later
 const CITIZEN = { name: 'محمد الشمري', subtitle: 'مواطن', role: 'citizen', notifications: 4 }
+
+// Built citizen pages; the rest of the menu shows a placeholder for now
+const CITIZEN_PAGES = {
+  '/citizen': <CitizenDashboard />,
+  '/citizen/new': <NewComplaintPage />,
+}
 
 export default function App() {
   return (
@@ -26,10 +33,8 @@ export default function App() {
         </Route>
 
         <Route path="/citizen" element={<DashboardLayout user={CITIZEN} counts={{ notifications: CITIZEN.notifications }} />}>
-          <Route index element={<CitizenDashboard />} />
-          {/* Pages not built yet */}
-          {MENUS.citizen.slice(1).map(({ to, label }) => (
-            <Route key={to} path={to} element={<PageHeader title={label} subtitle="قريبًا" />} />
+          {MENUS.citizen.map(({ to, label }) => (
+            <Route key={to} path={to} element={CITIZEN_PAGES[to] ?? <PageHeader title={label} subtitle="قريبًا" />} />
           ))}
         </Route>
 

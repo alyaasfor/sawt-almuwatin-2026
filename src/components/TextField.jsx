@@ -57,7 +57,7 @@ export default function TextField({ label, required, error, success, as: Control
 }
 
 // Error or success line with icon
-function Message({ id, state, text }) {
+export function Message({ id, state, text }) {
   const { color, icon: Icon } = MESSAGES[state]
 
   return (
