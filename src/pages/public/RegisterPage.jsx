@@ -15,12 +15,7 @@ const SIDE = {
   link: AUTH_LINKS.login,
 }
 
-// Demo lists — loaded from the backend later
-const DISTRICTS = [
-  { value: '', label: 'اختر الحي' },
-  { value: 'rawda', label: 'حي الروضة' },
-  { value: 'nakheel', label: 'حي النخيل' },
-]
+// Demo list — loaded from the backend later
 const DEPARTMENTS = [
   { value: '', label: 'اختر القسم' },
   { value: 'roads', label: 'قسم الطرق والحفريات' },
@@ -46,7 +41,6 @@ const ROLE_FIELDS = {
   citizen: [
     { name: 'nationalId', label: 'رقم الهوية الوطنية', dir: 'ltr', inputMode: 'numeric' },
     { name: 'email', label: 'البريد الإلكتروني', type: 'email', dir: 'ltr' },
-    { name: 'district', label: 'الحي', as: 'select', options: DISTRICTS },
   ],
   officer: [EMPLOYEE_ID, { name: 'department', label: 'القسم', as: 'select', options: DEPARTMENTS }, OFFICIAL_EMAIL],
   admin: [EMPLOYEE_ID, OFFICIAL_EMAIL, { name: 'authCode', label: 'رمز التفويض', type: 'password' }],

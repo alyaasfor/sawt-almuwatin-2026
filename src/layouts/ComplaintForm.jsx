@@ -1,0 +1,51 @@
+// Shared frame of the complaint steps: header, stepper and action bar · Alia
+
+import PageHeader from './PageHeader'
+import Card from '../components/Card'
+import Stepper from '../components/Stepper'
+import Button from '../components/Button'
+import { COMPLAINT_STEPS } from '../constants/complaintSteps'
+
+const LABELS = COMPLAINT_STEPS.map(({ label }) => label)
+
+// step = index of this step; onSubmit(data) runs after the browser checks required fields
+// submitLabel replaces «التالي: …» on the last form step
+export default function ComplaintForm({ step, title, subtitle, submitLabel, onSubmit, children }) {
+  const previous = COMPLAINT_STEPS[step - 1]
+  const next = COMPLAINT_STEPS[step + 1]
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    onSubmit?.(Object.fromEntries(new FormData(event.target)))
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <PageHeader title={title} subtitle={subtitle} />
+
+      <Card>
+        <Stepper steps={LABELS} current={step} />
+      </Card>
+
+      {children}
+
+      <Card>
+        <div className="flex flex-wrap items-center gap-3">
+          {previous ? (
+            <Button to={previous.to} variant="secondary">
+              السابق
+            </Button>
+          ) : (
+            <Button to="/citizen" variant="link">
+              إلغاء
+            </Button>
+          )}
+          <Button variant="secondary" className="ms-auto">
+            حفظ كمسودة
+          </Button>
+          <Button type="submit">{submitLabel ?? `التالي: ${next.label}`}</Button>
+        </div>
+      </Card>
+    </form>
+  )
+}

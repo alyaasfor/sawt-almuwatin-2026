@@ -10,7 +10,10 @@ import RegisterPage from './pages/public/RegisterPage'
 import ForgotPasswordPage from './pages/public/ForgotPasswordPage'
 import CitizenDashboard from './pages/citizen/CitizenDashboard'
 import NewComplaintPage from './pages/citizen/NewComplaintPage'
+import ComplaintLocationPage from './pages/citizen/ComplaintLocationPage'
+import ComplaintSentPage from './pages/citizen/ComplaintSentPage'
 import { MENUS } from './constants/navigation'
+import { COMPLAINT_STEPS } from './constants/complaintSteps'
 
 // Demo user — replaced by the logged-in user (AuthContext) later
 const CITIZEN = { name: 'محمد الشمري', subtitle: 'مواطن', role: 'citizen', notifications: 4 }
@@ -36,6 +39,8 @@ export default function App() {
           {MENUS.citizen.map(({ to, label }) => (
             <Route key={to} path={to} element={CITIZEN_PAGES[to] ?? <PageHeader title={label} subtitle="قريبًا" />} />
           ))}
+          <Route path={COMPLAINT_STEPS[1].to} element={<ComplaintLocationPage />} />
+          <Route path={COMPLAINT_STEPS[2].to} element={<ComplaintSentPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" />} />
