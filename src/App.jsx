@@ -13,6 +13,7 @@ import NewComplaintPage from './pages/citizen/NewComplaintPage'
 import ComplaintLocationPage from './pages/citizen/ComplaintLocationPage'
 import ComplaintSentPage from './pages/citizen/ComplaintSentPage'
 import MyComplaintsPage from './pages/citizen/MyComplaintsPage'
+import ComplaintDetailsPage from './pages/citizen/ComplaintDetailsPage'
 import { AUTH_LINKS, CITIZEN_LINKS, MENUS } from './constants/navigation'
 import { COMPLAINT_STEPS } from './constants/complaintSteps'
 
@@ -43,7 +44,7 @@ export default function App() {
           ))}
           <Route path={COMPLAINT_STEPS[1].to} element={<ComplaintLocationPage />} />
           <Route path={COMPLAINT_STEPS[2].to} element={<ComplaintSentPage />} />
-          <Route path={`${CITIZEN_LINKS.complaints}/:id`} element={<PageHeader title="تفاصيل الشكوى" subtitle="قريبًا" />} />
+          <Route path={`${CITIZEN_LINKS.complaints}/:id`} element={<ComplaintDetailsPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" />} />

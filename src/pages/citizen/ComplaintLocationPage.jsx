@@ -1,10 +1,10 @@
 // 07 — New complaint (step 2: location) · Alia
 
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { MapPin } from 'lucide-react'
 import ComplaintForm from '../../layouts/ComplaintForm'
 import Card from '../../components/Card'
 import TextField from '../../components/TextField'
+import MapPlaceholder from '../../components/MapPlaceholder'
 import { COMPLAINT_STEPS } from '../../constants/complaintSteps'
 
 // The only area the municipality serves
@@ -36,11 +36,7 @@ export default function ComplaintLocationPage() {
           <TextField name="landmark" label="معلم قريب (اختياري)" placeholder="مثال: بجوار بوابة المدرسة" />
         </Card>
 
-        {/* Map comes later */}
-        <div className="flex min-h-80 flex-col items-center justify-center gap-2 rounded-card border border-line bg-map-ground text-map-label lg:col-span-2">
-          <MapPin size={32} />
-          <span className="text-table">الخريطة — قريبًا</span>
-        </div>
+        <MapPlaceholder className="min-h-80 lg:col-span-2" />
       </div>
     </ComplaintForm>
   )

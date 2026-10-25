@@ -9,19 +9,20 @@ import Pagination from '../../components/Pagination'
 import ComplaintsTable from '../../components/ComplaintsTable'
 import NewComplaintButton from '../../components/NewComplaintButton'
 import { COMPLAINT_TYPES } from '../../constants/complaintTypes'
+import { STATUS_LABELS } from '../../constants/statuses'
 import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 
-const PAGE_SIZE = 6
+const PAGE_SIZE = 7
 const DAY = 24 * 60 * 60 * 1000
 
 // Each tab groups one or more status keys
 const TABS = [
   { value: 'all', label: 'الكل' },
-  { value: 'review', label: 'قيد المراجعة', statuses: ['received', 'review'] },
-  { value: 'progress', label: 'قيد المعالجة', statuses: ['assigned', 'in_progress'] },
-  { value: 'resolved', label: 'تم الحل', statuses: ['resolved'] },
-  { value: 'closed', label: 'مغلقة', statuses: ['closed'] },
-  { value: 'rejected', label: 'مرفوضة', statuses: ['rejected'] },
+  { value: 'review', label: STATUS_LABELS.review, statuses: ['received', 'review'] },
+  { value: 'progress', label: STATUS_LABELS.in_progress, statuses: ['assigned', 'in_progress'] },
+  { value: 'resolved', label: STATUS_LABELS.resolved, statuses: ['resolved'] },
+  { value: 'closed', label: STATUS_LABELS.closed, statuses: ['closed'] },
+  { value: 'rejected', label: STATUS_LABELS.rejected, statuses: ['rejected'] },
 ]
 
 const FILTERS = [

@@ -13,3 +13,14 @@ export const DEMO_COMPLAINTS = [
   { id: 'CMP-003702', title: 'انسداد مصرف مياه الأمطار', type: 'water', createdAt: '2026-06-30', status: 'resolved' },
   { id: 'CMP-003655', title: 'أشجار تحجب الإشارة', type: 'parks', createdAt: '2026-06-18', status: 'received' },
 ]
+
+
+// Demo details shared by all demo complaints
+export const DEMO_DETAILS = {
+  description: 'توجد حفرة كبيرة أمام البوابة الرئيسية للمدرسة تعيق حركة السيارات وتشكّل خطرًا على الطلاب.',
+  department: 'قسم الطرق والحفريات',
+  dueDate: '2026-10-19',
+  address: 'تادف — الشارع الرئيسي، بجوار بوابة المدرسة',
+  images: ['صورة المواطن 1', 'صورة المواطن 2', 'بعد الإصلاح — تظهر عند الحل'],
+  rejectReason: 'الطلب خارج اختصاص البلدية، وحُوّل إلى الجهة المعنية.',
+}

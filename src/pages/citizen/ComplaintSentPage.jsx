@@ -7,6 +7,7 @@ import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
 import Button from '../../components/Button'
 import Alert from '../../components/Alert'
+import InfoList from '../../components/InfoList'
 import { StatusBadge } from '../../components/Badges'
 import { TYPE_LABELS } from '../../constants/complaintTypes'
 import { COMPLAINT_STEPS } from '../../constants/complaintSteps'
@@ -43,7 +44,7 @@ export default function ComplaintSentPage() {
             <Check size={32} />
           </span>
           <h2 className="mt-2 text-h2 font-bold text-forest-700">تم إرسال شكواك بنجاح</h2>
-          <p className="text-body text-ink-2">سنُبلغك بكل تحديث على حالة الشكوى عبر الإشعارات.</p>
+          <p className="text-body text-ink-2">سنُبلغك بكل تحديث على حالة الشكوى عبر واتساب وفي صفحة الإشعارات.</p>
         </div>
 
         <div className="flex flex-col items-center gap-1 rounded-card border border-dashed border-wheat-400 bg-wheat-50 p-4">
@@ -59,14 +60,7 @@ export default function ComplaintSentPage() {
       </Card>
 
       <Card title="ملخّص الشكوى">
-        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-table">
-          {summary.map(({ label, value }) => (
-            <div key={label} className="contents">
-              <dt className="text-ink-2">{label}</dt>
-              <dd className="font-medium text-ink">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <InfoList items={summary} />
       </Card>
 
       <Alert title="ماذا بعد؟">تُراجع الشكوى وتُحوَّل للقسم المختص خلال يوم عمل، والمدة المتوقعة للمعالجة 3–5 أيام عمل.</Alert>

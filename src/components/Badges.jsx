@@ -1,20 +1,22 @@
 // K14 — Badges · Alia
 
+import { STATUS_LABELS } from '../constants/statuses'
+
 // Shared shapes
 const BASE = 'inline-flex items-center whitespace-nowrap'
 const PILL = `${BASE} h-5.5 rounded-full px-2.5 text-badge font-medium`
 const TAG = `${BASE} h-5 rounded-tag px-1.5 text-caption`
 const WHEAT_TAG = 'bg-wheat-50 text-st-review-text'
 
-// Complaint statuses
-const STATUSES = {
-  received: { label: 'تم الاستلام', colors: 'bg-st-received-bg text-st-received-text' },
-  review: { label: 'قيد المراجعة', colors: 'bg-st-review-bg text-st-review-text' },
-  assigned: { label: 'تم التحويل إلى المختص', colors: 'bg-st-assigned-bg text-st-assigned-text' },
-  in_progress: { label: 'قيد المعالجة', colors: 'bg-st-progress-bg text-st-progress-text' },
-  resolved: { label: 'تم الحل', colors: 'bg-st-resolved-bg text-st-resolved-text' },
-  closed: { label: 'مغلقة', colors: 'bg-st-closed-bg text-st-closed-text border border-st-closed-border' },
-  rejected: { label: 'مرفوضة', colors: 'bg-st-rejected-bg text-st-rejected-text' },
+// Complaint status colors; names come from STATUS_LABELS
+const STATUS_COLORS = {
+  received: 'bg-st-received-bg text-st-received-text',
+  review: 'bg-st-review-bg text-st-review-text',
+  assigned: 'bg-st-assigned-bg text-st-assigned-text',
+  in_progress: 'bg-st-progress-bg text-st-progress-text',
+  resolved: 'bg-st-resolved-bg text-st-resolved-text',
+  closed: 'bg-st-closed-bg text-st-closed-text border border-st-closed-border',
+  rejected: 'bg-st-rejected-bg text-st-rejected-text',
 }
 
 // Complaint priorities
@@ -58,10 +60,10 @@ export function Badge({ colors, children }) {
 
 // Complaint status badge
 export function StatusBadge({ status, label }) {
-  const config = STATUSES[status]
-  if (!config) return null
+  const colors = STATUS_COLORS[status]
+  if (!colors) return null
 
-  return <Badge colors={config.colors}>{label ?? config.label}</Badge>
+  return <Badge colors={colors}>{label ?? STATUS_LABELS[status]}</Badge>
 }
 
 // Account status badge

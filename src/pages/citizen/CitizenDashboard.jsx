@@ -10,6 +10,7 @@ import NewComplaintButton from '../../components/NewComplaintButton'
 import NotificationList from '../../components/NotificationList'
 import HBarList from '../../components/charts/HBarList'
 import { CITIZEN_LINKS } from '../../constants/navigation'
+import { STATUS_LABELS } from '../../constants/statuses'
 import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 
 // Demo data — loaded from the backend later
@@ -25,11 +26,11 @@ const UPDATES = [
   { id: 3, status: 'resolved', title: 'تم حل شكواك', text: 'CMP-004533 — قيّم الخدمة', time: 'قبل 3 أيام' },
 ]
 const BY_STATUS = [
-  { label: 'قيد المراجعة', value: 1 },
-  { label: 'محوّلة', value: 1 },
-  { label: 'قيد المعالجة', value: 2 },
-  { label: 'تم الحل', value: 7 },
-  { label: 'مغلقة', value: 1 },
+  { label: STATUS_LABELS.review, value: 1 },
+  { label: STATUS_LABELS.assigned, value: 1 },
+  { label: STATUS_LABELS.in_progress, value: 2 },
+  { label: STATUS_LABELS.resolved, value: 7 },
+  { label: STATUS_LABELS.closed, value: 1 },
 ]
 
 export default function CitizenDashboard() {
