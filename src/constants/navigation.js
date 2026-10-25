@@ -28,6 +28,14 @@ export const CITIZEN_LINKS = {
   profile: '/citizen/profile',
 }
 
+// Officer page links
+export const OFFICER_LINKS = {
+  dashboard: '/officer',
+  complaints: '/officer/complaints',
+  notifications: '/officer/notifications',
+  profile: '/officer/profile',
+}
+
 export const MENUS = {
   citizen: [
     { to: CITIZEN_LINKS.dashboard, label: 'لوحة التحكم', icon: LayoutGrid, end: true },
@@ -37,10 +45,10 @@ export const MENUS = {
     { to: CITIZEN_LINKS.profile, label: 'الملف الشخصي', icon: CircleUserRound },
   ],
   officer: [
-    { to: '/officer', label: 'لوحة التحكم', icon: LayoutGrid, end: true },
-    { to: '/officer/complaints', label: 'الشكاوى المسندة إليّ', icon: List },
-    { to: '/officer/notifications', label: 'الإشعارات', icon: Bell, countKey: 'notifications' },
-    { to: '/officer/profile', label: 'الملف الشخصي', icon: CircleUserRound },
+    { to: OFFICER_LINKS.dashboard, label: 'لوحة التحكم', icon: LayoutGrid, end: true },
+    { to: OFFICER_LINKS.complaints, label: 'الشكاوى المسندة إليّ', icon: List },
+    { to: OFFICER_LINKS.notifications, label: 'الإشعارات', icon: Bell, countKey: 'notifications' },
+    { to: OFFICER_LINKS.profile, label: 'الملف الشخصي', icon: CircleUserRound },
   ],
   admin: [
     { to: '/admin', label: 'لوحة التحكم', icon: LayoutGrid, end: true },

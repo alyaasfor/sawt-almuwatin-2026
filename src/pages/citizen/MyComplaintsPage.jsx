@@ -9,11 +9,12 @@ import Pagination from '../../components/Pagination'
 import ComplaintsTable from '../../components/ComplaintsTable'
 import NewComplaintButton from '../../components/NewComplaintButton'
 import { COMPLAINT_TYPES } from '../../constants/complaintTypes'
+import { CITIZEN_LINKS } from '../../constants/navigation'
 import { STATUS_LABELS } from '../../constants/statuses'
 import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
+import { DAY } from '../../utils/formatDate'
 
 const PAGE_SIZE = 7
-const DAY = 24 * 60 * 60 * 1000
 
 // Each tab groups one or more status keys
 const TABS = [
@@ -89,7 +90,7 @@ export default function MyComplaintsPage() {
       />
 
       <Card>
-        <ComplaintsTable rows={rows} withView />
+        <ComplaintsTable rows={rows} linkTo={(row) => `${CITIZEN_LINKS.complaints}/${row.id}`} />
         {rows.length > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-label text-ink-2">

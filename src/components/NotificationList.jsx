@@ -1,16 +1,20 @@
 // K5 — Notifications / updates list · Alia
 
-import { Archive, Check, CircleAlert, Forward, RefreshCw } from 'lucide-react'
+import { AlarmClock, Archive, Check, CircleAlert, Forward, RefreshCw } from 'lucide-react'
 import Button from './Button'
 
-// Icon and colors per complaint status
+const ALERT = { icon: CircleAlert, colors: 'bg-umber-50 text-umber-500' }
+
+// Icon and colors per complaint status, plus officer reminders
 const KINDS = {
   received: { icon: Check, colors: 'bg-forest-50 text-forest-700' },
   assigned: { icon: Forward, colors: 'bg-forest-50 text-forest-700' },
   in_progress: { icon: RefreshCw, colors: 'bg-forest-50 text-forest-700' },
   resolved: { icon: Check, colors: 'bg-forest-700 text-white' },
   closed: { icon: Archive, colors: 'bg-wheat-50 text-wheat-600' },
-  rejected: { icon: CircleAlert, colors: 'bg-umber-50 text-umber-500' },
+  rejected: ALERT,
+  reminder: { icon: AlarmClock, colors: 'bg-wheat-50 text-wheat-600' },
+  late: ALERT,
 }
 
 // items = [{ id, status, title, text, time, unread?, to? }]; «to» adds a «عرض» button

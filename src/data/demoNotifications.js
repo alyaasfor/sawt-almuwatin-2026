@@ -7,3 +7,9 @@ export const DEMO_NOTIFICATIONS = [
   { id: 5, complaintId: 'CMP-004410', status: 'closed', title: 'تم إغلاق شكواك', text: 'CMP-004410 — شكرًا لتعاونك', time: '20/09' },
   { id: 6, complaintId: 'CMP-004302', status: 'rejected', title: 'رُفضت شكواك', text: 'CMP-004302 — السبب: خارج اختصاص البلدية', time: '04/09' },
 ]
+
+export const DEMO_OFFICER_NOTIFICATIONS = [
+  { id: 1, complaintId: 'CMP-004842', status: 'assigned', title: 'شكوى جديدة مسندة إليك', text: 'CMP-004842 — أولوية عالية', time: 'منذ 20 د', unread: true },
+  { id: 2, complaintId: 'CMP-004817', status: 'reminder', title: 'مطلوب تحديث الحالة', text: 'CMP-004817 — مضى يومان دون تحديث', time: 'منذ ساعة', unread: true },
+  { id: 3, complaintId: 'CMP-004791', status: 'late', title: 'تجاوز المهلة', text: 'CMP-004791 — انهيار جزئي في الرصيف', time: 'منذ 3 س' },
+]

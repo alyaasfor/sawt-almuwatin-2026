@@ -8,3 +8,6 @@ export const STATUS_LABELS = {
   closed: 'مغلقة',
   rejected: 'مرفوضة',
 }
+
+// Statuses with no more work to do
+export const DONE_STATUSES = ['resolved', 'closed', 'rejected']

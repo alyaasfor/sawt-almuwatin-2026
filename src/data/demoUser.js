@@ -14,3 +14,10 @@ export const DEMO_CITIZEN = {
   joinedAt: '2025-03-12',
   notifications: 3,
 }
+
+export const DEMO_OFFICER = {
+  name: 'م. خالد العتيبي',
+  subtitle: 'قسم الطرق والحفريات',
+  role: 'officer',
+  notifications: 2,
+}
