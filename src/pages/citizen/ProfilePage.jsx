@@ -1,0 +1,98 @@
+// Citizen profile: account summary, personal data and password · Alia
+
+import { useState } from 'react'
+import { Bell } from 'lucide-react'
+import PageHeader from '../../layouts/PageHeader'
+import Card from '../../components/Card'
+import Avatar from '../../components/Avatar'
+import Button from '../../components/Button'
+import InfoList from '../../components/InfoList'
+import TextField from '../../components/TextField'
+import { CITIZEN_LINKS } from '../../constants/navigation'
+import { NEW_PASSWORD_FIELDS, PASSWORD_MISMATCH } from '../../constants/passwordFields'
+import { DEMO_CITIZEN } from '../../data/demoUser'
+import { DATE_ONLY, formatDate } from '../../utils/formatDate'
+
+const PERSONAL_FIELDS = [
+  { name: 'firstName', label: 'الاسم الأول' },
+  { name: 'lastName', label: 'اسم العائلة' },
+  { name: 'phone', label: 'رقم الجوال', type: 'tel', dir: 'ltr' },
+  { name: 'email', label: 'البريد الإلكتروني', type: 'email', dir: 'ltr' },
+]
+const PASSWORD_FIELDS = [
+  { name: 'currentPassword', label: 'كلمة المرور الحالية', type: 'password', autoComplete: 'current-password' },
+  ...NEW_PASSWORD_FIELDS,
+]
+
+export default function ProfilePage() {
+  const user = DEMO_CITIZEN
+  const [passwordError, setPasswordError] = useState('')
+
+  const account = [
+    { label: 'رقم الهوية', value: <span dir="ltr">{user.nationalId}</span> },
+    { label: 'تاريخ التسجيل', value: formatDate(user.joinedAt, DATE_ONLY) },
+  ]
+
+  // Demo: the backend saves the data later
+  const saveProfile = (event) => event.preventDefault()
+
+  const changePassword = (event) => {
+    event.preventDefault()
+    const { password, confirmPassword } = Object.fromEntries(new FormData(event.target))
+    setPasswordError(password === confirmPassword ? '' : PASSWORD_MISMATCH)
+  }
+
+  return (
+    <>
+      <PageHeader title="الملف الشخصي" subtitle="بيانات حسابك وكلمة المرور" />
+
+      <div className="grid items-start gap-4 lg:grid-cols-3">
+        <aside className="flex flex-col gap-4">
+          <Card>
+            <div className="flex items-center gap-3">
+              <Avatar name={user.name} />
+              <div>
+                <b className="block text-h4 text-forest-700">{user.name}</b>
+                <span className="text-label text-ink-2">{user.subtitle}</span>
+              </div>
+            </div>
+            <InfoList items={account} />
+          </Card>
+
+          <Button to={CITIZEN_LINKS.notifications} variant="secondary">
+            <Bell size={16} />
+            تفضيلات الإشعارات
+          </Button>
+        </aside>
+
+        <div className="flex flex-col gap-4 lg:col-span-2">
+          <Card title="البيانات الشخصية">
+            <form onSubmit={saveProfile} className="flex flex-col gap-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                {PERSONAL_FIELDS.map((field) => (
+                  <TextField key={field.name} defaultValue={user[field.name]} required {...field} />
+                ))}
+              </div>
+              <Button type="submit" className="self-start">
+                حفظ التغييرات
+              </Button>
+            </form>
+          </Card>
+
+          <Card title="تغيير كلمة المرور">
+            <form onSubmit={changePassword} className="flex flex-col gap-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                {PASSWORD_FIELDS.map((field) => (
+                  <TextField key={field.name} required error={field.name === 'confirmPassword' ? passwordError : undefined} {...field} />
+                ))}
+              </div>
+              <Button type="submit" variant="secondary" className="self-start">
+                تحديث كلمة المرور
+              </Button>
+            </form>
+          </Card>
+        </div>
+      </div>
+    </>
+  )
+}

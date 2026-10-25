@@ -9,11 +9,9 @@ import ImageUpload from '../../components/ImageUpload'
 import Alert from '../../components/Alert'
 import { COMPLAINT_TYPES } from '../../constants/complaintTypes'
 import { COMPLAINT_STEPS } from '../../constants/complaintSteps'
+import { DEMO_CITIZEN } from '../../data/demoUser'
 
 const TYPE_OPTIONS = [{ value: '', label: 'اختر نوع المشكلة' }, ...COMPLAINT_TYPES]
-
-// Demo data — loaded from the backend later
-const CITIZEN = { name: 'محمد الشمري', phone: '0554321•••', email: 'm.salem@mail.com' }
 
 export default function NewComplaintPage() {
   const [params] = useSearchParams()
@@ -43,9 +41,9 @@ export default function NewComplaintPage() {
 
         <aside className="flex flex-col gap-4">
           <Card title="بيانات المواطن">
-            <TextField label="الاسم" defaultValue={CITIZEN.name} readOnly />
-            <TextField label="رقم الجوال" defaultValue={CITIZEN.phone} dir="ltr" readOnly />
-            <TextField label="البريد الإلكتروني" defaultValue={CITIZEN.email} dir="ltr" readOnly />
+            <TextField label="الاسم" defaultValue={DEMO_CITIZEN.name} readOnly />
+            <TextField label="رقم الجوال" defaultValue={DEMO_CITIZEN.phone} dir="ltr" readOnly />
+            <TextField label="البريد الإلكتروني" defaultValue={DEMO_CITIZEN.email} dir="ltr" readOnly />
             <p className="text-caption text-ink-2">تُعبأ تلقائيًا من حسابك، ويمكن تعديلها من الملف الشخصي.</p>
           </Card>
 

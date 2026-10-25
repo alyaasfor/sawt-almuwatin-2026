@@ -15,9 +15,7 @@ import { TYPE_LABELS } from '../../constants/complaintTypes'
 import { CITIZEN_LINKS } from '../../constants/navigation'
 import { STATUS_LABELS } from '../../constants/statuses'
 import { DEMO_COMPLAINTS, DEMO_DETAILS } from '../../data/demoComplaints'
-import { formatDate } from '../../utils/formatDate'
-
-const DATE_ONLY = { dateStyle: 'short' }
+import { DATE_ONLY, formatDate } from '../../utils/formatDate'
 
 // Normal path of a complaint; «rejected» is shown apart
 const STATUS_PATH = ['received', 'review', 'assigned', 'in_progress', 'resolved', 'closed']

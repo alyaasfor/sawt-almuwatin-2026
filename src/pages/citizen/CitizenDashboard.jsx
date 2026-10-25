@@ -12,6 +12,7 @@ import HBarList from '../../components/charts/HBarList'
 import { CITIZEN_LINKS } from '../../constants/navigation'
 import { STATUS_LABELS } from '../../constants/statuses'
 import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
+import { DEMO_NOTIFICATIONS } from '../../data/demoNotifications'
 
 // Demo data — loaded from the backend later
 const STATS = [
@@ -19,11 +20,6 @@ const STATS = [
   { icon: RefreshCw, value: 3, label: 'قيد المعالجة' },
   { icon: Check, value: 7, label: 'تم حلها' },
   { icon: Archive, value: 1, label: 'مغلقة' },
-]
-const UPDATES = [
-  { id: 1, status: 'in_progress', title: 'بدأت معالجة شكواك', text: 'CMP-004817 — قسم الطرق والحفريات', time: 'منذ ساعتين', unread: true },
-  { id: 2, status: 'assigned', title: 'حُوّلت شكواك إلى المختص', text: 'CMP-004702 — قسم الإنارة', time: 'أمس', unread: true },
-  { id: 3, status: 'resolved', title: 'تم حل شكواك', text: 'CMP-004533 — قيّم الخدمة', time: 'قبل 3 أيام' },
 ]
 const BY_STATUS = [
   { label: STATUS_LABELS.review, value: 1 },
@@ -68,7 +64,7 @@ export default function CitizenDashboard() {
             </Button>
           }
         >
-          <NotificationList items={UPDATES} />
+          <NotificationList items={DEMO_NOTIFICATIONS.slice(0, 3)} />
         </Card>
         <Card title="شكاواي حسب الحالة">
           <HBarList data={BY_STATUS} />

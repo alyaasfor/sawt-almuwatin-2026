@@ -1,22 +1,25 @@
 // K5 — Notifications / updates list · Alia
 
-import { Check, CircleAlert, Forward, RefreshCw } from 'lucide-react'
+import { Archive, Check, CircleAlert, Forward, RefreshCw } from 'lucide-react'
+import Button from './Button'
 
 // Icon and colors per complaint status
 const KINDS = {
+  received: { icon: Check, colors: 'bg-forest-50 text-forest-700' },
   assigned: { icon: Forward, colors: 'bg-forest-50 text-forest-700' },
   in_progress: { icon: RefreshCw, colors: 'bg-forest-50 text-forest-700' },
   resolved: { icon: Check, colors: 'bg-forest-700 text-white' },
+  closed: { icon: Archive, colors: 'bg-wheat-50 text-wheat-600' },
   rejected: { icon: CircleAlert, colors: 'bg-umber-50 text-umber-500' },
 }
 
-// items = [{ id, status, title, text, time, unread? }]
+// items = [{ id, status, title, text, time, unread?, to? }]; «to» adds a «عرض» button
 export default function NotificationList({ items, empty = 'لا توجد تحديثات بعد' }) {
   if (items.length === 0) return <p className="py-6 text-center text-table text-ink-2">{empty}</p>
 
   return (
     <ul>
-      {items.map(({ id, status, title, text, time, unread }) => {
+      {items.map(({ id, status, title, text, time, unread, to }) => {
         const { icon: Icon, colors } = KINDS[status] ?? KINDS.in_progress
 
         return (
@@ -30,6 +33,11 @@ export default function NotificationList({ items, empty = 'لا توجد تحد�
               <span className="block truncate text-label text-ink-2">{text}</span>
             </div>
             <time className="shrink-0 text-caption text-ink-2">{time}</time>
+            {to && (
+              <Button to={to} variant="secondary" size="sm">
+                عرض
+              </Button>
+            )}
           </li>
         )
       })}

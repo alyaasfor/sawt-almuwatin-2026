@@ -14,17 +14,19 @@ import ComplaintLocationPage from './pages/citizen/ComplaintLocationPage'
 import ComplaintSentPage from './pages/citizen/ComplaintSentPage'
 import MyComplaintsPage from './pages/citizen/MyComplaintsPage'
 import ComplaintDetailsPage from './pages/citizen/ComplaintDetailsPage'
+import NotificationsPage from './pages/citizen/NotificationsPage'
+import ProfilePage from './pages/citizen/ProfilePage'
 import { AUTH_LINKS, CITIZEN_LINKS, MENUS } from './constants/navigation'
 import { COMPLAINT_STEPS } from './constants/complaintSteps'
-
-// Demo user — replaced by the logged-in user (AuthContext) later
-const CITIZEN = { name: 'محمد الشمري', subtitle: 'مواطن', role: 'citizen', notifications: 4 }
+import { DEMO_CITIZEN } from './data/demoUser'
 
 // Built citizen pages; the rest of the menu shows a placeholder for now
 const CITIZEN_PAGES = {
   [CITIZEN_LINKS.dashboard]: <CitizenDashboard />,
   [CITIZEN_LINKS.newComplaint]: <NewComplaintPage />,
   [CITIZEN_LINKS.complaints]: <MyComplaintsPage />,
+  [CITIZEN_LINKS.notifications]: <NotificationsPage />,
+  [CITIZEN_LINKS.profile]: <ProfilePage />,
 }
 
 export default function App() {
@@ -38,7 +40,7 @@ export default function App() {
           <Route path={AUTH_LINKS.forgotPassword.to} element={<ForgotPasswordPage />} />
         </Route>
 
-        <Route path={CITIZEN_LINKS.dashboard} element={<DashboardLayout user={CITIZEN} counts={{ notifications: CITIZEN.notifications }} />}>
+        <Route path={CITIZEN_LINKS.dashboard} element={<DashboardLayout user={DEMO_CITIZEN} counts={{ notifications: DEMO_CITIZEN.notifications }} />}>
           {MENUS.citizen.map(({ to, label }) => (
             <Route key={to} path={to} element={CITIZEN_PAGES[to] ?? <PageHeader title={label} subtitle="قريبًا" />} />
           ))}
