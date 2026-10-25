@@ -19,13 +19,22 @@ export const PORTAL_NAMES = {
   admin: 'بوابة مدير النظام',
 }
 
+// Citizen page links, written once and used everywhere
+export const CITIZEN_LINKS = {
+  dashboard: '/citizen',
+  newComplaint: '/citizen/new',
+  complaints: '/citizen/complaints',
+  notifications: '/citizen/notifications',
+  profile: '/citizen/profile',
+}
+
 export const MENUS = {
   citizen: [
-    { to: '/citizen', label: 'لوحة التحكم', icon: LayoutGrid, end: true },
-    { to: '/citizen/new', label: 'تقديم شكوى', icon: Plus },
-    { to: '/citizen/complaints', label: 'شكاواي', icon: List },
-    { to: '/citizen/notifications', label: 'الإشعارات', icon: Bell, countKey: 'notifications' },
-    { to: '/citizen/profile', label: 'الملف الشخصي', icon: CircleUserRound },
+    { to: CITIZEN_LINKS.dashboard, label: 'لوحة التحكم', icon: LayoutGrid, end: true },
+    { to: CITIZEN_LINKS.newComplaint, label: 'تقديم شكوى', icon: Plus },
+    { to: CITIZEN_LINKS.complaints, label: 'شكاواي', icon: List },
+    { to: CITIZEN_LINKS.notifications, label: 'الإشعارات', icon: Bell, countKey: 'notifications' },
+    { to: CITIZEN_LINKS.profile, label: 'الملف الشخصي', icon: CircleUserRound },
   ],
   officer: [
     { to: '/officer', label: 'لوحة التحكم', icon: LayoutGrid, end: true },
@@ -48,7 +57,7 @@ export const MENUS = {
 // Public pages: top links and footer links
 export const PUBLIC_LINKS = [
   { to: '/', label: 'الرئيسية' },
-  { to: '/citizen/new', label: 'تقديم شكوى' },
+  { to: CITIZEN_LINKS.newComplaint, label: 'تقديم شكوى' },
   { to: '/#track', label: 'متابعة شكوى' },
   { to: '/#steps', label: 'خطوات الاستخدام' },
   { to: '/#contact', label: 'تواصل معنا' },

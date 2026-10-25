@@ -5,6 +5,7 @@ import Card from '../components/Card'
 import Stepper from '../components/Stepper'
 import Button from '../components/Button'
 import { COMPLAINT_STEPS } from '../constants/complaintSteps'
+import { CITIZEN_LINKS } from '../constants/navigation'
 
 const LABELS = COMPLAINT_STEPS.map(({ label }) => label)
 
@@ -36,7 +37,7 @@ export default function ComplaintForm({ step, title, subtitle, submitLabel, onSu
               السابق
             </Button>
           ) : (
-            <Button to="/citizen" variant="link">
+            <Button to={CITIZEN_LINKS.dashboard} variant="link">
               إلغاء
             </Button>
           )}

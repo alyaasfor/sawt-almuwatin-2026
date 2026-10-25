@@ -1,0 +1,103 @@
+// 09 — My complaints: tabs, search, filters and table · Alia
+
+import { useState } from 'react'
+import PageHeader from '../../layouts/PageHeader'
+import Card from '../../components/Card'
+import Tabs from '../../components/Tabs'
+import SearchFilters from '../../components/SearchFilters'
+import Pagination from '../../components/Pagination'
+import ComplaintsTable from '../../components/ComplaintsTable'
+import NewComplaintButton from '../../components/NewComplaintButton'
+import { COMPLAINT_TYPES } from '../../constants/complaintTypes'
+import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
+
+const PAGE_SIZE = 6
+const DAY = 24 * 60 * 60 * 1000
+
+// Each tab groups one or more status keys
+const TABS = [
+  { value: 'all', label: 'الكل' },
+  { value: 'review', label: 'قيد المراجعة', statuses: ['received', 'review'] },
+  { value: 'progress', label: 'قيد المعالجة', statuses: ['assigned', 'in_progress'] },
+  { value: 'resolved', label: 'تم الحل', statuses: ['resolved'] },
+  { value: 'closed', label: 'مغلقة', statuses: ['closed'] },
+  { value: 'rejected', label: 'مرفوضة', statuses: ['rejected'] },
+]
+
+const FILTERS = [
+  { name: 'type', label: 'النوع', options: [{ value: '', label: 'الكل' }, ...COMPLAINT_TYPES] },
+  {
+    name: 'period',
+    label: 'الفترة',
+    options: [
+      { value: '', label: 'الكل' },
+      { value: '30', label: 'آخر شهر' },
+      { value: '90', label: 'آخر 3 أشهر' },
+      { value: '365', label: 'آخر سنة' },
+    ],
+  },
+]
+
+const EMPTY_QUERY = { tab: 'all', search: '', type: '', period: '' }
+
+const inTab = (tab, status) => !tab.statuses || tab.statuses.includes(status)
+
+export default function MyComplaintsPage() {
+  const complaints = DEMO_COMPLAINTS
+  const [query, setQuery] = useState(EMPTY_QUERY)
+  const [page, setPage] = useState(1)
+
+  // Any change starts again from page 1
+  const change = (name, value) => {
+    setQuery({ ...query, [name]: value })
+    setPage(1)
+  }
+  const clear = () => {
+    setQuery({ ...EMPTY_QUERY, tab: query.tab })
+    setPage(1)
+  }
+
+  const tab = TABS.find(({ value }) => value === query.tab)
+  const text = query.search.trim().toUpperCase()
+  const visible = complaints.filter(
+    (complaint) =>
+      inTab(tab, complaint.status) &&
+      (!query.type || complaint.type === query.type) &&
+      (!query.period || Date.now() - new Date(complaint.createdAt) <= query.period * DAY) &&
+      (!text || complaint.id.includes(text) || complaint.title.includes(text)),
+  )
+
+  const first = (page - 1) * PAGE_SIZE
+  const rows = visible.slice(first, first + PAGE_SIZE)
+  const tabs = TABS.map((item) => ({ ...item, count: complaints.filter(({ status }) => inTab(item, status)).length }))
+
+  return (
+    <>
+      <PageHeader title="شكاواي" subtitle={`${complaints.length} شكوى`} actions={<NewComplaintButton />} />
+
+      <Tabs tabs={tabs} value={query.tab} onChange={(value) => change('tab', value)} />
+
+      <SearchFilters
+        search={query.search}
+        onSearch={(value) => change('search', value)}
+        placeholder="ابحث برقم الشكوى أو العنوان…"
+        filters={FILTERS}
+        values={query}
+        onChange={change}
+        onClear={clear}
+      />
+
+      <Card>
+        <ComplaintsTable rows={rows} withView />
+        {rows.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="text-label text-ink-2">
+              عرض {first + 1}–{first + rows.length} من {visible.length}
+            </span>
+            <Pagination page={page} total={Math.ceil(visible.length / PAGE_SIZE)} onChange={setPage} />
+          </div>
+        )}
+      </Card>
+    </>
+  )
+}

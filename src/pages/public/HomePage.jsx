@@ -8,6 +8,7 @@ import Card from '../../components/Card'
 import StatCard from '../../components/StatCard'
 import TextField from '../../components/TextField'
 import { COMPLAINT_TYPES } from '../../constants/complaintTypes'
+import { CITIZEN_LINKS } from '../../constants/navigation'
 import { CONTAINER, PAGE } from '../../layouts/container'
 
 const HEADING = 'text-h3 font-bold text-forest-700'
@@ -67,7 +68,7 @@ export default function HomePage() {
             {COMPLAINT_TYPES.map(({ value, label, icon: Icon }) => (
               <Link
                 key={value}
-                to={`/citizen/new?type=${value}`}
+                to={`${CITIZEN_LINKS.newComplaint}?type=${value}`}
                 className="flex flex-col items-center gap-2 rounded-card border border-line bg-white p-4 text-table font-medium text-ink hover:border-forest-500"
               >
                 <span className="flex size-10.5 items-center justify-center rounded-icon bg-forest-50 text-forest-700">
@@ -103,7 +104,7 @@ function Hero() {
           </h1>
           <p className="text-body-lg text-hero-text">منصة رسمية لاستقبال شكاوى الخدمات البلدية وتحويلها للجهة المختصة ومتابعتها حتى الإغلاق.</p>
           <div className="mt-2 flex flex-wrap gap-3">
-            <Button to="/citizen/new" variant="highlight" size="lg">
+            <Button to={CITIZEN_LINKS.newComplaint} variant="highlight" size="lg">
               تقديم شكوى جديدة
             </Button>
             <Button to="/#track" variant="light" size="lg">

@@ -10,16 +10,15 @@ import Alert from '../../components/Alert'
 import { StatusBadge } from '../../components/Badges'
 import { TYPE_LABELS } from '../../constants/complaintTypes'
 import { COMPLAINT_STEPS } from '../../constants/complaintSteps'
-
-// Latin digits, e.g. 24/10/2026, 7:30 م
-const formatDate = (iso) => new Date(iso).toLocaleString('ar-u-nu-latn', { dateStyle: 'short', timeStyle: 'short' })
+import { CITIZEN_LINKS } from '../../constants/navigation'
+import { formatDate } from '../../utils/formatDate'
 
 export default function ComplaintSentPage() {
   const { state: complaint } = useLocation()
   const [copied, setCopied] = useState(false)
 
   // Opened without a sent complaint: go to the dashboard
-  if (!complaint) return <Navigate to="/citizen" replace />
+  if (!complaint) return <Navigate to={CITIZEN_LINKS.dashboard} replace />
 
   const copyId = async () => {
     await navigator.clipboard.writeText(complaint.id)
@@ -73,8 +72,8 @@ export default function ComplaintSentPage() {
       <Alert title="ماذا بعد؟">تُراجع الشكوى وتُحوَّل للقسم المختص خلال يوم عمل، والمدة المتوقعة للمعالجة 3–5 أيام عمل.</Alert>
 
       <div className="flex flex-wrap justify-center gap-3">
-        <Button to="/citizen/complaints">متابعة الشكوى</Button>
-        <Button to="/citizen" variant="secondary">
+        <Button to={CITIZEN_LINKS.complaints}>متابعة الشكوى</Button>
+        <Button to={CITIZEN_LINKS.dashboard} variant="secondary">
           العودة للوحة التحكم
         </Button>
         <Button to={COMPLAINT_STEPS[0].to} variant="secondary">

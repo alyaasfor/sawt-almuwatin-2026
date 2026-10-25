@@ -12,7 +12,8 @@ import CitizenDashboard from './pages/citizen/CitizenDashboard'
 import NewComplaintPage from './pages/citizen/NewComplaintPage'
 import ComplaintLocationPage from './pages/citizen/ComplaintLocationPage'
 import ComplaintSentPage from './pages/citizen/ComplaintSentPage'
-import { MENUS } from './constants/navigation'
+import MyComplaintsPage from './pages/citizen/MyComplaintsPage'
+import { AUTH_LINKS, CITIZEN_LINKS, MENUS } from './constants/navigation'
 import { COMPLAINT_STEPS } from './constants/complaintSteps'
 
 // Demo user — replaced by the logged-in user (AuthContext) later
@@ -20,8 +21,9 @@ const CITIZEN = { name: 'محمد الشمري', subtitle: 'مواطن', role: '
 
 // Built citizen pages; the rest of the menu shows a placeholder for now
 const CITIZEN_PAGES = {
-  '/citizen': <CitizenDashboard />,
-  '/citizen/new': <NewComplaintPage />,
+  [CITIZEN_LINKS.dashboard]: <CitizenDashboard />,
+  [CITIZEN_LINKS.newComplaint]: <NewComplaintPage />,
+  [CITIZEN_LINKS.complaints]: <MyComplaintsPage />,
 }
 
 export default function App() {
@@ -30,17 +32,18 @@ export default function App() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path={AUTH_LINKS.login.to} element={<LoginPage />} />
+          <Route path={AUTH_LINKS.register.to} element={<RegisterPage />} />
+          <Route path={AUTH_LINKS.forgotPassword.to} element={<ForgotPasswordPage />} />
         </Route>
 
-        <Route path="/citizen" element={<DashboardLayout user={CITIZEN} counts={{ notifications: CITIZEN.notifications }} />}>
+        <Route path={CITIZEN_LINKS.dashboard} element={<DashboardLayout user={CITIZEN} counts={{ notifications: CITIZEN.notifications }} />}>
           {MENUS.citizen.map(({ to, label }) => (
             <Route key={to} path={to} element={CITIZEN_PAGES[to] ?? <PageHeader title={label} subtitle="قريبًا" />} />
           ))}
           <Route path={COMPLAINT_STEPS[1].to} element={<ComplaintLocationPage />} />
           <Route path={COMPLAINT_STEPS[2].to} element={<ComplaintSentPage />} />
+          <Route path={`${CITIZEN_LINKS.complaints}/:id`} element={<PageHeader title="تفاصيل الشكوى" subtitle="قريبًا" />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" />} />
