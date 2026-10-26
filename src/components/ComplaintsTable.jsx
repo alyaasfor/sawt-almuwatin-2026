@@ -19,7 +19,7 @@ function daysText(days) {
 }
 
 // «—» when the work is done, a late flag when the due date has passed
-function Deadline({ dueDate, status }) {
+export function Deadline({ dueDate, status }) {
   if (DONE_STATUSES.includes(status)) return '—'
   const days = daysLeft(dueDate)
   return days < 0 ? <LateFlag days={-days} /> : daysText(days)

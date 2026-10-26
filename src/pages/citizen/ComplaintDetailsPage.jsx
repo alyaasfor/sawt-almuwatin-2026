@@ -9,6 +9,7 @@ import Stepper from '../../components/Stepper'
 import Button from '../../components/Button'
 import Alert from '../../components/Alert'
 import InfoList from '../../components/InfoList'
+import ImageGrid from '../../components/ImageGrid'
 import MapPlaceholder from '../../components/MapPlaceholder'
 import { StatusBadge } from '../../components/Badges'
 import { TYPE_LABELS } from '../../constants/complaintTypes'
@@ -73,13 +74,7 @@ export default function ComplaintDetailsPage() {
           </Card>
 
           <Card title="الصور">
-            <div className="grid grid-cols-3 gap-3">
-              {complaint.images.map((label) => (
-                <div key={label} className="flex aspect-4/3 items-center justify-center rounded-card border border-img-border bg-img-1 p-2 text-center text-label text-ink-2">
-                  {label}
-                </div>
-              ))}
-            </div>
+            <ImageGrid images={complaint.images} />
           </Card>
         </div>
 

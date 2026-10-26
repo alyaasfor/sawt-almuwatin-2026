@@ -6,23 +6,24 @@ import Sidebar from './Sidebar'
 import Topbar from './Topbar'
 import BottomNav from './BottomNav'
 
-export default function DashboardLayout({ user, counts = {}, onLogout }) {
+export default function DashboardLayout({ user, onLogout }) {
+  // Menu badges, e.g. unread notifications
+  const counts = { notifications: user.notifications }
   const [drawerOpen, setDrawerOpen] = useState(false)
   const openDrawer = () => setDrawerOpen(true)
   const closeDrawer = () => setDrawerOpen(false)
-  const sidebarProps = { user, counts, onLogout }
 
   return (
     <div className="flex h-dvh bg-page">
       <div className="hidden md:block">
-        <Sidebar {...sidebarProps} />
+        <Sidebar user={user} counts={counts} onLogout={onLogout} />
       </div>
 
       {drawerOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
           <button type="button" onClick={closeDrawer} className="absolute inset-0 bg-forest-900/40" aria-label="إغلاق" />
           <div className="absolute inset-y-0 start-0">
-            <Sidebar {...sidebarProps} drawer onNavigate={closeDrawer} />
+            <Sidebar user={user} counts={counts} drawer onNavigate={closeDrawer} onLogout={onLogout} />
           </div>
         </div>
       )}

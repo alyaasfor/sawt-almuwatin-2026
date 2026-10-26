@@ -17,6 +17,9 @@ import ComplaintDetailsPage from './pages/citizen/ComplaintDetailsPage'
 import NotificationsPage from './pages/citizen/NotificationsPage'
 import ProfilePage from './pages/citizen/ProfilePage'
 import OfficerDashboard from './pages/officer/OfficerDashboard'
+import AssignedComplaintsPage from './pages/officer/AssignedComplaintsPage'
+import ComplaintHandlingPage from './pages/officer/ComplaintHandlingPage'
+import UpdateStatusPage from './pages/officer/UpdateStatusPage'
 import { AUTH_LINKS, CITIZEN_LINKS, MENUS, OFFICER_LINKS } from './constants/navigation'
 import { COMPLAINT_STEPS } from './constants/complaintSteps'
 import { DEMO_CITIZEN, DEMO_OFFICER } from './data/demoUser'
@@ -31,6 +34,7 @@ const CITIZEN_PAGES = {
 }
 const OFFICER_PAGES = {
   [OFFICER_LINKS.dashboard]: <OfficerDashboard />,
+  [OFFICER_LINKS.complaints]: <AssignedComplaintsPage />,
 }
 
 // One route per menu link of the role
@@ -48,16 +52,17 @@ export default function App() {
           <Route path={AUTH_LINKS.forgotPassword.to} element={<ForgotPasswordPage />} />
         </Route>
 
-        <Route path={CITIZEN_LINKS.dashboard} element={<DashboardLayout user={DEMO_CITIZEN} counts={{ notifications: DEMO_CITIZEN.notifications }} />}>
+        <Route path={CITIZEN_LINKS.dashboard} element={<DashboardLayout user={DEMO_CITIZEN} />}>
           {menuRoutes('citizen', CITIZEN_PAGES)}
           <Route path={COMPLAINT_STEPS[1].to} element={<ComplaintLocationPage />} />
           <Route path={COMPLAINT_STEPS[2].to} element={<ComplaintSentPage />} />
           <Route path={`${CITIZEN_LINKS.complaints}/:id`} element={<ComplaintDetailsPage />} />
         </Route>
 
-        <Route path={OFFICER_LINKS.dashboard} element={<DashboardLayout user={DEMO_OFFICER} counts={{ notifications: DEMO_OFFICER.notifications }} />}>
+        <Route path={OFFICER_LINKS.dashboard} element={<DashboardLayout user={DEMO_OFFICER} />}>
           {menuRoutes('officer', OFFICER_PAGES)}
-          <Route path={`${OFFICER_LINKS.complaints}/:id`} element={<PageHeader title="تفاصيل الشكوى ومعالجتها" subtitle="قريبًا" />} />
+          <Route path={`${OFFICER_LINKS.complaints}/:id`} element={<ComplaintHandlingPage />} />
+          <Route path={`${OFFICER_LINKS.complaints}/:id/update`} element={<UpdateStatusPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" />} />

@@ -4,6 +4,7 @@ import { Check, CircleAlert, Inbox, RefreshCw } from 'lucide-react'
 import PageHeader from '../../layouts/PageHeader'
 import Button from '../../components/Button'
 import Card from '../../components/Card'
+import ViewAllButton from '../../components/ViewAllButton'
 import StatCard from '../../components/StatCard'
 import ComplaintsTable from '../../components/ComplaintsTable'
 import NotificationList from '../../components/NotificationList'
@@ -31,7 +32,7 @@ const SOLVED_THIS_WEEK = [
 
 export default function OfficerDashboard() {
   const user = DEMO_OFFICER
-  const complaints = DEMO_ASSIGNED
+  const complaints = DEMO_ASSIGNED.filter(({ officerId }) => officerId === user.id)
 
   const count = (status) => complaints.filter((complaint) => complaint.status === status).length
   const open = complaints.filter(({ status }) => !DONE_STATUSES.includes(status))
@@ -42,7 +43,7 @@ export default function OfficerDashboard() {
   const stats = [
     { icon: Inbox, value: count('assigned'), label: 'شكاوى جديدة مسندة', hint: 'بانتظار البدء' },
     { icon: RefreshCw, value: count('in_progress'), label: STATUS_LABELS.in_progress },
-    { icon: Check, value: count('resolved'), label: 'تم حلها هذا الشهر' },
+    { icon: Check, value: count('resolved'), label: STATUS_LABELS.resolved },
     { icon: CircleAlert, value: late.length, label: 'متأخرة عن المهلة', hint: 'تحتاج إجراءً', tone: 'warning' },
   ]
 
@@ -64,11 +65,7 @@ export default function OfficerDashboard() {
         <div className="min-w-0 lg:col-span-2">
           <Card
             title="شكاوى تحتاج اهتمامك"
-            action={
-              <Button to={OFFICER_LINKS.complaints} variant="link">
-                عرض الكل
-              </Button>
-            }
+            action={<ViewAllButton to={OFFICER_LINKS.complaints} />}
           >
             <ComplaintsTable rows={urgent} columns={URGENT_COLUMNS} linkTo={(row) => `${OFFICER_LINKS.complaints}/${row.id}`} />
           </Card>
@@ -82,11 +79,7 @@ export default function OfficerDashboard() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card
           title="آخر الإشعارات"
-          action={
-            <Button to={OFFICER_LINKS.notifications} variant="link">
-              عرض الكل
-            </Button>
-          }
+          action={<ViewAllButton to={OFFICER_LINKS.notifications} />}
         >
           <NotificationList items={DEMO_OFFICER_NOTIFICATIONS} />
         </Card>

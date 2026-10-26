@@ -16,6 +16,7 @@ export const DEMO_CITIZEN = {
 }
 
 export const DEMO_OFFICER = {
+  id: 'EMP-20481',
   name: 'م. خالد العتيبي',
   subtitle: 'قسم الطرق والحفريات',
   role: 'officer',
