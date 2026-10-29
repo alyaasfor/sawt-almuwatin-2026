@@ -1,5 +1,7 @@
 // K11 — Stat card · Alia
 
+import { BOX } from './styles'
+
 // Colors per tone
 const TONES = {
   normal: { color: 'text-forest-700', box: 'bg-forest-50' },
@@ -10,7 +12,7 @@ export default function StatCard({ icon: Icon, value, label, hint, tone = 'norma
   const { color, box } = TONES[tone]
 
   return (
-    <div className="flex min-h-22 items-center gap-3 rounded-card border border-line bg-white p-4">
+    <div className={`flex min-h-22 items-center gap-3 p-4 ${BOX}`}>
       <span className={`flex size-10.5 shrink-0 items-center justify-center rounded-icon ${box} ${color}`}>
         <Icon size={20} />
       </span>

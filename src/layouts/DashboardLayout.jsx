@@ -6,7 +6,10 @@ import Sidebar from './Sidebar'
 import Topbar from './Topbar'
 import BottomNav from './BottomNav'
 
-export default function DashboardLayout({ user, onLogout }) {
+export default function DashboardLayout({ user: account, onLogout }) {
+  // The photo changes from the profile page; the backend keeps it later
+  const [photo, setPhoto] = useState(account.photo)
+  const user = { ...account, photo }
   // Menu badges, e.g. unread notifications
   const counts = { notifications: user.notifications }
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -32,7 +35,7 @@ export default function DashboardLayout({ user, onLogout }) {
         <Topbar user={user} counts={counts} onMenuClick={openDrawer} />
 
         <main className="flex flex-1 flex-col gap-3 overflow-y-auto p-4 md:gap-4 md:p-6">
-          <Outlet />
+          <Outlet context={{ user, setPhoto }} />
         </main>
 
         <BottomNav role={user.role} onMoreClick={openDrawer} />

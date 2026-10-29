@@ -1,6 +1,10 @@
-// T3 — Avatar · Alia
+// T3 — Avatar: photo, or the first letter of the name · Alia
 
 const TITLES = ['م.', 'أ.', 'د.']
+const SIZES = {
+  sm: 'size-8 text-table',
+  lg: 'size-16 text-h3',
+}
 
 // First letter of the name, skipping titles like «م.»
 function getInitial(name = '') {
@@ -8,10 +12,12 @@ function getInitial(name = '') {
   return words[0]?.[0] ?? ''
 }
 
-export default function Avatar({ name, colors = 'bg-wheat-100 text-forest-700' }) {
-  return (
-    <span className={`flex size-8 shrink-0 items-center justify-center rounded-full text-table font-bold ${colors}`}>
-      {getInitial(name)}
-    </span>
+export default function Avatar({ name, src, size = 'sm', colors = 'bg-wheat-100 text-forest-700' }) {
+  const shape = `flex shrink-0 items-center justify-center rounded-full font-bold ${SIZES[size]}`
+
+  return src ? (
+    <img src={src} alt={name} className={`${shape} object-cover`} />
+  ) : (
+    <span className={`${shape} ${colors}`}>{getInitial(name)}</span>
   )
 }

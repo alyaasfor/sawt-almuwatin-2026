@@ -5,24 +5,16 @@ import Button from './Button'
 import { LateFlag, PriorityBadge, StatusBadge } from './Badges'
 import { TYPE_LABELS } from '../constants/complaintTypes'
 import { DONE_STATUSES } from '../constants/statuses'
-import { daysLeft, formatDate } from '../utils/formatDate'
+import { daysLeft, daysText, formatDate } from '../utils/formatDate'
 
 const DAY_MONTH = { day: '2-digit', month: '2-digit' }
-
-// Remaining days, e.g. «يومان» or «3 أيام»
-function daysText(days) {
-  if (days === 0) return 'اليوم'
-  if (days === 1) return 'يوم'
-  if (days === 2) return 'يومان'
-  if (days <= 10) return `${days} أيام`
-  return `${days} يومًا`
-}
 
 // «—» when the work is done, a late flag when the due date has passed
 export function Deadline({ dueDate, status }) {
   if (DONE_STATUSES.includes(status)) return '—'
   const days = daysLeft(dueDate)
-  return days < 0 ? <LateFlag days={-days} /> : daysText(days)
+  if (days < 0) return <LateFlag days={-days} />
+  return days === 0 ? 'اليوم' : daysText(days)
 }
 
 // Every column a complaints table can show

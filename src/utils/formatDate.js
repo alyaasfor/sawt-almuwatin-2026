@@ -11,3 +11,12 @@ export const formatDate = (iso, options = { dateStyle: 'short', timeStyle: 'shor
 
 // Whole days from now to the date; negative when it has passed
 export const daysLeft = (iso) => Math.ceil((new Date(iso) - Date.now()) / DAY)
+
+
+// Arabic count of days; 1 and 2 change with the sentence, e.g. «يوم» or «متأخرة يومًا»
+export function daysText(days, one = 'يوم', two = 'يومان') {
+  if (days === 1) return one
+  if (days === 2) return two
+  if (days <= 10) return `${days} أيام`
+  return `${days} يومًا`
+}

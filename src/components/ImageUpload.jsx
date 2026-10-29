@@ -4,7 +4,8 @@ import { useId, useState } from 'react'
 import { ImageUp, X } from 'lucide-react'
 import { Message } from './TextField'
 
-const ACCEPT = ['image/jpeg', 'image/png']
+export const IMAGE_TYPES = ['image/jpeg', 'image/png']
+export const IMAGE_TYPE_ERROR = 'يُقبل JPG أو PNG فقط'
 const ZONE = 'flex min-h-28 flex-1 basis-56 cursor-pointer flex-col items-center justify-center gap-1 rounded-card border-2 border-dashed p-4 text-center text-table text-ink-2'
 
 // onChange(files) gives the page the chosen files, to send with the complaint later
@@ -21,10 +22,10 @@ export default function ImageUpload({ max = 5, onChange }) {
 
   const add = (fileList) => {
     const files = [...fileList]
-    const valid = files.filter((file) => ACCEPT.includes(file.type))
+    const valid = files.filter((file) => IMAGE_TYPES.includes(file.type))
     const room = max - images.length
 
-    if (valid.length < files.length) setError('يُقبل JPG أو PNG فقط')
+    if (valid.length < files.length) setError(IMAGE_TYPE_ERROR)
     else if (valid.length > room) setError(`الحد الأقصى ${max} صور`)
     else setError('')
 
@@ -58,7 +59,7 @@ export default function ImageUpload({ max = 5, onChange }) {
           >
             <input
               type="file"
-              accept={ACCEPT.join(',')}
+              accept={IMAGE_TYPES.join(',')}
               multiple
               aria-describedby={error ? `${id}-message` : undefined}
               onChange={(event) => {

@@ -1,12 +1,13 @@
 // K14 — Badges · Alia
 
+import { ROLE_LABELS } from '../constants/roles'
 import { STATUS_LABELS } from '../constants/statuses'
+import { daysText } from '../utils/formatDate'
 
 // Shared shapes
 const BASE = 'inline-flex items-center whitespace-nowrap'
 const PILL = `${BASE} h-5.5 rounded-full px-2.5 text-badge font-medium`
 const TAG = `${BASE} h-5 rounded-tag px-1.5 text-caption`
-const WHEAT_TAG = 'bg-wheat-50 text-st-review-text'
 
 // Complaint status colors; names come from STATUS_LABELS
 const STATUS_COLORS = {
@@ -19,10 +20,10 @@ const STATUS_COLORS = {
   rejected: 'bg-st-rejected-bg text-st-rejected-text',
 }
 
-// Complaint priorities
+// Complaint priorities: neutral, wheat, umber
 const PRIORITIES = {
-  normal: { label: 'عادية', colors: WHEAT_TAG },
-  medium: { label: 'متوسطة', colors: WHEAT_TAG },
+  normal: { label: 'عادية', colors: 'bg-line-2 text-ink-2' },
+  medium: { label: 'متوسطة', colors: 'bg-wheat-50 text-wheat-800' },
   high: { label: 'عالية', colors: 'bg-umber-50 text-umber-500' },
 }
 
@@ -30,22 +31,6 @@ const PRIORITIES = {
 const ACCOUNT_STATUSES = {
   active: { label: 'نشط', tone: 'resolved' },
   suspended: { label: 'موقوف', tone: 'rejected' },
-}
-
-// User roles
-const ROLES = {
-  citizen: 'المواطن',
-  officer: 'المسؤول المختص',
-  admin: 'مدير النظام',
-}
-
-// Late text by number of days
-function lateText(days) {
-  if (!days || days < 1) return 'متأخرة'
-  if (days === 1) return 'متأخرة يومًا'
-  if (days === 2) return 'متأخرة يومين'
-  if (days <= 10) return `متأخرة ${days} أيام`
-  return `متأخرة ${days} يومًا`
 }
 
 // Pill with dot — base for status badges
@@ -84,13 +69,14 @@ export function PriorityBadge({ priority, label }) {
 
 // User role badge
 export function RoleBadge({ role }) {
-  const label = ROLES[role]
+  const label = ROLE_LABELS[role]
   if (!label) return null
 
   return <span className={`${PILL} border border-wheat-400 bg-wheat-50 text-wheat-600`}>{label}</span>
 }
 
-// Late flag
+// Late flag, e.g. «متأخرة يومين»
 export function LateFlag({ days }) {
-  return <span className={`${TAG} bg-umber-500 font-bold text-white`}>{lateText(days)}</span>
+  const text = days >= 1 ? `متأخرة ${daysText(days, 'يومًا', 'يومين')}` : 'متأخرة'
+  return <span className={`${TAG} bg-umber-500 font-bold text-white`}>{text}</span>
 }

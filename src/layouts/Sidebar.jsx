@@ -62,7 +62,7 @@ function MenuItem({ item, count, compactHide, onNavigate }) {
 function UserCard({ user, compactHide }) {
   return (
     <div className="mt-2 flex items-center gap-2 border-t border-side-line pt-3 md:max-lg:justify-center">
-      <Avatar name={user.name} colors="bg-forest-500 text-white" />
+            <Avatar name={user.name} src={user.photo} colors="bg-forest-500 text-white" />
       <div className={`min-w-0 ${compactHide}`}>
         <b className="block truncate text-table font-medium text-white">
           {user.name}

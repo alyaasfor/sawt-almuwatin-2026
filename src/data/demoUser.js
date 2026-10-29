@@ -12,6 +12,7 @@ export const DEMO_CITIZEN = {
   phone: '0554321987',
   email: 'm.alshamri@mail.com',
   joinedAt: '2025-03-12',
+  photo: null,
   notifications: 3,
 }
 
@@ -20,5 +21,6 @@ export const DEMO_OFFICER = {
   name: 'م. خالد العتيبي',
   subtitle: 'قسم الطرق والحفريات',
   role: 'officer',
+  photo: null,
   notifications: 2,
 }

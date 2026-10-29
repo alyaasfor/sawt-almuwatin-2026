@@ -33,7 +33,7 @@ export default function Topbar({ user, counts = {}, onMenuClick }) {
           <RoleBadge role={user.role} />
         </span>
         <NotificationBell count={counts.notifications} />
-        <Avatar name={user.name} />
+        <Avatar name={user.name} src={user.photo} />
       </div>
     </header>
   )

@@ -1,16 +1,17 @@
 // Citizen profile: account summary, personal data and password · Alia
 
 import { useState } from 'react'
+import { useOutletContext } from 'react-router-dom'
 import { Bell } from 'lucide-react'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
 import Avatar from '../../components/Avatar'
 import Button from '../../components/Button'
 import InfoList from '../../components/InfoList'
-import TextField from '../../components/TextField'
+import TextField, { Message } from '../../components/TextField'
+import { IMAGE_TYPE_ERROR, IMAGE_TYPES } from '../../components/ImageUpload'
 import { CITIZEN_LINKS } from '../../constants/navigation'
 import { NEW_PASSWORD_FIELDS, PASSWORD_MISMATCH } from '../../constants/passwordFields'
-import { DEMO_CITIZEN } from '../../data/demoUser'
 import { DATE_ONLY, formatDate } from '../../utils/formatDate'
 
 const PERSONAL_FIELDS = [
@@ -25,13 +26,23 @@ const PASSWORD_FIELDS = [
 ]
 
 export default function ProfilePage() {
-  const user = DEMO_CITIZEN
+  const { user, setPhoto } = useOutletContext()
   const [passwordError, setPasswordError] = useState('')
+  const [photoError, setPhotoError] = useState('')
 
   const account = [
     { label: 'رقم الهوية', value: <span dir="ltr">{user.nationalId}</span> },
     { label: 'تاريخ التسجيل', value: formatDate(user.joinedAt, DATE_ONLY) },
   ]
+
+  // Shown at once; uploaded to the backend later
+  const changePhoto = (event) => {
+    const file = event.target.files[0]
+    if (!file) return
+    if (!IMAGE_TYPES.includes(file.type)) return setPhotoError(IMAGE_TYPE_ERROR)
+    setPhotoError('')
+    setPhoto(URL.createObjectURL(file))
+  }
 
   // Demo: the backend saves the data later
   const saveProfile = (event) => event.preventDefault()
@@ -50,12 +61,17 @@ export default function ProfilePage() {
         <aside className="flex flex-col gap-4">
           <Card>
             <div className="flex items-center gap-3">
-              <Avatar name={user.name} />
-              <div>
-                <b className="block text-h4 text-forest-700">{user.name}</b>
+              <Avatar name={user.name} src={user.photo} size="lg" />
+              <div className="flex flex-col items-start">
+                <b className="text-h4 text-forest-700">{user.name}</b>
                 <span className="text-label text-ink-2">{user.subtitle}</span>
+                <label className="cursor-pointer rounded-check text-label font-medium text-forest-500 underline hover:text-forest-700 has-focus-visible:shadow-focus">
+                  تغيير الصورة
+                  <input type="file" accept={IMAGE_TYPES.join(',')} onChange={changePhoto} className="sr-only" />
+                </label>
               </div>
             </div>
+            {photoError && <Message id="photo-error" state="error" text={photoError} />}
             <InfoList items={account} />
           </Card>
 

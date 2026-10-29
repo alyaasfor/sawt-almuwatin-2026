@@ -19,7 +19,7 @@ const VARIANTS = {
   dangerOutline: 'border border-umber-500 bg-white text-umber-500 not-disabled:hover:bg-umber-50',
   highlight: 'bg-wheat-400 text-forest-900 not-disabled:hover:bg-wheat-600',
   link: 'text-btn text-forest-500 underline not-disabled:hover:text-forest-700',
-    light: 'border border-white text-white not-disabled:hover:bg-white/10',
+  light: 'border border-white text-white not-disabled:hover:bg-white/10',
 }
 
 // Renders a link when «to» is given, otherwise a button
