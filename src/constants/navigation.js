@@ -19,7 +19,7 @@ export const PORTAL_NAMES = {
   admin: 'بوابة مدير النظام',
 }
 
-// Citizen page links, written once and used everywhere
+// Citizen page links
 export const CITIZEN_LINKS = {
   dashboard: '/citizen',
   newComplaint: '/citizen/new',
@@ -36,10 +36,24 @@ export const OFFICER_LINKS = {
   profile: '/officer/profile',
 }
 
+// Admin page links
+export const ADMIN_LINKS = {
+  dashboard: '/admin',
+  complaints: '/admin/complaints',
+  map: '/admin/map',
+  reports: '/admin/reports',
+  departments: '/admin/departments',
+  users: '/admin/users',
+  auditLog: '/admin/audit-log',
+  notifications: '/admin/notifications',
+  profile: '/admin/profile',
+}
+
 // Links per role, for the shared pages
 export const ROLE_LINKS = {
   citizen: CITIZEN_LINKS,
   officer: OFFICER_LINKS,
+  admin: ADMIN_LINKS,
 }
 
 export const MENUS = {
@@ -57,14 +71,15 @@ export const MENUS = {
     { to: OFFICER_LINKS.profile, label: 'الملف الشخصي', icon: CircleUserRound },
   ],
   admin: [
-    { to: '/admin', label: 'لوحة التحكم', icon: LayoutGrid, end: true },
-    { to: '/admin/complaints', label: 'إدارة الشكاوى', icon: List },
-    { to: '/admin/map', label: 'خريطة الشكاوى', icon: MapPin },
-    { to: '/admin/reports', label: 'الإحصائيات والتقارير', icon: ChartColumn },
-    { to: '/admin/departments', label: 'الأقسام والمسؤولون', icon: Building2 },
-    { to: '/admin/users', label: 'المستخدمون والموظفون', icon: Users },
-    { to: '/admin/audit-log', label: 'سجل التغييرات', icon: History },
-    { to: '/admin/notifications', label: 'الإشعارات', icon: Bell, countKey: 'notifications' },
+    { to: ADMIN_LINKS.dashboard, label: 'لوحة التحكم', icon: LayoutGrid, end: true },
+    { to: ADMIN_LINKS.complaints, label: 'إدارة الشكاوى', icon: List },
+    { to: ADMIN_LINKS.map, label: 'خريطة الشكاوى', icon: MapPin },
+    { to: ADMIN_LINKS.reports, label: 'الإحصائيات والتقارير', icon: ChartColumn },
+    { to: ADMIN_LINKS.departments, label: 'الأقسام والمسؤولون', icon: Building2 },
+    { to: ADMIN_LINKS.users, label: 'المستخدمون والموظفون', icon: Users },
+    { to: ADMIN_LINKS.auditLog, label: 'سجل التغييرات', icon: History },
+    { to: ADMIN_LINKS.notifications, label: 'الإشعارات', icon: Bell, countKey: 'notifications' },
+    { to: ADMIN_LINKS.profile, label: 'الملف الشخصي', icon: CircleUserRound },
   ],
 }
 

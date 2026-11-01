@@ -1,4 +1,4 @@
-// Profile for citizen and officer: account summary, personal data and password · Alia
+// Profile for all roles: account summary, personal data and password · Alia
 
 import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
@@ -29,6 +29,7 @@ const PASSWORD_FIELDS = [
 const ACCOUNT_ID = {
   citizen: { label: 'رقم الهوية', field: 'nationalId' },
   officer: { label: 'الرقم الوظيفي', field: 'id' },
+  admin: { label: 'الرقم الوظيفي', field: 'id' },
 }
 
 export default function ProfilePage() {

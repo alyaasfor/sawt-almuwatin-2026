@@ -1,4 +1,4 @@
-// 11 — Notifications for citizen and officer: list, read state and channels · Alia
+// 11 — Notifications for all roles: list, read state and channels · Alia
 
 import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
@@ -32,6 +32,15 @@ const ROLE_CONTENT = {
       { name: 'assigned', label: 'إسناد شكوى جديدة' },
       { name: 'reminder', label: 'تذكير بتحديث الحالة' },
       { name: 'late', label: 'تجاوز المهلة' },
+    ],
+  },
+  admin: {
+    subtitle: 'كل التنبيهات المتعلقة بشكاوى البلدية',
+    types: [
+      { name: 'new', label: 'شكوى جديدة بانتظار الإسناد' },
+      { name: 'returned', label: 'إعادة شكوى إلى الإدارة' },
+      { name: 'late', label: 'تجاوز المهلة' },
+      { name: 'resolved', label: 'شكوى بانتظار الإغلاق' },
     ],
   },
 }

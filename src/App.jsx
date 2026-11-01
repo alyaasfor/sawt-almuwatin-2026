@@ -20,10 +20,10 @@ import OfficerDashboard from './pages/officer/OfficerDashboard'
 import AssignedComplaintsPage from './pages/officer/AssignedComplaintsPage'
 import ComplaintHandlingPage from './pages/officer/ComplaintHandlingPage'
 import UpdateStatusPage from './pages/officer/UpdateStatusPage'
-import { AUTH_LINKS, CITIZEN_LINKS, MENUS, OFFICER_LINKS } from './constants/navigation'
+import { ADMIN_LINKS, AUTH_LINKS, CITIZEN_LINKS, MENUS, OFFICER_LINKS } from './constants/navigation'
 import { COMPLAINT_STEPS } from './constants/complaintSteps'
-import { DEMO_NOTIFICATIONS, DEMO_OFFICER_NOTIFICATIONS } from './data/demoNotifications'
-import { DEMO_CITIZEN, DEMO_OFFICER } from './data/demoUser'
+import { DEMO_ADMIN_NOTIFICATIONS, DEMO_NOTIFICATIONS, DEMO_OFFICER_NOTIFICATIONS } from './data/demoNotifications'
+import { DEMO_ADMIN, DEMO_CITIZEN, DEMO_OFFICER } from './data/demoUser'
 
 // Built pages per role; the rest of each menu shows a placeholder for now
 const CITIZEN_PAGES = {
@@ -38,6 +38,10 @@ const OFFICER_PAGES = {
   [OFFICER_LINKS.complaints]: <AssignedComplaintsPage />,
   [OFFICER_LINKS.notifications]: <NotificationsPage />,
   [OFFICER_LINKS.profile]: <ProfilePage />,
+}
+const ADMIN_PAGES = {
+  [ADMIN_LINKS.notifications]: <NotificationsPage />,
+  [ADMIN_LINKS.profile]: <ProfilePage />,
 }
 
 // One route per menu link of the role
@@ -66,6 +70,11 @@ export default function App() {
           {menuRoutes('officer', OFFICER_PAGES)}
           <Route path={`${OFFICER_LINKS.complaints}/:id`} element={<ComplaintHandlingPage />} />
           <Route path={`${OFFICER_LINKS.complaints}/:id/update`} element={<UpdateStatusPage />} />
+        </Route>
+
+        <Route path={ADMIN_LINKS.dashboard} element={<DashboardLayout user={DEMO_ADMIN} notifications={DEMO_ADMIN_NOTIFICATIONS} />}>
+          {menuRoutes('admin', ADMIN_PAGES)}
+          <Route path={`${ADMIN_LINKS.complaints}/:id`} element={<PageHeader title="تفاصيل الشكوى" subtitle="قريبًا" />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" />} />
