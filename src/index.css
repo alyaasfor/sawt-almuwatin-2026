@@ -103,7 +103,10 @@
   --color-chart-7: var(--color-umber-500);
 
   /* Text sizes (size / line height) */
+  --text-hero: 40px;      --text-hero--line-height: 58px;
   --text-display: 32px;   --text-display--line-height: 44px;
+  --text-section: 28px;   --text-section--line-height: 38px;
+  --text-ring: 26px;      --text-ring--line-height: 32px;
   --text-h1: 24px;        --text-h1--line-height: 34px;
   --text-h2: 22px;        --text-h2--line-height: 30px;
   --text-stat: 24px;      --text-stat--line-height: 32px;
@@ -125,12 +128,22 @@
   --radius-icon: 12px;
   --radius-card: 14px;
   --radius-modal: 20px;
+  --radius-tile: 28px;
+  --radius-panel: 48px;
+  --radius-curve: 160px;
 
   /* Shadows (only these) */
   --shadow-auth: 0 4px 18px rgba(5, 66, 57, 0.06);
   --shadow-modal: 0 8px 28px rgba(0, 38, 35, 0.22);
   --shadow-focus: 0 0 0 3px var(--color-forest-50);
   --shadow-focus-error: 0 0 0 3px var(--color-umber-50);
+  --shadow-float: 0 22px 44px -22px color-mix(in srgb, var(--color-forest-700) 32%, transparent);
+}
+
+/* Eight-point star pattern; the element's background color shows through */
+@utility mask-stars {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='black'%3E%3Crect x='18' y='18' width='28' height='28'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 0l12 12M64 0L52 12M0 64l12-12M64 64L52 52'/%3E%3C/g%3E%3C/svg%3E");
+  mask-size: 64px;
 }
 
 html,

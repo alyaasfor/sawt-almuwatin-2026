@@ -2,133 +2,277 @@
 
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Building2, CircleCheck, List, Timer } from 'lucide-react'
+import { BellRing, Clock, Mail, MapPin, MessageSquareText, Phone, Search, Siren, UserRoundPlus } from 'lucide-react'
 import Button from '../../components/Button'
-import Card from '../../components/Card'
-import StatCard from '../../components/StatCard'
-import TextField from '../../components/TextField'
+import Wave from '../../components/Wave'
 import { COMPLAINT_TYPES } from '../../constants/complaintTypes'
 import { CITIZEN_LINKS } from '../../constants/navigation'
-import { CONTAINER, PAGE } from '../../layouts/container'
+import { CONTAINER } from '../../layouts/container'
 import heroImage from '../../assets/images/herosection.png'
 
-const HEADING = 'text-h3 font-bold text-forest-700'
 // Room for the sticky header when jumping to a section
-const SECTION = 'flex scroll-mt-20 flex-col gap-3'
+const SECTION = 'scroll-mt-20 py-16 md:py-20'
+const PATTERN = 'pointer-events-none absolute inset-0 bg-wheat-400 opacity-8 mask-stars'
+const RING = 'pointer-events-none absolute rounded-full border-hero-ring'
+// Round shape with its content centered — sizes and colors are added where used
+const CIRCLE = 'flex shrink-0 items-center justify-center rounded-full'
+const ICON = `${CIRCLE} bg-forest-50 text-forest-700`
+// Short gold line under titles
+const RULE = 'h-0.5 rounded-full bg-wheat-400'
+// White box edge that turns green on hover or keyboard focus
+const LINK = 'ring-1 ring-line outline-none hover:ring-forest-500 focus-visible:shadow-focus'
 
+// Each step has its own color, as in the design
 const STEPS = [
-  { title: 'أنشئ حسابك', text: 'برقم الهوية والجوال' },
-  { title: 'قدّم الشكوى', text: 'النوع والوصف والصورة' },
-  { title: 'حدّد الموقع', text: 'على الخريطة أو يدويًا' },
-  { title: 'تابع الحالة', text: 'إشعار عند كل تحديث' },
+  { icon: UserRoundPlus, title: 'أنشئ حسابك', text: 'برقم الهوية والجوال', colors: 'bg-forest-700 text-white' },
+  { icon: MessageSquareText, title: 'قدّم الشكوى', text: 'النوع والوصف والصورة', colors: 'bg-forest-500 text-white' },
+  { icon: MapPin, title: 'حدّد الموقع', text: 'على الخريطة أو يدويًا', colors: 'bg-wheat-400 text-white' },
+  { icon: BellRing, title: 'تابع الحالة', text: 'إشعار عند كل تحديث', colors: 'bg-forest-50 text-forest-700' },
 ]
 
-// Demo numbers — loaded from the backend later
+// Demo numbers — loaded from the backend later; «main» is drawn in gold
 const STATS = [
-  { icon: List, value: '12,480', label: 'شكوى مستلمة هذا العام' },
-  { icon: CircleCheck, value: '87%', label: 'نسبة الشكاوى المحلولة' },
-  { icon: Timer, value: '4.2 يوم', label: 'متوسط زمن الحل' },
-  { icon: Building2, value: '6', label: 'قسمًا مختصًا' },
+  { value: '12,480', label: 'شكوى مستلمة هذا العام' },
+  { value: '87%', label: 'نسبة الشكاوى المحلولة', main: true },
+  { value: '4.2 يوم', label: 'متوسط زمن الحل' },
+  { value: '6', label: 'أقسام مختصة' },
+]
+
+// Demo contact details — replaced with the municipality's real ones
+const CONTACT = [
+  { icon: Phone, label: 'الرقم الموحّد', value: '940', href: 'tel:940' },
+  { icon: Mail, label: 'البريد', value: 'info@tadef.example', href: 'mailto:info@tadef.example', ltr: true },
+  { icon: MapPin, label: 'العنوان', value: 'الشارع الرئيسي، تادف' },
+  { icon: Clock, label: 'الأحد – الخميس', value: '8 صباحًا – 2 ظهرًا' },
+]
+
+const EMERGENCY = [
+  { label: 'الدفاع المدني', number: '113' },
+  { label: 'الإسعاف', number: '110' },
+  { label: 'الشرطة', number: '112' },
 ]
 
 export default function HomePage() {
-  const { hash } = useLocation()
+  const { hash, key } = useLocation()
 
-  // Header links like /#steps scroll to their section
+  // Header links like /#steps scroll to their section, even when clicked again
   useEffect(() => {
     if (hash) document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' })
-  }, [hash])
+  }, [hash, key])
 
   return (
     <>
       <Hero />
-
-      <div className={PAGE}>
-        <TrackBox />
-
-        <section id="steps" className={SECTION}>
-          <h2 className={HEADING}>خطوات الاستخدام</h2>
-          <ol className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {STEPS.map(({ title, text }, index) => (
-              <li key={title}>
-                <Card>
-                  <div className="flex flex-col items-center gap-1 text-center">
-                    <span className="mb-1 flex size-8 items-center justify-center rounded-full bg-forest-500 font-bold text-white">{index + 1}</span>
-                    <b className="text-h4 text-forest-700">{title}</b>
-                    <span className="text-label text-ink-2">{text}</span>
-                  </div>
-                </Card>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className={SECTION}>
-          <h2 className={HEADING}>أنواع الشكاوى</h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-            {COMPLAINT_TYPES.map(({ value, label, icon: Icon }) => (
-              <Link
-                key={value}
-                to={`${CITIZEN_LINKS.newComplaint}?type=${value}`}
-                className="flex flex-col items-center gap-2 rounded-card border border-line bg-white p-4 text-table font-medium text-ink hover:border-forest-500"
-              >
-                <span className="flex size-10.5 items-center justify-center rounded-icon bg-forest-50 text-forest-700">
-                  <Icon size={20} />
-                </span>
-                {label}
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {STATS.map((stat) => (
-            <StatCard key={stat.label} {...stat} />
-          ))}
-        </div>
-      </div>
+      <Wave className="fill-forest-700" />
+      <TrackBox />
+      <Steps />
+      <Types />
+      <Stats />
+      <Contact />
     </>
+  )
+}
+
+// Title, short line and gold rule; «dark» on green bands
+function SectionHeading({ title, text, dark }) {
+  return (
+    <div className="mb-10 flex flex-col items-center text-center">
+      <h2 className={`text-h1 font-bold md:text-section ${dark ? 'text-white' : 'text-forest-700'}`}>{title}</h2>
+      {text && <p className={`mt-1 text-body-lg ${dark ? 'text-hero-text' : 'text-ink-2'}`}>{text}</p>}
+      <span className={`mt-3.5 w-11 ${RULE}`} />
+    </div>
   )
 }
 
 // Full-width green banner with the two main actions
 function Hero() {
   return (
-   <section className="relative overflow-hidden bg-forest-700">
-  <span className="pointer-events-none absolute -end-24 -top-24 size-96 rounded-full border-48 border-hero-ring" />
-  <div className={`relative flex items-center gap-8 py-10 md:py-14 ${CONTAINER}`}>
-    <div className="flex flex-1 flex-col items-start gap-3">
-      <h1 className="text-h1 font-bold text-white md:text-display">
-        بلّغ عن مشكلة في حيّك
-        <br />
-        وتابع حلّها خطوة بخطوة
-      </h1>
-      <p className="text-body-lg text-hero-text">منصة رسمية لاستقبال شكاوى الخدمات البلدية وتحويلها للجهة المختصة ومتابعتها حتى الإغلاق.</p>
-      <div className="mt-2 flex flex-wrap gap-3">
-        <Button to={CITIZEN_LINKS.newComplaint} variant="highlight" size="lg">
-          تقديم شكوى جديدة
-        </Button>
-        <Button to="/#track" variant="light" size="lg">
-          متابعة شكوى
-        </Button>
+    <section className="relative overflow-hidden bg-forest-700">
+      <span className={PATTERN} />
+      <span className={`${RING} -end-24 -top-24 size-96 border-48`} />
+      <div className={`relative flex items-center gap-8 pt-10 pb-6 md:pt-16 ${CONTAINER}`}>
+        <div className="flex flex-1 flex-col items-start">
+          <h1 className="text-h1 font-bold text-white md:text-display lg:text-hero">
+            بلّغ عن مشكلة في حيّك
+            <br />
+            وتابع حلّها خطوة بخطوة
+          </h1>
+          <span className={`mt-5 mb-4 w-14 ${RULE}`} />
+          <p className="max-w-xl text-body-lg text-hero-text">منصة بلدية تادف لاستقبال الشكاوى وتحويلها للقسم المختص ومتابعتها حتى الإغلاق.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Button to={CITIZEN_LINKS.newComplaint} variant="highlight" size="xl">
+              تقديم شكوى جديدة
+            </Button>
+            <Button to="/#track" variant="light" size="xl">
+              متابعة شكوى
+            </Button>
+          </div>
+        </div>
+        <img src={heroImage} alt="" width={1440} height={810} className="hidden w-2/5 lg:block" />
       </div>
-    </div>
-    <img src={heroImage} alt="" width={1440} height={810} className="hidden w-2/5 lg:block" />
-  </div>
-</section>
+    </section>
   )
 }
 
-// Track a complaint by its number, no login needed
+// Track a complaint by its number, no login needed; floats over the wave
 function TrackBox() {
   // Demo: the tracking result page comes later
   const handleSubmit = (event) => event.preventDefault()
 
   return (
-    <form id="track" onSubmit={handleSubmit} className="flex scroll-mt-20 flex-wrap items-center gap-3 rounded-card border border-line bg-white p-4">
-      <h2 className="text-h4 font-bold text-forest-700">متابعة شكوى:</h2>
-      <TextField name="complaintId" aria-label="رقم الشكوى" placeholder="CMP-2026-004817" dir="ltr" required className="min-w-60 flex-1" />
-      <Button type="submit">متابعة</Button>
-    </form>
+    <div className={`relative -mt-10 md:-mt-14 ${CONTAINER}`}>
+      <form
+        id="track"
+        onSubmit={handleSubmit}
+        className="mx-auto flex max-w-2xl scroll-mt-28 items-center gap-2 rounded-full bg-white p-2 shadow-float ring-1 ring-line focus-within:ring-2 focus-within:ring-forest-500"
+      >
+        <Search size={22} className="ms-3 shrink-0 text-forest-500" />
+        <input
+          name="complaintId"
+          aria-label="رقم الشكوى"
+          placeholder="تابع شكواك برقمها، مثل CMP-004817"
+          required
+          className="min-w-0 flex-1 bg-transparent text-body-lg outline-none placeholder:text-placeholder"
+        />
+        <Button type="submit" size="xl">
+          متابعة
+        </Button>
+      </form>
+    </div>
+  )
+}
+
+function Steps() {
+  return (
+    <section id="steps" className={`${SECTION} ${CONTAINER}`}>
+      <SectionHeading title="من البلاغ إلى الحل" text="أربع خطوات بسيطة، ونخبرك بكل جديد" />
+      <div className="relative">
+        <svg viewBox="0 0 1072 124" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-x-0 top-0 hidden h-31 w-full lg:block">
+          <path
+            d="M934 62C840 0 700 0 670 62S440 124 402 62S170 0 134 62"
+            fill="none"
+            strokeWidth="2"
+            strokeDasharray="1 9"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+            className="stroke-wheat-400"
+          />
+        </svg>
+        <ol className="relative grid grid-cols-2 gap-y-10 lg:grid-cols-4">
+          {STEPS.map(({ icon: Icon, title, text, colors }, index) => (
+            <li key={title} className="flex flex-col items-center text-center">
+              <span className={`relative size-31 bg-white ring-1 ring-line ${CIRCLE}`}>
+                <span className={`size-25 ${CIRCLE} ${colors}`}>
+                  <Icon size={38} />
+                </span>
+                <b className={`absolute start-1 top-1 size-8 bg-white text-table text-forest-700 ring-1 ring-line ${CIRCLE}`}>{index + 1}</b>
+              </span>
+              <b className="mt-4 text-h3 text-forest-700">{title}</b>
+              <span className="text-body text-ink-2">{text}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+// Each type opens the complaint form with that type chosen
+function Types() {
+  return (
+    <section>
+      <Wave direction="up" className="fill-wheat-50" />
+      <div className="bg-wheat-50">
+        <div className={`pt-4 pb-12 ${CONTAINER}`}>
+          <SectionHeading title="عن ماذا تريد أن تبلّغ؟" text="اختر نوع المشكلة لتبدأ الشكوى مباشرة" />
+          <div className="grid grid-cols-2 gap-3 md:gap-3.5 lg:grid-cols-4">
+            {COMPLAINT_TYPES.map(({ value, label, icon: Icon }) => (
+              <Link
+                key={value}
+                to={`${CITIZEN_LINKS.newComplaint}?type=${value}`}
+                className={`flex items-center justify-center gap-2 rounded-full bg-white p-1.5 pe-4 text-table font-bold text-ink md:gap-3 md:p-2 md:pe-6 md:text-h4 ${LINK}`}
+              >
+                <span className={`${ICON} size-9 md:size-11.5`}>
+                  <Icon size={22} />
+                </span>
+                {label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+      <Wave className="fill-wheat-50" />
+    </section>
+  )
+}
+
+function Stats() {
+  return (
+    <section className={`pt-6 ${CONTAINER}`}>
+      <div className="relative overflow-hidden rounded-panel rounded-bl-curve bg-forest-700 px-6 py-11 md:px-12">
+        <span className={PATTERN} />
+        <span className={`${RING} -start-28 -top-38 size-70 border-40`} />
+        <div className="relative">
+          <SectionHeading title="البلدية بالأرقام هذا العام" dark />
+          <div className="grid grid-cols-2 gap-y-8 lg:grid-cols-4">
+            {STATS.map(({ value, label, main }) => (
+              <div key={label} className="flex flex-col items-center text-center">
+                <b className={`size-32 text-ring ${CIRCLE} ${main ? 'border-3 border-wheat-400 text-wheat-400' : 'border border-white/25 text-white'}`}>{value}</b>
+                <span className="mt-3 text-body text-hero-text">{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// Municipality contact details and emergency numbers
+function Contact() {
+  return (
+    <section id="contact" className={`${SECTION} ${CONTAINER}`}>
+      <SectionHeading title="تواصل معنا" text="فريق البلدية جاهز لأسئلتك واقتراحاتك" />
+
+      <ul className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+        {CONTACT.map(({ icon: Icon, label, value, href, ltr }) => {
+          const Item = href ? 'a' : 'div'
+          return (
+            <li key={label}>
+              <Item href={href} className={`flex h-full flex-col items-center rounded-tile bg-white px-4 pt-6 pb-5 text-center ${href ? LINK : 'ring-1 ring-line'}`}>
+                <span className={`${ICON} size-14`}>
+                  <Icon size={24} />
+                </span>
+                <span className="mt-2.5 text-table text-ink-2">{label}</span>
+                <b className="text-h4 break-all text-forest-700 md:text-h3" dir={ltr ? 'ltr' : undefined}>
+                  {value}
+                </b>
+              </Item>
+            </li>
+          )
+        })}
+      </ul>
+
+      <div className="mx-auto mt-5 flex max-w-205 flex-wrap items-center gap-3 rounded-tile bg-umber-50 p-2.5 ring-1 ring-umber-100 md:rounded-full md:ps-2.5 md:pe-5">
+        <span className={`size-10.5 bg-umber-500 text-white ${CIRCLE}`}>
+          <Siren size={20} />
+        </span>
+        <p className="flex-1 text-body text-ink-2">
+          <b className="text-h4 text-umber-500">حالة طارئة؟</b> لا تنتظر الشكوى، اتصل فورًا:
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {EMERGENCY.map(({ label, number }) => (
+            <a
+              key={number}
+              href={`tel:${number}`}
+              className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2 ring-1 ring-umber-100 outline-none hover:ring-umber-500 focus-visible:shadow-focus-error"
+            >
+              <span className="text-table text-ink-2">{label}</span>
+              <b className="text-h4 text-umber-500">{number}</b>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }

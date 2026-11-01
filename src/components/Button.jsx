@@ -6,9 +6,10 @@ const BASE = 'inline-flex items-center justify-center gap-2 font-medium whitespa
 
 // Height, padding, text size and radius
 const SIZES = {
+  xl: 'h-13 rounded-full px-7 text-body-lg',
   lg: 'h-11 rounded-btn px-5 text-body-lg',
   md: 'h-10 rounded-btn px-4 text-btn',
-  sm: 'h-8 rounded-btn-sm px-3 text-table',
+  sm: 'h-8 rounded-lg px-3 text-table',
 }
 
 // Colors; hover only while enabled
@@ -18,8 +19,8 @@ const VARIANTS = {
   danger: 'bg-umber-500 text-white not-disabled:hover:bg-umber-700',
   dangerOutline: 'border border-umber-500 bg-white text-umber-500 not-disabled:hover:bg-umber-50',
   highlight: 'bg-wheat-400 text-forest-900 not-disabled:hover:bg-wheat-600',
-  link: 'text-btn text-forest-500 underline not-disabled:hover:text-forest-700',
   light: 'border border-white text-white not-disabled:hover:bg-white/10',
+  link: 'text-btn text-forest-500 underline not-disabled:hover:text-forest-700',
 }
 
 // Renders a link when «to» is given, otherwise a button
