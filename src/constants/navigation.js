@@ -36,6 +36,12 @@ export const OFFICER_LINKS = {
   profile: '/officer/profile',
 }
 
+// Links per role, for the shared pages
+export const ROLE_LINKS = {
+  citizen: CITIZEN_LINKS,
+  officer: OFFICER_LINKS,
+}
+
 export const MENUS = {
   citizen: [
     { to: CITIZEN_LINKS.dashboard, label: 'لوحة التحكم', icon: LayoutGrid, end: true },

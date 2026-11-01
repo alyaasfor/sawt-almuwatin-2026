@@ -1,4 +1,4 @@
-// Citizen profile: account summary, personal data and password · Alia
+// Profile for citizen and officer: account summary, personal data and password · Alia
 
 import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
@@ -10,7 +10,7 @@ import Button from '../../components/Button'
 import InfoList from '../../components/InfoList'
 import TextField, { Message } from '../../components/TextField'
 import { IMAGE_TYPE_ERROR, IMAGE_TYPES } from '../../components/ImageUpload'
-import { CITIZEN_LINKS } from '../../constants/navigation'
+import { ROLE_LINKS } from '../../constants/navigation'
 import { NEW_PASSWORD_FIELDS, PASSWORD_MISMATCH } from '../../constants/passwordFields'
 import { DATE_ONLY, formatDate } from '../../utils/formatDate'
 
@@ -25,13 +25,20 @@ const PASSWORD_FIELDS = [
   ...NEW_PASSWORD_FIELDS,
 ]
 
+// Account number per role
+const ACCOUNT_ID = {
+  citizen: { label: 'رقم الهوية', field: 'nationalId' },
+  officer: { label: 'الرقم الوظيفي', field: 'id' },
+}
+
 export default function ProfilePage() {
   const { user, setPhoto } = useOutletContext()
   const [passwordError, setPasswordError] = useState('')
   const [photoError, setPhotoError] = useState('')
 
+  const accountId = ACCOUNT_ID[user.role]
   const account = [
-    { label: 'رقم الهوية', value: <span dir="ltr">{user.nationalId}</span> },
+    { label: accountId.label, value: <span dir="ltr">{user[accountId.field]}</span> },
     { label: 'تاريخ التسجيل', value: formatDate(user.joinedAt, DATE_ONLY) },
   ]
 
@@ -75,7 +82,7 @@ export default function ProfilePage() {
             <InfoList items={account} />
           </Card>
 
-          <Button to={CITIZEN_LINKS.notifications} variant="secondary">
+          <Button to={ROLE_LINKS[user.role].notifications} variant="secondary">
             <Bell size={16} />
             تفضيلات الإشعارات
           </Button>

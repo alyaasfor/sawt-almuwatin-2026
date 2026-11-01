@@ -1,5 +1,6 @@
 // 05 — Citizen dashboard · Alia
 
+import { useOutletContext } from 'react-router-dom'
 import { Archive, Check, List, RefreshCw } from 'lucide-react'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
@@ -12,11 +13,9 @@ import HBarList from '../../components/charts/HBarList'
 import { CITIZEN_LINKS } from '../../constants/navigation'
 import { STATUS_LABELS } from '../../constants/statuses'
 import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
-import { DEMO_NOTIFICATIONS } from '../../data/demoNotifications'
-import { DEMO_CITIZEN } from '../../data/demoUser'
 
 export default function CitizenDashboard() {
-  const user = DEMO_CITIZEN
+  const { user, notifications } = useOutletContext()
   const complaints = DEMO_COMPLAINTS
 
   const count = (status) => complaints.filter((complaint) => complaint.status === status).length
@@ -58,7 +57,7 @@ export default function CitizenDashboard() {
           title="آخر التحديثات"
           action={<ViewAllButton to={CITIZEN_LINKS.notifications} />}
         >
-          <NotificationList items={DEMO_NOTIFICATIONS.slice(0, 3)} />
+          <NotificationList items={notifications.slice(0, 3)} />
         </Card>
         <Card title="شكاواي حسب الحالة">
           <HBarList data={byStatus} />

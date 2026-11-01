@@ -7,12 +7,14 @@ import Topbar from './Topbar'
 import BottomNav from './BottomNav'
 import { AUTH_LINKS } from '../constants/navigation'
 
-export default function DashboardLayout({ user: account }) {
+export default function DashboardLayout({ user: account, notifications: initialNotifications }) {
   // The photo changes from the profile page; the backend keeps it later
   const [photo, setPhoto] = useState(account.photo)
   const user = { ...account, photo }
+  // Kept here so the read state survives page changes; the backend keeps it later
+  const [notifications, setNotifications] = useState(initialNotifications)
   // Menu badges, e.g. unread notifications
-  const counts = { notifications: user.notifications }
+  const counts = { notifications: notifications.filter((item) => item.unread).length }
   const [drawerOpen, setDrawerOpen] = useState(false)
   const openDrawer = () => setDrawerOpen(true)
   const closeDrawer = () => setDrawerOpen(false)
@@ -39,7 +41,7 @@ export default function DashboardLayout({ user: account }) {
         <Topbar user={user} counts={counts} onMenuClick={openDrawer} />
 
         <main className="flex flex-1 flex-col gap-3 overflow-y-auto p-4 md:gap-4 md:p-6">
-          <Outlet context={{ user, setPhoto }} />
+          <Outlet context={{ user, setPhoto, notifications, setNotifications }} />
         </main>
 
         <BottomNav role={user.role} onMoreClick={openDrawer} />

@@ -17,8 +17,8 @@ const KINDS = {
   late: ALERT,
 }
 
-// items = [{ id, status, title, text, time, unread?, to? }]; «to» adds a «عرض» button
-export default function NotificationList({ items, empty = 'لا توجد تحديثات بعد' }) {
+// items = [{ id, status, title, text, time, unread?, to? }]; «to» adds a «عرض» button, which calls onOpen(id)
+export default function NotificationList({ items, empty = 'لا توجد تحديثات بعد', onOpen }) {
   if (items.length === 0) return <p className="py-6 text-center text-table text-ink-2">{empty}</p>
 
   return (
@@ -38,7 +38,7 @@ export default function NotificationList({ items, empty = 'لا توجد تحد�
             </div>
             <time className="shrink-0 text-caption text-ink-2">{time}</time>
             {to && (
-              <Button to={to} variant="secondary" size="sm">
+              <Button to={to} variant="secondary" size="sm" onClick={() => onOpen?.(id)}>
                 عرض
               </Button>
             )}

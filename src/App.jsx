@@ -14,14 +14,15 @@ import ComplaintLocationPage from './pages/citizen/ComplaintLocationPage'
 import ComplaintSentPage from './pages/citizen/ComplaintSentPage'
 import MyComplaintsPage from './pages/citizen/MyComplaintsPage'
 import ComplaintDetailsPage from './pages/citizen/ComplaintDetailsPage'
-import NotificationsPage from './pages/citizen/NotificationsPage'
-import ProfilePage from './pages/citizen/ProfilePage'
+import NotificationsPage from './pages/shared/NotificationsPage'
+import ProfilePage from './pages/shared/ProfilePage'
 import OfficerDashboard from './pages/officer/OfficerDashboard'
 import AssignedComplaintsPage from './pages/officer/AssignedComplaintsPage'
 import ComplaintHandlingPage from './pages/officer/ComplaintHandlingPage'
 import UpdateStatusPage from './pages/officer/UpdateStatusPage'
 import { AUTH_LINKS, CITIZEN_LINKS, MENUS, OFFICER_LINKS } from './constants/navigation'
 import { COMPLAINT_STEPS } from './constants/complaintSteps'
+import { DEMO_NOTIFICATIONS, DEMO_OFFICER_NOTIFICATIONS } from './data/demoNotifications'
 import { DEMO_CITIZEN, DEMO_OFFICER } from './data/demoUser'
 
 // Built pages per role; the rest of each menu shows a placeholder for now
@@ -35,6 +36,8 @@ const CITIZEN_PAGES = {
 const OFFICER_PAGES = {
   [OFFICER_LINKS.dashboard]: <OfficerDashboard />,
   [OFFICER_LINKS.complaints]: <AssignedComplaintsPage />,
+  [OFFICER_LINKS.notifications]: <NotificationsPage />,
+  [OFFICER_LINKS.profile]: <ProfilePage />,
 }
 
 // One route per menu link of the role
@@ -52,14 +55,14 @@ export default function App() {
           <Route path={AUTH_LINKS.forgotPassword.to} element={<ForgotPasswordPage />} />
         </Route>
 
-        <Route path={CITIZEN_LINKS.dashboard} element={<DashboardLayout user={DEMO_CITIZEN} />}>
+        <Route path={CITIZEN_LINKS.dashboard} element={<DashboardLayout user={DEMO_CITIZEN} notifications={DEMO_NOTIFICATIONS} />}>
           {menuRoutes('citizen', CITIZEN_PAGES)}
           <Route path={COMPLAINT_STEPS[1].to} element={<ComplaintLocationPage />} />
           <Route path={COMPLAINT_STEPS[2].to} element={<ComplaintSentPage />} />
           <Route path={`${CITIZEN_LINKS.complaints}/:id`} element={<ComplaintDetailsPage />} />
         </Route>
 
-        <Route path={OFFICER_LINKS.dashboard} element={<DashboardLayout user={DEMO_OFFICER} />}>
+        <Route path={OFFICER_LINKS.dashboard} element={<DashboardLayout user={DEMO_OFFICER} notifications={DEMO_OFFICER_NOTIFICATIONS} />}>
           {menuRoutes('officer', OFFICER_PAGES)}
           <Route path={`${OFFICER_LINKS.complaints}/:id`} element={<ComplaintHandlingPage />} />
           <Route path={`${OFFICER_LINKS.complaints}/:id/update`} element={<UpdateStatusPage />} />

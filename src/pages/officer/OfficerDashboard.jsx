@@ -1,5 +1,6 @@
 // 12 — Officer dashboard: assigned complaints at a glance · Alia
 
+import { useOutletContext } from 'react-router-dom'
 import { Check, CircleAlert, Inbox, RefreshCw } from 'lucide-react'
 import PageHeader from '../../layouts/PageHeader'
 import Button from '../../components/Button'
@@ -13,8 +14,6 @@ import BarChart from '../../components/charts/BarChart'
 import { OFFICER_LINKS } from '../../constants/navigation'
 import { DONE_STATUSES, STATUS_LABELS } from '../../constants/statuses'
 import { DEMO_ASSIGNED } from '../../data/demoAssigned'
-import { DEMO_OFFICER_NOTIFICATIONS } from '../../data/demoNotifications'
-import { DEMO_OFFICER } from '../../data/demoUser'
 import { daysLeft } from '../../utils/formatDate'
 
 const URGENT_COLUMNS = ['id', 'title', 'street', 'deadline', 'status']
@@ -31,7 +30,7 @@ const SOLVED_THIS_WEEK = [
 ]
 
 export default function OfficerDashboard() {
-  const user = DEMO_OFFICER
+  const { user, notifications } = useOutletContext()
   const complaints = DEMO_ASSIGNED.filter(({ officerId }) => officerId === user.id)
 
   const count = (status) => complaints.filter((complaint) => complaint.status === status).length
@@ -81,7 +80,7 @@ export default function OfficerDashboard() {
           title="آخر الإشعارات"
           action={<ViewAllButton to={OFFICER_LINKS.notifications} />}
         >
-          <NotificationList items={DEMO_OFFICER_NOTIFICATIONS} />
+          <NotificationList items={notifications} />
         </Card>
         <Card title="المحلولة هذا الأسبوع">
           <BarChart data={SOLVED_THIS_WEEK} />
