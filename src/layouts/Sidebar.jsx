@@ -5,6 +5,7 @@ import { LogOut } from "lucide-react";
 import { MENUS, PORTAL_NAMES } from "../constants/navigation";
 import Avatar from "../components/Avatar";
 import Logo from "../components/Logo";
+import logoIcon from "../assets/images/favicon.svg";
 
 // Hidden on tablet (icons only) unless the sidebar is opened as a drawer
 const COMPACT_HIDE = "md:max-lg:hidden";
@@ -12,15 +13,13 @@ const ROW =
   "flex h-10 items-center gap-2.5 rounded-btn px-3 text-body whitespace-nowrap md:max-lg:justify-center [&>svg]:shrink-0";
 const ICON_PROPS = { size: 18 };
 
-// Logo and system name
+// Logo and portal name; the icon replaces them on tablet
 function Brand({ role, compactHide }) {
   return (
-    <div className="mb-2 flex items-center gap-2 border-b border-side-line pb-3">
-      <Logo colors="border-wheat-400 text-wheat-400" />
+    <div className="mb-2 flex flex-col items-start gap-2 border-b border-side-line pb-3 md:max-lg:items-center">
+      <Logo light className={compactHide} />
+      <img src={logoIcon} alt="صوت المواطن" className="hidden size-10 rounded-btn bg-white p-1 md:max-lg:block" />
       <div className={`whitespace-nowrap ${compactHide}`}>
-        <b className="block text-body font-bold text-white">
-          نظام الشكاوى البلدية
-        </b>
         <small className="text-label text-wheat-400">
           {PORTAL_NAMES[role]}
         </small>

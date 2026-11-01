@@ -10,6 +10,7 @@ import TextField from '../../components/TextField'
 import { COMPLAINT_TYPES } from '../../constants/complaintTypes'
 import { CITIZEN_LINKS } from '../../constants/navigation'
 import { CONTAINER, PAGE } from '../../layouts/container'
+import heroImage from '../../assets/images/herosection.png'
 
 const HEADING = 'text-h3 font-bold text-forest-700'
 // Room for the sticky header when jumping to a section
@@ -93,30 +94,28 @@ export default function HomePage() {
 // Full-width green banner with the two main actions
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-forest-700">
-      <span className="pointer-events-none absolute -end-24 -top-24 size-96 rounded-full border-48 border-hero-ring" />
-      <div className={`relative flex items-center gap-8 py-10 md:py-14 ${CONTAINER}`}>
-        <div className="flex flex-1 flex-col items-start gap-3">
-          <h1 className="text-h1 font-bold text-white md:text-display">
-            بلّغ عن مشكلة في حيّك
-            <br />
-            وتابع حلّها خطوة بخطوة
-          </h1>
-          <p className="text-body-lg text-hero-text">منصة رسمية لاستقبال شكاوى الخدمات البلدية وتحويلها للجهة المختصة ومتابعتها حتى الإغلاق.</p>
-          <div className="mt-2 flex flex-wrap gap-3">
-            <Button to={CITIZEN_LINKS.newComplaint} variant="highlight" size="lg">
-              تقديم شكوى جديدة
-            </Button>
-            <Button to="/#track" variant="light" size="lg">
-              متابعة شكوى
-            </Button>
-          </div>
-        </div>
-        <div className="hidden aspect-video w-2/5 items-center justify-center rounded-card border border-img-border bg-img-1 text-label text-ink-2 lg:flex">
-          صورة توضيحية للخدمة
-        </div>
+   <section className="relative overflow-hidden bg-forest-700">
+  <span className="pointer-events-none absolute -end-24 -top-24 size-96 rounded-full border-48 border-hero-ring" />
+  <div className={`relative flex items-center gap-8 py-10 md:py-14 ${CONTAINER}`}>
+    <div className="flex flex-1 flex-col items-start gap-3">
+      <h1 className="text-h1 font-bold text-white md:text-display">
+        بلّغ عن مشكلة في حيّك
+        <br />
+        وتابع حلّها خطوة بخطوة
+      </h1>
+      <p className="text-body-lg text-hero-text">منصة رسمية لاستقبال شكاوى الخدمات البلدية وتحويلها للجهة المختصة ومتابعتها حتى الإغلاق.</p>
+      <div className="mt-2 flex flex-wrap gap-3">
+        <Button to={CITIZEN_LINKS.newComplaint} variant="highlight" size="lg">
+          تقديم شكوى جديدة
+        </Button>
+        <Button to="/#track" variant="light" size="lg">
+          متابعة شكوى
+        </Button>
       </div>
-    </section>
+    </div>
+    <img src={heroImage} alt="" width={1440} height={810} className="hidden w-2/5 lg:block" />
+  </div>
+</section>
   )
 }
 

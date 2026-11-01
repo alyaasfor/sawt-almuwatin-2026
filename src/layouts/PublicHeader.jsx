@@ -45,13 +45,7 @@ export default function PublicHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white">
       <div className={`flex h-16 items-center justify-between gap-6 ${CONTAINER}`}>
-        <div className="flex items-center gap-2">
-          <Logo />
-          <div>
-            <b className="block text-h4 font-bold whitespace-nowrap text-forest-700">نظام الشكاوى البلدية</b>
-            <small className="text-label text-wheat-600">البلدية</small>
-          </div>
-        </div>
+        <Logo />
 
         <Links className="hidden gap-6 lg:flex" />
         <AuthButtons className="hidden lg:flex" />
