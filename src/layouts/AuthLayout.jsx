@@ -11,6 +11,7 @@ const PADDING = 'p-5 md:p-7 lg:p-10'
 export default function AuthLayout({ title, subtitle, side, children }) {
   return (
     <div className={PAGE}>
+    <title>{`${title}`}</title>
       <div className="flex flex-1 flex-col overflow-hidden rounded-modal border border-line bg-white shadow-auth lg:flex-row">
         <SidePanel {...side} />
         <section className={`flex flex-1 items-center justify-center ${PADDING}`}>

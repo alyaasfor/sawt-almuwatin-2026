@@ -1,12 +1,13 @@
 // T3 — Dashboard layout for all roles · Alia
 
 import { useState } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet, useNavigate } from 'react-router-dom'
 import Sidebar from './Sidebar'
 import Topbar from './Topbar'
 import BottomNav from './BottomNav'
+import { AUTH_LINKS } from '../constants/navigation'
 
-export default function DashboardLayout({ user: account, onLogout }) {
+export default function DashboardLayout({ user: account }) {
   // The photo changes from the profile page; the backend keeps it later
   const [photo, setPhoto] = useState(account.photo)
   const user = { ...account, photo }
@@ -15,18 +16,21 @@ export default function DashboardLayout({ user: account, onLogout }) {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const openDrawer = () => setDrawerOpen(true)
   const closeDrawer = () => setDrawerOpen(false)
+  const navigate = useNavigate()
+  // Back to the login page; the backend ends the session later
+  const logout = () => navigate(AUTH_LINKS.login.to)
 
   return (
     <div className="flex h-dvh bg-page">
       <div className="hidden md:block">
-        <Sidebar user={user} counts={counts} onLogout={onLogout} />
+        <Sidebar user={user} counts={counts} onLogout={logout} />
       </div>
 
       {drawerOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
           <button type="button" onClick={closeDrawer} className="absolute inset-0 bg-forest-900/40" aria-label="إغلاق" />
           <div className="absolute inset-y-0 start-0">
-            <Sidebar user={user} counts={counts} drawer onNavigate={closeDrawer} onLogout={onLogout} />
+            <Sidebar user={user} counts={counts} drawer onNavigate={closeDrawer} onLogout={logout} />
           </div>
         </div>
       )}

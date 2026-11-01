@@ -41,10 +41,9 @@ export default function ComplaintForm({ step, title, subtitle, submitLabel, onSu
               إلغاء
             </Button>
           )}
-          <Button variant="secondary" className="ms-auto">
-            حفظ كمسودة
+          <Button type="submit" className="ms-auto">
+            {submitLabel ?? `التالي: ${next.label}`}
           </Button>
-          <Button type="submit">{submitLabel ?? `التالي: ${next.label}`}</Button>
         </div>
       </Card>
     </form>
