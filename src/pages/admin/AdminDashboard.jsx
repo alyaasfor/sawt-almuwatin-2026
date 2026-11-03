@@ -1,7 +1,7 @@
 // 17 — Admin dashboard: the whole municipality at a glance
 
 import { useOutletContext } from 'react-router-dom'
-import { Check, CircleAlert, Inbox, RefreshCw } from 'lucide-react'
+import { Check, CircleAlert, Inbox, List, RefreshCw } from 'lucide-react'
 import PageHeader from '../../layouts/PageHeader'
 import Button from '../../components/Button'
 import Card from '../../components/Card'
@@ -44,7 +44,12 @@ export default function AdminDashboard() {
       <PageHeader
         title="لوحة التحكم"
         subtitle={`مرحبًا ${user.name} — ${user.subtitle}`}
-        actions={<Button to={ADMIN_LINKS.complaints}>إدارة الشكاوى</Button>}
+        actions={
+          <Button to={ADMIN_LINKS.complaints}>
+            <List size={18} />
+            إدارة الشكاوى
+          </Button>
+        }
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

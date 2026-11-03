@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import PublicLayout from './layouts/PublicLayout'
 import DashboardLayout from './layouts/DashboardLayout'
 import PageHeader from './layouts/PageHeader'
+import SplashScreen from './components/SplashScreen'
 import HomePage from './pages/public/HomePage'
 import LoginPage from './pages/public/LoginPage'
 import RegisterPage from './pages/public/RegisterPage'
@@ -60,6 +61,7 @@ const menuRoutes = (role, pages) =>
 export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <SplashScreen />
       <Routes>
         <Route element={<PublicLayout />}>
           <Route path="/" element={<HomePage />} />

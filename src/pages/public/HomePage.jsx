@@ -5,6 +5,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { BellRing, Clock, Mail, MapPin, MessageSquareText, Phone, Search, Siren, UserRoundPlus } from 'lucide-react'
 import Button from '../../components/Button'
 import Wave from '../../components/Wave'
+import { PATTERN, RING } from '../../components/styles'
 import { COMPLAINT_TYPES } from '../../constants/complaintTypes'
 import { CITIZEN_LINKS } from '../../constants/navigation'
 import { CONTAINER } from '../../layouts/container'
@@ -12,8 +13,6 @@ import heroImage from '../../assets/images/herosection.png'
 
 // Room for the sticky header when jumping to a section
 const SECTION = 'scroll-mt-20 py-16 md:py-20'
-const PATTERN = 'pointer-events-none absolute inset-0 bg-wheat-400 opacity-8 mask-stars'
-const RING = 'pointer-events-none absolute rounded-full border-hero-ring'
 // Round shape with its content centered — sizes and colors are added where used
 const CIRCLE = 'flex shrink-0 items-center justify-center rounded-full'
 const ICON = `${CIRCLE} bg-forest-50 text-forest-700`

@@ -138,6 +138,13 @@
   --shadow-focus: 0 0 0 3px var(--color-forest-50);
   --shadow-focus-error: 0 0 0 3px var(--color-umber-50);
   --shadow-float: 0 22px 44px -22px color-mix(in srgb, var(--color-forest-700) 32%, transparent);
+
+  /* Animations */
+  --animate-load: load 1.5s ease-out forwards;
+  @keyframes load {
+    from { width: 0; }
+    to { width: 100%; }
+  }
 }
 
 /* Eight-point star pattern; the element's background color shows through */

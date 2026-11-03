@@ -1,15 +1,11 @@
 import { inDays, minutesAgo } from './demoDates'
-import { DEMO_ADMIN, DEMO_CITIZEN, DEMO_OFFICER } from './demoUser'
+import { DEMO_ADMIN, DEMO_CITIZEN, DEMO_OFFICER, DEMO_OFFICERS } from './demoUser'
 
 const CITIZEN = DEMO_CITIZEN.id
 const OTHER_CITIZEN = 'CIT-10871'
 
-// Officers; ME and COLLEAGUE share the roads department
-const ME = DEMO_OFFICER.id
-const COLLEAGUE = 'EMP-20533'
-const LIGHTING = 'EMP-20617'
-const CLEANING = 'EMP-20644'
-const WATER = 'EMP-20702'
+// Officers in the same order as DEMO_OFFICERS; ME and COLLEAGUE share the roads department
+const [ME, COLLEAGUE, LIGHTING, CLEANING, WATER] = DEMO_OFFICERS.map(({ id }) => id)
 
 // Demo data — every complaint in the municipality, loaded from the backend later; newest first
 // One shape for all roles. departmentId, officerId and dueDate stay null until the admin assigns the complaint
@@ -24,14 +20,14 @@ export const DEMO_COMPLAINTS = [
   { id: 'CMP-004805', title: 'رصيف مكسور قرب الجامع', type: 'roads', street: 'شارع الجامع', priority: 'normal', status: 'in_progress', createdAt: inDays(-5), dueDate: inDays(2), departmentId: 'roads', officerId: COLLEAGUE, citizenId: OTHER_CITIZEN },
   { id: 'CMP-004798', title: 'حفرة عند الدوار', type: 'roads', street: 'الشارع الرئيسي', priority: 'high', status: 'in_progress', createdAt: inDays(-9), dueDate: inDays(-3), departmentId: 'roads', officerId: COLLEAGUE, citizenId: OTHER_CITIZEN },
   { id: 'CMP-004791', title: 'انهيار جزئي في الرصيف', type: 'roads', street: 'شارع المدرسة', priority: 'high', status: 'in_progress', createdAt: inDays(-10), dueDate: inDays(-1), departmentId: 'roads', officerId: ME, citizenId: OTHER_CITIZEN },
-  { id: 'CMP-004770', title: 'تجمع مياه في الطريق', type: 'roads', street: 'شارع السوق', priority: 'medium', status: 'resolved', createdAt: inDays(-16), dueDate: inDays(-8), departmentId: 'roads', officerId: COLLEAGUE, citizenId: OTHER_CITIZEN },
-  { id: 'CMP-004760', title: 'تشققات في الطريق', type: 'roads', street: 'شارع الجامع', priority: 'medium', status: 'assigned', createdAt: inDays(-11), dueDate: inDays(6), departmentId: 'roads', officerId: ME, citizenId: OTHER_CITIZEN },
+  { id: 'CMP-004770', title: 'تجمع مياه في الطريق', type: 'roads', street: 'شارع السوق', priority: 'medium', status: 'resolved', createdAt: inDays(-11), dueDate: inDays(-8), departmentId: 'roads', officerId: COLLEAGUE, citizenId: OTHER_CITIZEN },
+  { id: 'CMP-004760', title: 'تشققات في الطريق', type: 'roads', street: 'شارع الجامع', priority: 'medium', status: 'assigned', createdAt: inDays(-12), dueDate: inDays(6), departmentId: 'roads', officerId: ME, citizenId: OTHER_CITIZEN },
   { id: 'CMP-004722', title: 'مطب غير نظامي', type: 'roads', street: 'شارع المدرسة', priority: 'medium', status: 'in_progress', createdAt: inDays(-13), dueDate: inDays(-2), departmentId: 'roads', officerId: ME, citizenId: OTHER_CITIZEN },
   { id: 'CMP-004702', title: 'عمود إنارة معطّل', type: 'lighting', street: 'شارع المدرسة', priority: 'medium', status: 'assigned', createdAt: inDays(-14), dueDate: inDays(3), departmentId: 'lighting', officerId: LIGHTING, citizenId: CITIZEN },
   { id: 'CMP-004690', title: 'حفرة بعد أعمال صيانة', type: 'roads', street: 'شارع السوق', priority: 'medium', status: 'resolved', createdAt: inDays(-20), dueDate: inDays(-5), departmentId: 'roads', officerId: ME, citizenId: OTHER_CITIZEN },
+  { id: 'CMP-004655', title: 'طمس خطوط المشاة', type: 'roads', street: 'الشارع الرئيسي', priority: 'normal', status: 'closed', createdAt: inDays(-24), dueDate: inDays(-12), departmentId: 'roads', officerId: ME, citizenId: OTHER_CITIZEN },
   // Returned by the officer, so it waits for the admin again
-  { id: 'CMP-004650', title: 'مخلفات بناء على الرصيف', type: 'building', street: 'شارع المدرسة', priority: 'normal', status: 'review', createdAt: inDays(-22), dueDate: null, departmentId: null, officerId: null, citizenId: CITIZEN },
-  { id: 'CMP-004655', title: 'طمس خطوط المشاة', type: 'roads', street: 'الشارع الرئيسي', priority: 'normal', status: 'closed', createdAt: inDays(-28), dueDate: inDays(-12), departmentId: 'roads', officerId: ME, citizenId: OTHER_CITIZEN },
+  { id: 'CMP-004650', title: 'مخلفات بناء على الرصيف', type: 'building', street: 'شارع المدرسة', priority: 'normal', status: 'review', createdAt: inDays(-26), dueDate: null, departmentId: null, officerId: null, citizenId: CITIZEN },
   { id: 'CMP-004533', title: 'تراكم نفايات قرب الحديقة', type: 'cleaning', street: 'شارع الحديقة', priority: 'medium', status: 'resolved', createdAt: inDays(-30), dueDate: inDays(-1), departmentId: 'cleaning', officerId: CLEANING, citizenId: CITIZEN },
   { id: 'CMP-004410', title: 'تسرّب مياه في الشارع', type: 'water', street: 'شارع السوق', priority: 'high', status: 'closed', createdAt: inDays(-35), dueDate: inDays(-28), departmentId: 'water', officerId: WATER, citizenId: CITIZEN },
   // Rejected by the admin before any assignment

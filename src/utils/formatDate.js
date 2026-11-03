@@ -15,17 +15,19 @@ export const daysLeft = (iso) => Math.ceil((new Date(iso) - Date.now()) / DAY)
 // Same calendar day as today
 export const isToday = (iso) => new Date(iso).toDateString() === new Date().toDateString()
 
-// Short time for lists, e.g. «منذ 10 د», «منذ ساعة», «أمس», «قبل 3 أيام», then the date
+// Short time for lists, e.g. «الآن», «منذ 10 د», «منذ ساعة», «أمس», «منذ 3 أيام», then the date
 export function timeAgo(iso) {
   const minutes = Math.floor((Date.now() - new Date(iso)) / (60 * 1000))
   const hours = Math.floor(minutes / 60)
   const days = Math.floor(hours / 24)
+  // Also covers a date slightly in the future, e.g. a server clock a little ahead
+  if (minutes < 1) return 'الآن'
   if (minutes < 60) return `منذ ${minutes} د`
   if (hours === 1) return 'منذ ساعة'
   if (hours === 2) return 'منذ ساعتين'
   if (hours < 24) return `منذ ${hours} س`
   if (days === 1) return 'أمس'
-  if (days < 7) return `قبل ${daysText(days, 'يوم', 'يومين')}`
+  if (days < 7) return `منذ ${daysText(days, 'يوم', 'يومين')}`
   return formatDate(iso, { day: '2-digit', month: '2-digit' })
 }
 

@@ -1,7 +1,7 @@
 // 12 — Officer dashboard: assigned complaints at a glance
 
 import { useOutletContext } from 'react-router-dom'
-import { Check, CircleAlert, Inbox, RefreshCw } from 'lucide-react'
+import { Check, CircleAlert, Inbox, List, RefreshCw } from 'lucide-react'
 import PageHeader from '../../layouts/PageHeader'
 import Button from '../../components/Button'
 import Card from '../../components/Card'
@@ -50,7 +50,12 @@ export default function OfficerDashboard() {
       <PageHeader
         title="لوحة التحكم"
         subtitle={`مرحبًا ${user.name} — ${user.subtitle}`}
-        actions={<Button to={OFFICER_LINKS.complaints}>الشكاوى المسندة إليّ</Button>}
+        actions={
+          <Button to={OFFICER_LINKS.complaints}>
+            <List size={18} />
+            الشكاوى المسندة إليّ
+          </Button>
+        }
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
