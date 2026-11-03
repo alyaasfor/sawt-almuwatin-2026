@@ -1,7 +1,7 @@
 // 10 — Complaint details: status, data, images and location
 // Updates reach the citizen on WhatsApp, so no updates log here
 
-import { Navigate, useParams } from 'react-router-dom'
+import { Navigate, useOutletContext, useParams } from 'react-router-dom'
 import { Download } from 'lucide-react'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
@@ -16,6 +16,7 @@ import { TYPE_LABELS } from '../../constants/complaintTypes'
 import { CITIZEN_LINKS } from '../../constants/navigation'
 import { STATUS_LABELS } from '../../constants/statuses'
 import { DEMO_COMPLAINTS, DEMO_DETAILS } from '../../data/demoComplaints'
+import { DEPARTMENT_NAMES } from '../../data/demoDepartments'
 import { DATE_ONLY, formatDate } from '../../utils/formatDate'
 
 // Normal path of a complaint; «rejected» is shown apart
@@ -24,7 +25,9 @@ const PATH_LABELS = STATUS_PATH.map((status) => STATUS_LABELS[status])
 
 export default function ComplaintDetailsPage() {
   const { id } = useParams()
-  const found = DEMO_COMPLAINTS.find((complaint) => complaint.id === id)
+  const { user } = useOutletContext()
+  // Only the citizen's own complaints
+  const found = DEMO_COMPLAINTS.find((complaint) => complaint.id === id && complaint.citizenId === user.id)
 
   // Unknown number: back to the list
   if (!found) return <Navigate to={CITIZEN_LINKS.complaints} replace />
@@ -36,8 +39,9 @@ export default function ComplaintDetailsPage() {
     { label: 'رقم الشكوى', value: <span dir="ltr">{complaint.id}</span> },
     { label: 'النوع', value: TYPE_LABELS[complaint.type] },
     { label: 'تاريخ التقديم', value: formatDate(complaint.createdAt, DATE_ONLY) },
-    { label: 'القسم المختص', value: complaint.department },
-    { label: 'الموعد المتوقع', value: formatDate(complaint.dueDate, DATE_ONLY) },
+    // Both stay empty until the admin assigns the complaint
+    { label: 'القسم المختص', value: DEPARTMENT_NAMES[complaint.departmentId] ?? '—' },
+    { label: 'الموعد المتوقع', value: complaint.dueDate ? formatDate(complaint.dueDate, DATE_ONLY) : '—' },
   ]
 
   return (
@@ -74,14 +78,16 @@ export default function ComplaintDetailsPage() {
           </Card>
 
           <Card title="الصور">
-            <ImageGrid images={complaint.images} />
+            <ImageGrid images={[...complaint.images, ...complaint.fixImages]} />
           </Card>
         </div>
 
         <aside className="flex flex-col gap-4">
           <Card title="الموقع">
             <MapPlaceholder className="h-40" />
-            <p className="text-label text-ink-2">{complaint.address}</p>
+            <p className="text-label text-ink-2">
+              تادف — {complaint.street}، {complaint.landmark}
+            </p>
           </Card>
         </aside>
       </div>

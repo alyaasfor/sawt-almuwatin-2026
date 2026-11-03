@@ -16,6 +16,8 @@ export default function DashboardLayout({ user: account, notifications: initialN
   // Menu badges, e.g. unread notifications
   const counts = { notifications: notifications.filter((item) => item.unread).length }
   const [drawerOpen, setDrawerOpen] = useState(false)
+  // Larger screens can hide the sidebar for a full-width page
+  const [sidebarHidden, setSidebarHidden] = useState(false)
   const openDrawer = () => setDrawerOpen(true)
   const closeDrawer = () => setDrawerOpen(false)
   const navigate = useNavigate()
@@ -24,7 +26,11 @@ export default function DashboardLayout({ user: account, notifications: initialN
 
   return (
     <div className="flex h-dvh bg-page">
-      <div className="hidden md:block">
+      {/* Slides closed by shrinking to zero width; inert keeps the hidden links out of keyboard reach */}
+      <div
+        inert={sidebarHidden}
+        className={`hidden shrink-0 overflow-hidden transition-[width] duration-300 ease-in-out motion-reduce:transition-none md:block ${sidebarHidden ? 'w-0' : 'w-60 max-lg:w-18'}`}
+      >
         <Sidebar user={user} counts={counts} onLogout={logout} />
       </div>
 
@@ -38,7 +44,13 @@ export default function DashboardLayout({ user: account, notifications: initialN
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Topbar user={user} counts={counts} onMenuClick={openDrawer} />
+        <Topbar
+          user={user}
+          counts={counts}
+          onMenuClick={openDrawer}
+          sidebarHidden={sidebarHidden}
+          onSidebarToggle={() => setSidebarHidden(!sidebarHidden)}
+        />
 
         <main className="flex flex-1 flex-col gap-3 overflow-y-auto p-4 md:gap-4 md:p-6">
           <Outlet context={{ user, setPhoto, notifications, setNotifications }} />

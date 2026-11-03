@@ -1,7 +1,7 @@
 // T3 — Topbar
 
 import { Link } from 'react-router-dom'
-import { Bell, Menu } from 'lucide-react'
+import { Bell, Menu, PanelRightClose, PanelRightOpen } from 'lucide-react'
 import { RoleBadge } from '../components/Badges'
 import Avatar from '../components/Avatar'
 import SearchBox from '../components/SearchBox'
@@ -21,14 +21,25 @@ function NotificationBell({ to, count }) {
   )
 }
 
-export default function Topbar({ user, counts = {}, onMenuClick }) {
+// onMenuClick opens the phone drawer; onSidebarToggle hides or shows the sidebar on larger screens
+export default function Topbar({ user, counts = {}, onMenuClick, sidebarHidden = false, onSidebarToggle }) {
   // This role's notifications page, taken from its menu
   const notificationsLink = MENUS[user.role].find(({ countKey }) => countKey === 'notifications').to
+  const SidebarIcon = sidebarHidden ? PanelRightOpen : PanelRightClose
 
   return (
     <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-line bg-white px-4 md:px-6">
       <button type="button" onClick={onMenuClick} className="text-forest-700 md:hidden" aria-label="القائمة">
         <Menu size={24} />
+      </button>
+      <button
+        type="button"
+        onClick={onSidebarToggle}
+        className="hidden text-forest-700 md:block"
+        aria-label={sidebarHidden ? 'إظهار القائمة الجانبية' : 'إخفاء القائمة الجانبية'}
+        aria-expanded={!sidebarHidden}
+      >
+        <SidebarIcon size={22} />
       </button>
 
       <SearchBox placeholder="بحث برقم الشكوى أو العنوان…" className="flex-1 md:max-w-[42%]" />

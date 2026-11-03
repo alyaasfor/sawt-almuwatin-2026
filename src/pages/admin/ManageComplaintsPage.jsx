@@ -1,0 +1,122 @@
+// Complaints management: every complaint in the municipality with tabs, search, filters and table
+
+import { useState } from 'react'
+import PageHeader from '../../layouts/PageHeader'
+import Card from '../../components/Card'
+import Tabs from '../../components/Tabs'
+import SearchFilters from '../../components/SearchFilters'
+import Pagination from '../../components/Pagination'
+import ComplaintsTable from '../../components/ComplaintsTable'
+import { COMPLAINT_TYPES } from '../../constants/complaintTypes'
+import { ADMIN_LINKS } from '../../constants/navigation'
+import { PRIORITY_OPTIONS, PRIORITY_ORDER } from '../../constants/priorities'
+import { STATUS_LABELS, WAITING_STATUSES, WORKING_STATUSES, isDone, isLate } from '../../constants/statuses'
+import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
+import { DEMO_DEPARTMENTS } from '../../data/demoDepartments'
+
+const PAGE_SIZE = 7
+const COLUMNS = ['id', 'title', 'type', 'department', 'priority', 'deadline', 'status']
+
+const inStatuses = (statuses) => (complaint) => statuses.includes(complaint.status)
+
+// Each tab picks its complaints
+const TABS = [
+  { value: 'all', label: 'الكل', match: () => true },
+  { value: 'waiting', label: 'بانتظار الإسناد', match: inStatuses(WAITING_STATUSES) },
+  { value: 'working', label: 'لدى الأقسام', match: inStatuses(WORKING_STATUSES) },
+  { value: 'late', label: 'متأخرة', match: isLate },
+  { value: 'resolved', label: STATUS_LABELS.resolved, match: inStatuses(['resolved']) },
+  { value: 'closed', label: STATUS_LABELS.closed, match: inStatuses(['closed']) },
+  { value: 'rejected', label: STATUS_LABELS.rejected, match: inStatuses(['rejected']) },
+]
+
+// Complaints with no due date yet go after the dated ones; finished ones always go last
+const dueTime = ({ dueDate }) => (dueDate ? new Date(dueDate).getTime() : Infinity)
+const SORTS = {
+  newest: (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
+  deadline: (a, b) => isDone(a) - isDone(b) || dueTime(a) - dueTime(b),
+  priority: (a, b) => isDone(a) - isDone(b) || PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority],
+}
+
+const ALL = { value: '', label: 'الكل' }
+const FILTERS = [
+  { name: 'department', label: 'القسم', options: [ALL, ...DEMO_DEPARTMENTS.map(({ id, name }) => ({ value: id, label: name }))] },
+  { name: 'type', label: 'النوع', options: [ALL, ...COMPLAINT_TYPES] },
+  { name: 'priority', label: 'الأولوية', options: [ALL, ...PRIORITY_OPTIONS] },
+  {
+    name: 'sort',
+    label: 'الترتيب',
+    options: [
+      { value: 'newest', label: 'الأحدث' },
+      { value: 'deadline', label: 'الأقرب للمهلة' },
+      { value: 'priority', label: 'الأولوية' },
+    ],
+  },
+]
+
+const EMPTY_QUERY = { tab: 'all', search: '', department: '', type: '', priority: '', sort: 'newest' }
+
+export default function ManageComplaintsPage() {
+  const complaints = DEMO_COMPLAINTS
+  const [query, setQuery] = useState(EMPTY_QUERY)
+  const [page, setPage] = useState(1)
+
+  // Any change starts again from page 1
+  const change = (name, value) => {
+    setQuery({ ...query, [name]: value })
+    setPage(1)
+  }
+  const clear = () => {
+    setQuery({ ...EMPTY_QUERY, tab: query.tab })
+    setPage(1)
+  }
+
+  const tab = TABS.find(({ value }) => value === query.tab)
+  const text = query.search.trim().toUpperCase()
+  const visible = complaints
+    .filter(
+      (complaint) =>
+        tab.match(complaint) &&
+        (!query.department || complaint.departmentId === query.department) &&
+        (!query.type || complaint.type === query.type) &&
+        (!query.priority || complaint.priority === query.priority) &&
+        (!text || complaint.id.includes(text) || complaint.title.includes(text)),
+    )
+    .toSorted(SORTS[query.sort])
+
+  const first = (page - 1) * PAGE_SIZE
+  const rows = visible.slice(first, first + PAGE_SIZE)
+  const tabs = TABS.map((item) => ({ ...item, count: complaints.filter(item.match).length }))
+  const waiting = complaints.filter(inStatuses(WAITING_STATUSES)).length
+  const late = complaints.filter(isLate).length
+
+  return (
+    <>
+      <PageHeader title="إدارة الشكاوى" subtitle={`${complaints.length} شكوى — ${waiting} بانتظار الإسناد، ${late} متأخرة`} />
+
+      <Tabs tabs={tabs} value={query.tab} onChange={(value) => change('tab', value)} />
+
+      <SearchFilters
+        search={query.search}
+        onSearch={(value) => change('search', value)}
+        placeholder="ابحث برقم الشكوى أو العنوان…"
+        filters={FILTERS}
+        values={query}
+        onChange={change}
+        onClear={clear}
+      />
+
+      <Card>
+        <ComplaintsTable rows={rows} columns={COLUMNS} linkTo={(row) => `${ADMIN_LINKS.complaints}/${row.id}`} />
+        {rows.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="text-label text-ink-2">
+              عرض {first + 1}–{first + rows.length} من {visible.length}
+            </span>
+            <Pagination page={page} total={Math.ceil(visible.length / PAGE_SIZE)} onChange={setPage} />
+          </div>
+        )}
+      </Card>
+    </>
+  )
+}

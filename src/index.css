@@ -151,6 +151,28 @@ body {
   @apply bg-page text-ink font-sans text-body;
 }
 
+/* Scrollbars in brand colors: thin wheat thumb, no track */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-wheat-400) transparent;
+}
+
+/* Safari ignores the two lines above */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: var(--color-wheat-400);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-wheat-600);
+}
+
 /* Icons: outline style, 1.5px stroke (brand guide) */
 .lucide {
   stroke-width: 1.5;

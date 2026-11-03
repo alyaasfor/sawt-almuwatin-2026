@@ -4,14 +4,15 @@ import Table from './Table'
 import Button from './Button'
 import { LateFlag, PriorityBadge, StatusBadge } from './Badges'
 import { TYPE_LABELS } from '../constants/complaintTypes'
-import { DONE_STATUSES } from '../constants/statuses'
+import { isDone } from '../constants/statuses'
+import { DEPARTMENT_NAMES } from '../data/demoDepartments'
 import { daysLeft, daysText, formatDate } from '../utils/formatDate'
 
 const DAY_MONTH = { day: '2-digit', month: '2-digit' }
 
 // «—» before assignment (no due date) or when the work is done; a late flag when the date has passed
 export function Deadline({ dueDate, status }) {
-  if (!dueDate || DONE_STATUSES.includes(status)) return '—'
+  if (!dueDate || isDone({ status })) return '—'
   const days = daysLeft(dueDate)
   if (days < 0) return <LateFlag days={-days} />
   return days === 0 ? 'اليوم' : daysText(days)
@@ -24,6 +25,7 @@ const COLUMNS = {
   type: { key: 'type', label: 'النوع', render: (row) => TYPE_LABELS[row.type] },
   createdAt: { key: 'createdAt', label: 'تاريخ التقديم', render: (row) => formatDate(row.createdAt, DAY_MONTH) },
   street: { key: 'street', label: 'الشارع' },
+  department: { key: 'departmentId', label: 'القسم', render: (row) => DEPARTMENT_NAMES[row.departmentId] ?? '—' },
   priority: { key: 'priority', label: 'الأولوية', render: (row) => <PriorityBadge priority={row.priority} /> },
   deadline: { key: 'dueDate', label: 'المهلة', render: (row) => <Deadline {...row} /> },
   status: { key: 'status', label: 'الحالة', render: (row) => <StatusBadge status={row.status} /> },

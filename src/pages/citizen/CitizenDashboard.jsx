@@ -16,7 +16,7 @@ import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 
 export default function CitizenDashboard() {
   const { user, notifications } = useOutletContext()
-  const complaints = DEMO_COMPLAINTS
+  const complaints = DEMO_COMPLAINTS.filter(({ citizenId }) => citizenId === user.id)
 
   const count = (status) => complaints.filter((complaint) => complaint.status === status).length
 

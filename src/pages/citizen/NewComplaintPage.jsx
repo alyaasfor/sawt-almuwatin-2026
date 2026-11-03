@@ -1,7 +1,7 @@
 // 06 — New complaint (step 1: details)
 
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useNavigate, useOutletContext, useSearchParams } from 'react-router-dom'
 import ComplaintForm from '../../layouts/ComplaintForm'
 import Card from '../../components/Card'
 import TextField from '../../components/TextField'
@@ -9,11 +9,11 @@ import ImageUpload from '../../components/ImageUpload'
 import Alert from '../../components/Alert'
 import { COMPLAINT_TYPES } from '../../constants/complaintTypes'
 import { COMPLAINT_STEPS } from '../../constants/complaintSteps'
-import { DEMO_CITIZEN } from '../../data/demoUser'
 
 const TYPE_OPTIONS = [{ value: '', label: 'اختر نوع المشكلة' }, ...COMPLAINT_TYPES]
 
 export default function NewComplaintPage() {
+  const { user } = useOutletContext()
   const [params] = useSearchParams()
   const [images, setImages] = useState([])
   const navigate = useNavigate()
@@ -41,9 +41,9 @@ export default function NewComplaintPage() {
 
         <aside className="flex flex-col gap-4">
           <Card title="بيانات المواطن">
-            <TextField label="الاسم" defaultValue={DEMO_CITIZEN.name} readOnly />
-            <TextField label="رقم الجوال" defaultValue={DEMO_CITIZEN.phone} dir="ltr" readOnly />
-            <TextField label="البريد الإلكتروني" defaultValue={DEMO_CITIZEN.email} dir="ltr" readOnly />
+            <TextField label="الاسم" defaultValue={user.name} readOnly />
+            <TextField label="رقم الجوال" defaultValue={user.phone} dir="ltr" readOnly />
+            <TextField label="البريد الإلكتروني" defaultValue={user.email} dir="ltr" readOnly />
             <p className="text-caption text-ink-2">تُعبأ تلقائيًا من حسابك، ويمكن تعديلها من الملف الشخصي.</p>
           </Card>
 

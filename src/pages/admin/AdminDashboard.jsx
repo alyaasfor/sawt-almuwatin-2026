@@ -12,24 +12,20 @@ import NotificationList from '../../components/NotificationList'
 import MapPlaceholder from '../../components/MapPlaceholder'
 import HBarList from '../../components/charts/HBarList'
 import { ADMIN_LINKS } from '../../constants/navigation'
-import { DONE_STATUSES, STATUS_LABELS } from '../../constants/statuses'
-import { DEMO_ALL_COMPLAINTS } from '../../data/demoAllComplaints'
-import { daysLeft } from '../../utils/formatDate'
+import { STATUS_LABELS, WAITING_STATUSES, WORKING_STATUSES, isLate } from '../../constants/statuses'
+import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 
 const URGENT_COLUMNS = ['id', 'title', 'street', 'deadline', 'status']
 
-// Before a complaint is assigned to a department
-const WAITING_STATUSES = ['received', 'review']
-
 export default function AdminDashboard() {
   const { user, notifications } = useOutletContext()
-  const complaints = DEMO_ALL_COMPLAINTS
+  const complaints = DEMO_COMPLAINTS
 
   const count = (status) => complaints.filter((complaint) => complaint.status === status).length
   const waiting = complaints.filter(({ status }) => WAITING_STATUSES.includes(status))
-  const working = complaints.filter(({ status }) => !WAITING_STATUSES.includes(status) && !DONE_STATUSES.includes(status))
+  const working = complaints.filter(({ status }) => WORKING_STATUSES.includes(status))
   // Most overdue first
-  const late = working.filter(({ dueDate }) => daysLeft(dueDate) < 0).toSorted((a, b) => new Date(a.dueDate) - new Date(b.dueDate))
+  const late = complaints.filter(isLate).toSorted((a, b) => new Date(a.dueDate) - new Date(b.dueDate))
   const urgent = [...late, ...waiting].slice(0, 5)
 
   const stats = [

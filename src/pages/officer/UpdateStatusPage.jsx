@@ -1,7 +1,7 @@
 // 15 — Update complaint status: new status, note and proof of the fix
 
 import { useState } from 'react'
-import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useOutletContext, useParams } from 'react-router-dom'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
 import Button from '../../components/Button'
@@ -12,9 +12,8 @@ import Timeline from '../../components/Timeline'
 import { Checkbox, RadioCard, Segmented } from '../../components/Choices'
 import { StatusBadge } from '../../components/Badges'
 import { OFFICER_LINKS } from '../../constants/navigation'
-import { DONE_STATUSES, STATUS_LABELS } from '../../constants/statuses'
-import { DEMO_ASSIGNED, DEMO_ASSIGNED_DETAILS } from '../../data/demoAssigned'
-import { DEMO_OFFICER } from '../../data/demoUser'
+import { STATUS_LABELS, isDone } from '../../constants/statuses'
+import { DEMO_COMPLAINTS, DEMO_DETAILS } from '../../data/demoComplaints'
 import { formatDate } from '../../utils/formatDate'
 
 // Statuses the officer may move to; «closed» is for the admin
@@ -30,8 +29,8 @@ const NOTE_KINDS = [
 export default function UpdateStatusPage() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const user = DEMO_OFFICER
-  const found = DEMO_ASSIGNED.find((complaint) => complaint.id === id)
+  const { user } = useOutletContext()
+  const found = DEMO_COMPLAINTS.find((complaint) => complaint.id === id)
   const [status, setStatus] = useState(NEXT[found?.status]?.[0])
   const [noteKind, setNoteKind] = useState('public')
   const [afterImages, setAfterImages] = useState([])
@@ -40,18 +39,18 @@ export default function UpdateStatusPage() {
   const detailsLink = `${OFFICER_LINKS.complaints}/${id}`
 
   // Only the officer's open complaints can be updated
-  if (!found || found.officerId !== user.id || DONE_STATUSES.includes(found.status)) {
+  if (!found || found.officerId !== user.id || isDone(found)) {
     return <Navigate to={found ? detailsLink : OFFICER_LINKS.complaints} replace />
   }
 
-  const complaint = { ...DEMO_ASSIGNED_DETAILS, ...found }
+  const complaint = { ...DEMO_DETAILS, ...found }
   const resolving = status === 'resolved'
 
   // History up to the current status only
   const current = STATUS_ORDER.indexOf(complaint.status)
   const history = complaint.history
     .filter((item) => STATUS_ORDER.indexOf(item.status) <= current)
-    .map((item) => ({ title: STATUS_LABELS[item.status], actor: item.actor, time: formatDate(item.time), note: item.note }))
+    .map((item) => ({ title: STATUS_LABELS[item.status], actor: item.actor.name, time: formatDate(item.time), note: item.note }))
 
   // Sent to the backend later
   const handleSubmit = (event) => {

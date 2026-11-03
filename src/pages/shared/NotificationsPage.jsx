@@ -10,6 +10,7 @@ import Button from '../../components/Button'
 import NotificationList from '../../components/NotificationList'
 import { Checkbox, Toggle } from '../../components/Choices'
 import { ROLE_LINKS } from '../../constants/navigation'
+import { isToday } from '../../utils/formatDate'
 
 const CHANNELS = [
   { name: 'site', label: 'داخل المنصة' },
@@ -40,7 +41,7 @@ const ROLE_CONTENT = {
       { name: 'new', label: 'شكوى جديدة بانتظار الإسناد' },
       { name: 'returned', label: 'إعادة شكوى إلى الإدارة' },
       { name: 'late', label: 'تجاوز المهلة' },
-      { name: 'resolved', label: 'شكوى بانتظار الإغلاق' },
+      { name: 'awaiting_close', label: 'شكوى بانتظار الإغلاق' },
     ],
   },
 }
@@ -58,8 +59,8 @@ export default function NotificationsPage() {
   const empty = tab === 'unread' ? 'لا توجد إشعارات غير مقروءة' : 'لا توجد إشعارات بعد'
   const visible = (tab === 'unread' ? unread : items).map((item) => ({ ...item, to: `${ROLE_LINKS[user.role].complaints}/${item.complaintId}` }))
   const groups = [
-    { title: 'اليوم', items: visible.filter((item) => item.today) },
-    { title: 'سابقًا', items: visible.filter((item) => !item.today) },
+    { title: 'اليوم', items: visible.filter((item) => isToday(item.createdAt)) },
+    { title: 'سابقًا', items: visible.filter((item) => !isToday(item.createdAt)) },
   ].filter((group) => group.items.length > 0)
 
   const markAllRead = () => setNotifications(items.map((item) => ({ ...item, unread: false })))

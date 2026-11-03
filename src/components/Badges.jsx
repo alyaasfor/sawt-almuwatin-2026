@@ -1,5 +1,6 @@
 // K14 — Badges
 
+import { PRIORITY_LABELS } from '../constants/priorities'
 import { ROLE_LABELS } from '../constants/roles'
 import { STATUS_LABELS } from '../constants/statuses'
 import { daysText } from '../utils/formatDate'
@@ -20,11 +21,11 @@ const STATUS_COLORS = {
   rejected: 'bg-st-rejected-bg text-st-rejected-text',
 }
 
-// Complaint priorities: neutral, wheat, umber
-const PRIORITIES = {
-  normal: { label: 'عادية', colors: 'bg-line-2 text-ink-2' },
-  medium: { label: 'متوسطة', colors: 'bg-wheat-50 text-wheat-800' },
-  high: { label: 'عالية', colors: 'bg-umber-50 text-umber-500' },
+// Complaint priority colors: neutral, wheat, umber; names come from PRIORITY_LABELS
+const PRIORITY_COLORS = {
+  normal: 'bg-line-2 text-ink-2',
+  medium: 'bg-wheat-50 text-wheat-800',
+  high: 'bg-umber-50 text-umber-500',
 }
 
 // Account statuses — reuse a complaint status color
@@ -61,10 +62,10 @@ export function AccountBadge({ status }) {
 
 // Priority badge
 export function PriorityBadge({ priority, label }) {
-  const config = PRIORITIES[priority]
-  if (!config) return null
+  const colors = PRIORITY_COLORS[priority]
+  if (!colors) return null
 
-  return <span className={`${TAG} font-medium ${config.colors}`}>{label ?? config.label}</span>
+  return <span className={`${TAG} font-medium ${colors}`}>{label ?? PRIORITY_LABELS[priority]}</span>
 }
 
 // User role badge

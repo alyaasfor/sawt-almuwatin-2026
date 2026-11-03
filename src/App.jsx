@@ -21,6 +21,10 @@ import AssignedComplaintsPage from './pages/officer/AssignedComplaintsPage'
 import ComplaintHandlingPage from './pages/officer/ComplaintHandlingPage'
 import UpdateStatusPage from './pages/officer/UpdateStatusPage'
 import AdminDashboard from './pages/admin/AdminDashboard'
+import ManageComplaintsPage from './pages/admin/ManageComplaintsPage'
+import AdminComplaintPage from './pages/admin/AdminComplaintPage'
+import ComplaintsMapPage from './pages/admin/ComplaintsMapPage'
+import ReportsPage from './pages/admin/ReportsPage'
 import { ADMIN_LINKS, AUTH_LINKS, CITIZEN_LINKS, MENUS, OFFICER_LINKS } from './constants/navigation'
 import { COMPLAINT_STEPS } from './constants/complaintSteps'
 import { DEMO_ADMIN_NOTIFICATIONS, DEMO_NOTIFICATIONS, DEMO_OFFICER_NOTIFICATIONS } from './data/demoNotifications'
@@ -42,6 +46,9 @@ const OFFICER_PAGES = {
 }
 const ADMIN_PAGES = {
   [ADMIN_LINKS.dashboard]: <AdminDashboard />,
+  [ADMIN_LINKS.complaints]: <ManageComplaintsPage />,
+  [ADMIN_LINKS.map]: <ComplaintsMapPage />,
+  [ADMIN_LINKS.reports]: <ReportsPage />,
   [ADMIN_LINKS.notifications]: <NotificationsPage />,
   [ADMIN_LINKS.profile]: <ProfilePage />,
 }
@@ -76,7 +83,7 @@ export default function App() {
 
         <Route path={ADMIN_LINKS.dashboard} element={<DashboardLayout user={DEMO_ADMIN} notifications={DEMO_ADMIN_NOTIFICATIONS} />}>
           {menuRoutes('admin', ADMIN_PAGES)}
-          <Route path={`${ADMIN_LINKS.complaints}/:id`} element={<PageHeader title="تفاصيل الشكوى" subtitle="قريبًا" />} />
+          <Route path={`${ADMIN_LINKS.complaints}/:id`} element={<AdminComplaintPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" />} />

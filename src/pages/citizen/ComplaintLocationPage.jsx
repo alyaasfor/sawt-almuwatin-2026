@@ -19,7 +19,7 @@ export default function ComplaintLocationPage() {
 
   // Demo: the backend saves the complaint and returns its id and date
   const handleSubmit = (location) => {
-    const complaint = { ...state, ...location, id: `CMP-2026-${String(Date.now()).slice(-6)}`, createdAt: new Date().toISOString() }
+    const complaint = { ...state, ...location, id: `CMP-${String(Date.now()).slice(-6)}`, createdAt: new Date().toISOString() }
     navigate(COMPLAINT_STEPS[2].to, { state: complaint, replace: true })
   }
 

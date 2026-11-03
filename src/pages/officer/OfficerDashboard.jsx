@@ -12,9 +12,8 @@ import NotificationList from '../../components/NotificationList'
 import MapPlaceholder from '../../components/MapPlaceholder'
 import BarChart from '../../components/charts/BarChart'
 import { OFFICER_LINKS } from '../../constants/navigation'
-import { DONE_STATUSES, STATUS_LABELS } from '../../constants/statuses'
-import { DEMO_ASSIGNED } from '../../data/demoAssigned'
-import { daysLeft } from '../../utils/formatDate'
+import { STATUS_LABELS, isDone, isLate } from '../../constants/statuses'
+import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 
 const URGENT_COLUMNS = ['id', 'title', 'street', 'deadline', 'status']
 
@@ -31,11 +30,11 @@ const SOLVED_THIS_WEEK = [
 
 export default function OfficerDashboard() {
   const { user, notifications } = useOutletContext()
-  const complaints = DEMO_ASSIGNED.filter(({ officerId }) => officerId === user.id)
+  const complaints = DEMO_COMPLAINTS.filter(({ officerId }) => officerId === user.id)
 
   const count = (status) => complaints.filter((complaint) => complaint.status === status).length
-  const open = complaints.filter(({ status }) => !DONE_STATUSES.includes(status))
-  const late = open.filter(({ dueDate }) => daysLeft(dueDate) < 0)
+  const open = complaints.filter((complaint) => !isDone(complaint))
+  const late = open.filter(isLate)
   // Nearest due date first
   const urgent = open.toSorted((a, b) => new Date(a.dueDate) - new Date(b.dueDate)).slice(0, 4)
 

@@ -1,6 +1,7 @@
 // 13 — Assigned complaints: tabs, scope, search and table
 
 import { useState } from 'react'
+import { useOutletContext } from 'react-router-dom'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
 import Tabs from '../../components/Tabs'
@@ -8,17 +9,13 @@ import SearchFilters from '../../components/SearchFilters'
 import Pagination from '../../components/Pagination'
 import ComplaintsTable from '../../components/ComplaintsTable'
 import { OFFICER_LINKS } from '../../constants/navigation'
-import { DONE_STATUSES, STATUS_LABELS } from '../../constants/statuses'
-import { DEMO_ASSIGNED } from '../../data/demoAssigned'
-import { DEMO_OFFICER } from '../../data/demoUser'
-import { daysLeft } from '../../utils/formatDate'
+import { PRIORITY_ORDER } from '../../constants/priorities'
+import { STATUS_LABELS, isDone, isLate } from '../../constants/statuses'
+import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 
 const PAGE_SIZE = 7
 const COLUMNS = ['id', 'title', 'street', 'priority', 'deadline', 'status']
-const PRIORITY_ORDER = { high: 0, medium: 1, normal: 2 }
 
-const isDone = ({ status }) => DONE_STATUSES.includes(status)
-const isLate = (complaint) => !isDone(complaint) && daysLeft(complaint.dueDate) < 0
 const hasStatus = (status) => (complaint) => complaint.status === status
 
 // Each tab picks its complaints
@@ -39,8 +36,9 @@ const SORTS = {
 const EMPTY_QUERY = { tab: 'all', search: '', scope: 'mine', street: '', sort: 'deadline' }
 
 export default function AssignedComplaintsPage() {
-  const user = DEMO_OFFICER
-  const complaints = DEMO_ASSIGNED
+  const { user } = useOutletContext()
+  // The officer's department; the «scope» filter narrows it to the officer's own
+  const complaints = DEMO_COMPLAINTS.filter(({ departmentId }) => departmentId === user.departmentId)
   const [query, setQuery] = useState(EMPTY_QUERY)
   const [page, setPage] = useState(1)
 

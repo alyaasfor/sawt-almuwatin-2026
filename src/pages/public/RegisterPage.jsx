@@ -8,6 +8,7 @@ import Button from '../../components/Button'
 import { Checkbox, Segmented } from '../../components/Choices'
 import { ROLE_OPTIONS } from '../../constants/roles'
 import { AUTH_LINKS } from '../../constants/navigation'
+import { DEMO_DEPARTMENTS } from '../../data/demoDepartments'
 
 const SIDE = {
   title: 'أهلًا بعودتك',
@@ -15,12 +16,7 @@ const SIDE = {
   link: AUTH_LINKS.login,
 }
 
-// Demo list — loaded from the backend later
-const DEPARTMENTS = [
-  { value: '', label: 'اختر القسم' },
-  { value: 'roads', label: 'قسم الطرق والحفريات' },
-  { value: 'lighting', label: 'قسم الإنارة' },
-]
+const DEPARTMENTS = [{ value: '', label: 'اختر القسم' }, ...DEMO_DEPARTMENTS.map(({ id, name }) => ({ value: id, label: name }))]
 
 // Fields shared by staff roles
 const EMPLOYEE_ID = { name: 'employeeId', label: 'الرقم الوظيفي', dir: 'ltr' }

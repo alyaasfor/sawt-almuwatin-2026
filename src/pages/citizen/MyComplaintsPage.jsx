@@ -1,6 +1,7 @@
 // 09 — My complaints: tabs, search, filters and table
 
 import { useState } from 'react'
+import { useOutletContext } from 'react-router-dom'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
 import Tabs from '../../components/Tabs'
@@ -10,7 +11,7 @@ import ComplaintsTable from '../../components/ComplaintsTable'
 import NewComplaintButton from '../../components/NewComplaintButton'
 import { COMPLAINT_TYPES } from '../../constants/complaintTypes'
 import { CITIZEN_LINKS } from '../../constants/navigation'
-import { STATUS_LABELS } from '../../constants/statuses'
+import { STATUS_LABELS, WAITING_STATUSES, WORKING_STATUSES } from '../../constants/statuses'
 import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 import { DAY } from '../../utils/formatDate'
 
@@ -19,8 +20,8 @@ const PAGE_SIZE = 7
 // Each tab groups one or more status keys
 const TABS = [
   { value: 'all', label: 'الكل' },
-  { value: 'review', label: STATUS_LABELS.review, statuses: ['received', 'review'] },
-  { value: 'progress', label: STATUS_LABELS.in_progress, statuses: ['assigned', 'in_progress'] },
+  { value: 'review', label: STATUS_LABELS.review, statuses: WAITING_STATUSES },
+  { value: 'progress', label: STATUS_LABELS.in_progress, statuses: WORKING_STATUSES },
   { value: 'resolved', label: STATUS_LABELS.resolved, statuses: ['resolved'] },
   { value: 'closed', label: STATUS_LABELS.closed, statuses: ['closed'] },
   { value: 'rejected', label: STATUS_LABELS.rejected, statuses: ['rejected'] },
@@ -45,7 +46,8 @@ const EMPTY_QUERY = { tab: 'all', search: '', type: '', period: '' }
 const inTab = (tab, status) => !tab.statuses || tab.statuses.includes(status)
 
 export default function MyComplaintsPage() {
-  const complaints = DEMO_COMPLAINTS
+  const { user } = useOutletContext()
+  const complaints = DEMO_COMPLAINTS.filter(({ citizenId }) => citizenId === user.id)
   const [query, setQuery] = useState(EMPTY_QUERY)
   const [page, setPage] = useState(1)
 

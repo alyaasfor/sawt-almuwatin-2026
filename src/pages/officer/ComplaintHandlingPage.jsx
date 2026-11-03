@@ -1,7 +1,7 @@
 // 14 — Complaint details and handling: data, notes and actions
 
 import { useState } from 'react'
-import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useOutletContext, useParams } from 'react-router-dom'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
 import Button from '../../components/Button'
@@ -15,9 +15,8 @@ import { Deadline } from '../../components/ComplaintsTable'
 import { PriorityBadge, StatusBadge } from '../../components/Badges'
 import { TYPE_LABELS } from '../../constants/complaintTypes'
 import { OFFICER_LINKS } from '../../constants/navigation'
-import { DONE_STATUSES } from '../../constants/statuses'
-import { DEMO_ASSIGNED, DEMO_ASSIGNED_DETAILS } from '../../data/demoAssigned'
-import { DEMO_OFFICER } from '../../data/demoUser'
+import { isDone } from '../../constants/statuses'
+import { DEMO_COMPLAINTS, DEMO_DETAILS } from '../../data/demoComplaints'
 import { DATE_ONLY, formatDate } from '../../utils/formatDate'
 
 const NOTE_KINDS = { internal: 'ملاحظة داخلية', admin: 'من الإدارة' }
@@ -28,18 +27,19 @@ const maskPhone = (phone) => `${phone.slice(0, 4)}•••${phone.slice(-3)}`
 export default function ComplaintHandlingPage() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const user = DEMO_OFFICER
-  const found = DEMO_ASSIGNED.find((complaint) => complaint.id === id)
-  const [notes, setNotes] = useState(DEMO_ASSIGNED_DETAILS.notes)
+  const { user } = useOutletContext()
+  // Only complaints of the officer's department
+  const found = DEMO_COMPLAINTS.find((complaint) => complaint.id === id && complaint.departmentId === user.departmentId)
+  const [notes, setNotes] = useState(DEMO_DETAILS.notes)
   const [returning, setReturning] = useState(false)
 
   // Unknown number: back to the list
   if (!found) return <Navigate to={OFFICER_LINKS.complaints} replace />
 
-  const complaint = { ...DEMO_ASSIGNED_DETAILS, ...found }
+  const complaint = { ...DEMO_DETAILS, ...found }
   // A colleague's or a finished complaint is read only
   const mine = complaint.officerId === user.id
-  const canEdit = mine && !DONE_STATUSES.includes(complaint.status)
+  const canEdit = mine && !isDone(complaint)
 
   const info = [
     { label: 'النوع', value: TYPE_LABELS[complaint.type] },
@@ -47,14 +47,14 @@ export default function ComplaintHandlingPage() {
     { label: 'المهلة', value: <>{formatDate(complaint.dueDate, DATE_ONLY)} · <Deadline {...complaint} /></> },
     { label: 'المواطن', value: <>{complaint.citizen.name} · <span dir="ltr">{maskPhone(complaint.citizen.phone)}</span></> },
   ]
-  const timeline = notes.map((note) => ({ title: note.author, actor: NOTE_KINDS[note.kind], time: formatDate(note.time), note: note.text }))
+  const timeline = notes.map((note) => ({ title: note.author.name, actor: NOTE_KINDS[note.kind], time: formatDate(note.time), note: note.text }))
 
   // Shown at once; sent to the backend later
   const addNote = (event) => {
     event.preventDefault()
     const text = new FormData(event.currentTarget).get('note').trim()
     if (!text) return
-    setNotes([{ id: Date.now(), author: user.name, kind: 'internal', time: new Date().toISOString(), text }, ...notes])
+    setNotes([{ id: Date.now(), author: { id: user.id, name: user.name }, kind: 'internal', time: new Date().toISOString(), text }, ...notes])
     event.currentTarget.reset()
   }
 
