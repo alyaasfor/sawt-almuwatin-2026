@@ -1,4 +1,4 @@
-// Complaints table for every role; each page picks its columns · Alia
+// Complaints table for every role; each page picks its columns
 
 import Table from './Table'
 import Button from './Button'
@@ -9,9 +9,9 @@ import { daysLeft, daysText, formatDate } from '../utils/formatDate'
 
 const DAY_MONTH = { day: '2-digit', month: '2-digit' }
 
-// «—» when the work is done, a late flag when the due date has passed
+// «—» before assignment (no due date) or when the work is done; a late flag when the date has passed
 export function Deadline({ dueDate, status }) {
-  if (DONE_STATUSES.includes(status)) return '—'
+  if (!dueDate || DONE_STATUSES.includes(status)) return '—'
   const days = daysLeft(dueDate)
   if (days < 0) return <LateFlag days={-days} />
   return days === 0 ? 'اليوم' : daysText(days)

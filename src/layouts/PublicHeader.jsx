@@ -1,4 +1,4 @@
-// T1 — Public header · Alia
+// T1 — Public header
 
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'

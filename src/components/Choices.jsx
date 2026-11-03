@@ -1,4 +1,4 @@
-// K3 — Choices: checkbox, radio card, toggle, segmented · Alia
+// K3 — Choices: checkbox, radio card, toggle, segmented
 
 import { Check } from 'lucide-react'
 

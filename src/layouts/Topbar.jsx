@@ -1,4 +1,4 @@
-// T3 — Topbar · Alia
+// T3 — Topbar
 
 import { Link } from 'react-router-dom'
 import { Bell, Menu } from 'lucide-react'

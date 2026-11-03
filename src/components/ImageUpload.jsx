@@ -1,4 +1,4 @@
-// K10 — Image upload with previews · Alia
+// K10 — Image upload with previews
 
 import { useId, useState } from 'react'
 import { ImageUp, X } from 'lucide-react'

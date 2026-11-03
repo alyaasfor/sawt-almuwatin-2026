@@ -1,4 +1,4 @@
-// K2 — Text field: input, textarea or select · Alia
+// K2 — Text field: input, textarea or select
 
 import { useId } from 'react'
 import { CircleAlert, CircleCheck } from 'lucide-react'

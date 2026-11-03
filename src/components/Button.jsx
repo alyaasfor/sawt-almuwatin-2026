@@ -1,4 +1,4 @@
-// K1 — Button · Alia
+// K1 — Button
 
 import { Link } from 'react-router-dom'
 

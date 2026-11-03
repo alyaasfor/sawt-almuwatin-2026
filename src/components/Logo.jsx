@@ -1,4 +1,4 @@
-// T1 / T3 — Logo · Alia
+// T1 / T3 — Logo
 
 import logo from '../assets/images/logo-horizontal.png'
 import logoLight from '../assets/images/logo-horizontal-light.png'

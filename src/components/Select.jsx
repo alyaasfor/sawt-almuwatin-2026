@@ -1,4 +1,4 @@
-// K2 / K16 — Select with brand arrow (shared) · Alia
+// K2 / K16 — Select with brand arrow (shared)
 
 import { ChevronDown } from 'lucide-react'
 

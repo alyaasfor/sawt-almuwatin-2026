@@ -1,4 +1,4 @@
-// Profile for all roles: account summary, personal data and password · Alia
+// Profile for all roles: account summary, personal data and password
 
 import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'

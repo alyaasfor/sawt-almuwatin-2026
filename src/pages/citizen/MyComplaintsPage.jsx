@@ -1,4 +1,4 @@
-// 09 — My complaints: tabs, search, filters and table · Alia
+// 09 — My complaints: tabs, search, filters and table
 
 import { useState } from 'react'
 import PageHeader from '../../layouts/PageHeader'

@@ -1,4 +1,4 @@
-// 04 — Forgot / reset password · Alia
+// 04 — Forgot / reset password
 
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'

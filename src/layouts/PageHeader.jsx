@@ -1,4 +1,4 @@
-// T3 — Page title area · Alia
+// T3 — Page title area
 
 export default function PageHeader({ title, subtitle, actions }) {
   return (

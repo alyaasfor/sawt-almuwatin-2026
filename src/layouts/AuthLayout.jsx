@@ -1,4 +1,4 @@
-// T2 — Auth card: brand panel + form side · Alia
+// T2 — Auth card: brand panel + form side
 
 import Logo from '../components/Logo'
 import Button from '../components/Button'
@@ -33,7 +33,7 @@ function SidePanel({ title, text, link }) {
   return (
     <aside className={`relative order-last flex flex-col gap-6 overflow-hidden bg-forest-700 text-white lg:order-first lg:w-2/5 ${PADDING}`}>
       <span className="pointer-events-none absolute -end-28 -bottom-28 size-64 rounded-full border-40 border-auth-ring" />
-      <Logo onDark className="relative self-start" />
+      <Logo light className="relative self-start" />
       <div className="relative my-auto flex flex-col items-start gap-3">
         <h2 className="text-h2 font-bold">{title}</h2>
         <p className="text-body text-hero-text">{text}</p>

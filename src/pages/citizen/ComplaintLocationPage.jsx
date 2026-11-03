@@ -1,4 +1,4 @@
-// 07 — New complaint (step 2: location) · Alia
+// 07 — New complaint (step 2: location)
 
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import ComplaintForm from '../../layouts/ComplaintForm'

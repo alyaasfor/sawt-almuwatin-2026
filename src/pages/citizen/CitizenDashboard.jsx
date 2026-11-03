@@ -1,4 +1,4 @@
-// 05 — Citizen dashboard · Alia
+// 05 — Citizen dashboard
 
 import { useOutletContext } from 'react-router-dom'
 import { Archive, Check, List, RefreshCw } from 'lucide-react'

@@ -1,4 +1,4 @@
-// T1 — Content width shared by header, main and footer · Alia
+// T1 — Content width shared by header, main and footer
 export const CONTAINER = 'mx-auto w-full max-w-6xl px-4 md:px-6'
 
 // Page body inside the public layout

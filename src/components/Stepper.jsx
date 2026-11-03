@@ -1,4 +1,4 @@
-// K8 — Step indicator · Alia
+// K8 — Step indicator
 
 import { Check } from 'lucide-react'
 

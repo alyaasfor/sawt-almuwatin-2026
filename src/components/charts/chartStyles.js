@@ -1,4 +1,4 @@
-// K18 — Shared chart styles · Alia
+// K18 — Shared chart styles
 
 // Series colors in brand order (chart-7 for rejected/alerts only)
 export const COLORS = [

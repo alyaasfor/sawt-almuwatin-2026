@@ -1,4 +1,4 @@
-// Map placeholder until the map component is built · Alia
+// Map placeholder until the map component is built
 
 import { MapPin } from 'lucide-react'
 

@@ -1,4 +1,4 @@
-// 11 — Notifications for all roles: list, read state and channels · Alia
+// 11 — Notifications for all roles: list, read state and channels
 
 import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'

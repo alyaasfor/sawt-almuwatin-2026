@@ -1,4 +1,4 @@
-// K17 — Tabs · Alia
+// K17 — Tabs
 
 const TAB = 'flex h-10 shrink-0 items-center gap-2 border-b-2 border-transparent px-3 text-body whitespace-nowrap text-ink-2 hover:text-forest-700 aria-selected:border-forest-500 aria-selected:font-bold aria-selected:text-forest-700'
 

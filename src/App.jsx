@@ -1,4 +1,4 @@
-// App entry — routes · Alia
+// App entry — routes
 
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import PublicLayout from './layouts/PublicLayout'
@@ -20,6 +20,7 @@ import OfficerDashboard from './pages/officer/OfficerDashboard'
 import AssignedComplaintsPage from './pages/officer/AssignedComplaintsPage'
 import ComplaintHandlingPage from './pages/officer/ComplaintHandlingPage'
 import UpdateStatusPage from './pages/officer/UpdateStatusPage'
+import AdminDashboard from './pages/admin/AdminDashboard'
 import { ADMIN_LINKS, AUTH_LINKS, CITIZEN_LINKS, MENUS, OFFICER_LINKS } from './constants/navigation'
 import { COMPLAINT_STEPS } from './constants/complaintSteps'
 import { DEMO_ADMIN_NOTIFICATIONS, DEMO_NOTIFICATIONS, DEMO_OFFICER_NOTIFICATIONS } from './data/demoNotifications'
@@ -40,6 +41,7 @@ const OFFICER_PAGES = {
   [OFFICER_LINKS.profile]: <ProfilePage />,
 }
 const ADMIN_PAGES = {
+  [ADMIN_LINKS.dashboard]: <AdminDashboard />,
   [ADMIN_LINKS.notifications]: <NotificationsPage />,
   [ADMIN_LINKS.profile]: <ProfilePage />,
 }

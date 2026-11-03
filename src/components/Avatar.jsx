@@ -1,4 +1,4 @@
-// T3 — Avatar: photo, or the first letter of the name · Alia
+// T3 — Avatar: photo, or the first letter of the name
 
 const TITLES = ['م.', 'أ.', 'د.']
 const SIZES = {

@@ -1,4 +1,4 @@
-// 15 — Update complaint status: new status, note and proof of the fix · Alia
+// 15 — Update complaint status: new status, note and proof of the fix
 
 import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'

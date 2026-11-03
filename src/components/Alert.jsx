@@ -1,4 +1,4 @@
-// K4 — Alert box (info, success, error) · Alia
+// K4 — Alert box (info, success, error)
 
 import { CircleAlert, CircleCheck, Info } from 'lucide-react'
 

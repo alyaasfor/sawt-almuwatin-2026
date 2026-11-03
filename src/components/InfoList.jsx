@@ -1,4 +1,4 @@
-// Label → value list, e.g. a complaint summary · Alia
+// Label → value list, e.g. a complaint summary
 
 // items = [{ label, value }]
 export default function InfoList({ items }) {

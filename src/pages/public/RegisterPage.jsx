@@ -1,4 +1,4 @@
-// 03 — Register · Alia
+// 03 — Register
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'

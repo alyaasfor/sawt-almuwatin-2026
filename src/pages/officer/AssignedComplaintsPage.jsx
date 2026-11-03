@@ -1,4 +1,4 @@
-// 13 — Assigned complaints: tabs, scope, search and table · Alia
+// 13 — Assigned complaints: tabs, scope, search and table
 
 import { useState } from 'react'
 import PageHeader from '../../layouts/PageHeader'

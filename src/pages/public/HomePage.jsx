@@ -1,4 +1,4 @@
-// 01 — Home · Alia
+// 01 — Home
 
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'

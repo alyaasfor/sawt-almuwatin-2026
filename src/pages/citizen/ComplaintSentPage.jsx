@@ -1,4 +1,4 @@
-// 08 — Complaint sent (success + summary) · Alia
+// 08 — Complaint sent (success + summary)
 
 import { useState } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'

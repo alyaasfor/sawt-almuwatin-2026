@@ -1,4 +1,4 @@
-// K5 — Notifications / updates list · Alia
+// K5 — Notifications / updates list
 import { AlarmClock, Archive, Check, CircleAlert, Eye, Forward, RefreshCw } from 'lucide-react'
 import Button from './Button'
 

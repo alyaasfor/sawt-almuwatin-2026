@@ -1,4 +1,4 @@
-// «تقديم شكوى جديدة» button for page headers · Alia
+// «تقديم شكوى جديدة» button for page headers
 
 import { Plus } from 'lucide-react'
 import Button from './Button'

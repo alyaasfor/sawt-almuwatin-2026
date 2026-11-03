@@ -1,4 +1,4 @@
-// Shared frame of the complaint steps: header, stepper and action bar · Alia
+// Shared frame of the complaint steps: header, stepper and action bar
 
 import PageHeader from './PageHeader'
 import Card from '../components/Card'

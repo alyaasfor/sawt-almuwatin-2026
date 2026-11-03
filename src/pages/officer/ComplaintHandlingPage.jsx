@@ -1,4 +1,4 @@
-// 14 — Complaint details and handling: data, notes and actions · Alia
+// 14 — Complaint details and handling: data, notes and actions
 
 import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'

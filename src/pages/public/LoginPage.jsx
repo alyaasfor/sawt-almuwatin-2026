@@ -1,4 +1,4 @@
-// 02 — Login · Alia
+// 02 — Login
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'

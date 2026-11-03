@@ -1,4 +1,4 @@
-// T3 — Bottom navigation (phone) · Alia
+// T3 — Bottom navigation (phone)
 
 import { NavLink } from 'react-router-dom'
 import { Menu } from 'lucide-react'
@@ -12,10 +12,10 @@ const ICON_PROPS = { size: 20, className: 'text-wheat-600 group-aria-[current=pa
 export default function BottomNav({ role, onMoreClick }) {
   return (
     <nav className="flex h-16 shrink-0 border-t border-line bg-white md:hidden">
-      {MENUS[role].slice(0, VISIBLE_ITEMS).map(({ to, label, icon: Icon, end }) => (
+      {MENUS[role].slice(0, VISIBLE_ITEMS).map(({ to, label, short, icon: Icon, end }) => (
         <NavLink key={to} to={to} end={end} className={`${ITEM} ${ACTIVE}`}>
           <Icon {...ICON_PROPS} />
-          {label.split(' ')[0]}
+          {short ?? label.split(' ')[0]}
         </NavLink>
       ))}
 

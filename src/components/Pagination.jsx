@@ -1,4 +1,4 @@
-// K17 — Pagination · Alia
+// K17 — Pagination
 
 const ELLIPSIS = '…'
 const CELL = 'flex size-7 items-center justify-center rounded-tag border text-label'

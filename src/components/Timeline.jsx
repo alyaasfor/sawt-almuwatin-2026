@@ -1,4 +1,4 @@
-// K13 — Timeline · Alia
+// K13 — Timeline
 
 const NODE = 'mt-0.5 size-3.5 shrink-0 rounded-full'
 const CURRENT = `${NODE} bg-forest-500`

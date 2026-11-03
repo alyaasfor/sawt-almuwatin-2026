@@ -1,4 +1,4 @@
-// 12 — Officer dashboard: assigned complaints at a glance · Alia
+// 12 — Officer dashboard: assigned complaints at a glance
 
 import { useOutletContext } from 'react-router-dom'
 import { Check, CircleAlert, Inbox, RefreshCw } from 'lucide-react'

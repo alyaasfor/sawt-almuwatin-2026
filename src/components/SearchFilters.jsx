@@ -1,4 +1,4 @@
-// K16 — Search and filters · Alia
+// K16 — Search and filters
 
 import SearchBox, { FIELD } from './SearchBox'
 import Select from './Select'

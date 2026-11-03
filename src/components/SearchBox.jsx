@@ -1,4 +1,4 @@
-// T3 / K16 — Search box (shared) · Alia
+// T3 / K16 — Search box (shared)
 import { Search } from 'lucide-react'
 
 // Shared field look: search box and dropdowns

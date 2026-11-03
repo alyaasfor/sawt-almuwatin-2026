@@ -1,4 +1,4 @@
-// T3 — Card (shared content box) · Alia
+// T3 — Card (shared content box)
 
 import { BOX } from './styles'
 

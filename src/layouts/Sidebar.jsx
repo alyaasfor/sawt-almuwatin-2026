@@ -1,11 +1,11 @@
-// T3 — Sidebar · Alia
+// T3 — Sidebar
 
 import { NavLink } from "react-router-dom";
 import { LogOut } from "lucide-react";
 import { MENUS, PORTAL_NAMES } from "../constants/navigation";
 import Avatar from "../components/Avatar";
 import Logo from "../components/Logo";
-import logoIcon from "../assets/images/favicon.svg";
+import logoMark from "../assets/images/logo-mark-light.png";
 
 // Hidden on tablet (icons only) unless the sidebar is opened as a drawer
 const COMPACT_HIDE = "md:max-lg:hidden";
@@ -18,7 +18,7 @@ function Brand({ role, compactHide }) {
   return (
     <div className="mb-2 flex flex-col items-start gap-2 border-b border-side-line pb-3 md:max-lg:items-center">
       <Logo light className={compactHide} />
-      <img src={logoIcon} alt="صوت المواطن" className="hidden size-10 rounded-btn bg-white p-1 md:max-lg:block" />
+      <img src={logoMark} alt="صوت المواطن" className="hidden size-10 object-contain md:max-lg:block" />
       <div className={`whitespace-nowrap ${compactHide}`}>
         <small className="text-label text-wheat-400">
           {PORTAL_NAMES[role]}

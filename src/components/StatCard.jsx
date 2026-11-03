@@ -1,4 +1,4 @@
-// K11 — Stat card · Alia
+// K11 — Stat card
 
 import { BOX } from './styles'
 

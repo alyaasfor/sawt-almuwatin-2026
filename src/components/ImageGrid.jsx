@@ -1,4 +1,4 @@
-// Complaint images; placeholders until real uploads arrive · Alia
+// Complaint images; placeholders until real uploads arrive
 export default function ImageGrid({ images }) {
   return (
     <div className="grid grid-cols-3 gap-3">

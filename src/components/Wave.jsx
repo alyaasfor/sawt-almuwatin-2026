@@ -1,4 +1,4 @@
-// Curved edge between two page bands; its color comes from a fill-* class · Alia
+// Curved edge between two page bands; its color comes from a fill-* class
 
 const PATHS = {
   down: 'M0 0H1440V18C1080 63 720 8 360 38C200 51 80 39 0 30Z',

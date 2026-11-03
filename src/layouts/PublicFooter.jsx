@@ -1,4 +1,4 @@
-// T1 — Public footer · Alia
+// T1 — Public footer
 
 import { FOOTER_LINKS } from '../constants/navigation'
 import { CONTAINER } from './container'

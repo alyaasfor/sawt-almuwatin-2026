@@ -1,4 +1,4 @@
-// T1 — Public pages layout · Alia
+// T1 — Public pages layout
 
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'

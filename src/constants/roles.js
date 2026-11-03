@@ -1,4 +1,4 @@
-// User roles — keys shared with the backend · Alia
+// User roles — keys shared with the backend
 export const ROLE_LABELS = {
   citizen: 'مواطن',
   officer: 'مسؤول مختص',

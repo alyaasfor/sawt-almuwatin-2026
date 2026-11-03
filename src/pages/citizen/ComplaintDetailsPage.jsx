@@ -1,4 +1,4 @@
-// 10 — Complaint details: status, data, images and location · Alia
+// 10 — Complaint details: status, data, images and location
 // Updates reach the citizen on WhatsApp, so no updates log here
 
 import { Navigate, useParams } from 'react-router-dom'

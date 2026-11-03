@@ -1,4 +1,4 @@
-// K18 — Bar chart · Alia
+// K18 — Bar chart
 
 import { Bar, BarChart as Chart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { COLORS, TICK, TOOLTIP } from './chartStyles'

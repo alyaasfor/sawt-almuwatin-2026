@@ -1,4 +1,4 @@
-// Complaint types — home page and new complaint form · Alia
+// Complaint types — home page and new complaint form
 
 import { Building2, Construction, Droplet, Ellipsis, Frame, Lightbulb, Recycle, Trees } from 'lucide-react'
 

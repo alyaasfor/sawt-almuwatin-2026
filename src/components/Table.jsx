@@ -1,4 +1,4 @@
-// K15 — Table · Alia
+// K15 — Table
 
 const CELL = 'px-3 text-start whitespace-nowrap'
 

@@ -1,4 +1,4 @@
-// K18 — Line chart · Alia
+// K18 — Line chart
 
 import { CartesianGrid, Line, LineChart as Chart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { COLORS, TICK, TOOLTIP } from './chartStyles'

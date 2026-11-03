@@ -1,4 +1,4 @@
-// T3 — Sidebar menus per role · Alia
+// T3 — Sidebar menus per role
 
 import {
   Bell,
@@ -56,6 +56,7 @@ export const ROLE_LINKS = {
   admin: ADMIN_LINKS,
 }
 
+// Sidebar items; «short» is the phone bottom-bar name when the first word is not clear
 export const MENUS = {
   citizen: [
     { to: CITIZEN_LINKS.dashboard, label: 'لوحة التحكم', icon: LayoutGrid, end: true },
@@ -72,7 +73,7 @@ export const MENUS = {
   ],
   admin: [
     { to: ADMIN_LINKS.dashboard, label: 'لوحة التحكم', icon: LayoutGrid, end: true },
-    { to: ADMIN_LINKS.complaints, label: 'إدارة الشكاوى', icon: List },
+    { to: ADMIN_LINKS.complaints, label: 'إدارة الشكاوى', short: 'الشكاوى', icon: List },
     { to: ADMIN_LINKS.map, label: 'خريطة الشكاوى', icon: MapPin },
     { to: ADMIN_LINKS.reports, label: 'الإحصائيات والتقارير', icon: ChartColumn },
     { to: ADMIN_LINKS.departments, label: 'الأقسام والمسؤولون', icon: Building2 },

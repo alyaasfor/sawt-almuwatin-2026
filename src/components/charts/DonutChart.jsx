@@ -1,4 +1,4 @@
-// K18 — Donut chart with legend · Alia
+// K18 — Donut chart with legend
 
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import { COLORS, TOOLTIP } from './chartStyles'

@@ -1,4 +1,4 @@
-// K14 — Badges · Alia
+// K14 — Badges
 
 import { ROLE_LABELS } from '../constants/roles'
 import { STATUS_LABELS } from '../constants/statuses'

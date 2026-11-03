@@ -1,4 +1,4 @@
-// 06 — New complaint (step 1: details) · Alia
+// 06 — New complaint (step 1: details)
 
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'

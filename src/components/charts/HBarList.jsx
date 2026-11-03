@@ -1,4 +1,4 @@
-// K18 — Horizontal bars list · Alia
+// K18 — Horizontal bars list
 
 // One row per item; bar length relative to the largest value
 export default function HBarList({ data }) {
