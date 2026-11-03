@@ -9,9 +9,10 @@ export const IMAGE_TYPE_ERROR = 'يُقبل JPG أو PNG فقط'
 const ZONE = 'flex min-h-28 flex-1 basis-56 cursor-pointer flex-col items-center justify-center gap-1 rounded-card border-2 border-dashed p-4 text-center text-table text-ink-2'
 
 // onChange(files) gives the page the chosen files, to send with the complaint later
-export default function ImageUpload({ max = 5, onChange }) {
+// initial = files chosen before, e.g. when the citizen comes back to this step
+export default function ImageUpload({ max = 5, initial = [], onChange }) {
   const id = useId()
-  const [images, setImages] = useState([]) // [{ file, url }]
+  const [images, setImages] = useState(() => initial.map((file) => ({ file, url: URL.createObjectURL(file) }))) // [{ file, url }]
   const [error, setError] = useState('')
   const [dragging, setDragging] = useState(false)
 

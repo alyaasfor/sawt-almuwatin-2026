@@ -12,6 +12,7 @@ import ForgotPasswordPage from './pages/public/ForgotPasswordPage'
 import CitizenDashboard from './pages/citizen/CitizenDashboard'
 import NewComplaintPage from './pages/citizen/NewComplaintPage'
 import ComplaintLocationPage from './pages/citizen/ComplaintLocationPage'
+import ReviewComplaintPage from './pages/citizen/ReviewComplaintPage'
 import ComplaintSentPage from './pages/citizen/ComplaintSentPage'
 import MyComplaintsPage from './pages/citizen/MyComplaintsPage'
 import ComplaintDetailsPage from './pages/citizen/ComplaintDetailsPage'
@@ -27,7 +28,7 @@ import AdminComplaintPage from './pages/admin/AdminComplaintPage'
 import ComplaintsMapPage from './pages/admin/ComplaintsMapPage'
 import ReportsPage from './pages/admin/ReportsPage'
 import { ADMIN_LINKS, AUTH_LINKS, CITIZEN_LINKS, MENUS, OFFICER_LINKS } from './constants/navigation'
-import { COMPLAINT_STEPS } from './constants/complaintSteps'
+import { COMPLAINT_SENT, COMPLAINT_STEPS } from './constants/complaintSteps'
 import { DEMO_ADMIN_NOTIFICATIONS, DEMO_NOTIFICATIONS, DEMO_OFFICER_NOTIFICATIONS } from './data/demoNotifications'
 import { DEMO_ADMIN, DEMO_CITIZEN, DEMO_OFFICER } from './data/demoUser'
 
@@ -73,7 +74,8 @@ export default function App() {
         <Route path={CITIZEN_LINKS.dashboard} element={<DashboardLayout user={DEMO_CITIZEN} notifications={DEMO_NOTIFICATIONS} />}>
           {menuRoutes('citizen', CITIZEN_PAGES)}
           <Route path={COMPLAINT_STEPS[1].to} element={<ComplaintLocationPage />} />
-          <Route path={COMPLAINT_STEPS[2].to} element={<ComplaintSentPage />} />
+          <Route path={COMPLAINT_STEPS[2].to} element={<ReviewComplaintPage />} />
+          <Route path={COMPLAINT_SENT} element={<ComplaintSentPage />} />
           <Route path={`${CITIZEN_LINKS.complaints}/:id`} element={<ComplaintDetailsPage />} />
         </Route>
 

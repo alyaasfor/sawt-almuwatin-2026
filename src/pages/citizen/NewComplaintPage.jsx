@@ -1,7 +1,7 @@
 // 06 — New complaint (step 1: details)
 
 import { useState } from 'react'
-import { useNavigate, useOutletContext, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useOutletContext, useSearchParams } from 'react-router-dom'
 import ComplaintForm from '../../layouts/ComplaintForm'
 import Card from '../../components/Card'
 import TextField from '../../components/TextField'
@@ -15,12 +15,14 @@ const TYPE_OPTIONS = [{ value: '', label: 'اختر نوع المشكلة' }, ..
 export default function NewComplaintPage() {
   const { user } = useOutletContext()
   const [params] = useSearchParams()
-  const [images, setImages] = useState([])
+  // Filled when the citizen comes back from a later step
+  const { state } = useLocation()
+  const [images, setImages] = useState(state?.images ?? [])
   const navigate = useNavigate()
 
-  // Carry this step's data to the location step
+  // Carry this step's data on, keeping what the later steps already have
   const handleSubmit = (details) => {
-    navigate(COMPLAINT_STEPS[1].to, { state: { ...details, images } })
+    navigate(COMPLAINT_STEPS[1].to, { state: { ...state, ...details, images } })
   }
 
   return (
@@ -29,13 +31,13 @@ export default function NewComplaintPage() {
         <div className="flex flex-col gap-4 lg:col-span-2">
           <Card title="تفاصيل الشكوى">
             {/* The home page can open this form with ?type=roads */}
-            <TextField as="select" name="type" label="نوع المشكلة" options={TYPE_OPTIONS} defaultValue={params.get('type') ?? ''} required />
-            <TextField name="title" label="عنوان الشكوى" placeholder="مثال: حفرة كبيرة أمام مدرسة الفيصل" required />
-            <TextField as="textarea" name="description" label="الوصف" placeholder="صف المشكلة باختصار…" required />
+            <TextField as="select" name="type" label="نوع المشكلة" options={TYPE_OPTIONS} defaultValue={state?.type ?? params.get('type') ?? ''} required />
+            <TextField name="title" label="عنوان الشكوى" placeholder="مثال: حفرة كبيرة أمام مدرسة الفيصل" defaultValue={state?.title} required />
+            <TextField as="textarea" name="description" label="الوصف" placeholder="صف المشكلة باختصار…" defaultValue={state?.description} required />
           </Card>
 
           <Card title="صور المشكلة">
-            <ImageUpload onChange={setImages} />
+            <ImageUpload initial={images} onChange={setImages} />
           </Card>
         </div>
 

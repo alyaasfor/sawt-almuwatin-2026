@@ -1,5 +1,6 @@
 // Shared frame of the complaint steps: header, stepper and action bar
 
+import { useLocation } from 'react-router-dom'
 import PageHeader from './PageHeader'
 import Card from '../components/Card'
 import Stepper from '../components/Stepper'
@@ -12,6 +13,8 @@ const LABELS = COMPLAINT_STEPS.map(({ label }) => label)
 // step = index of this step; onSubmit(data) runs after the browser checks required fields
 // submitLabel replaces «التالي: …» on the last form step
 export default function ComplaintForm({ step, title, subtitle, submitLabel, onSubmit, children }) {
+  // Everything entered so far; «السابق» carries it back so the previous step shows it again
+  const { state } = useLocation()
   const previous = COMPLAINT_STEPS[step - 1]
   const next = COMPLAINT_STEPS[step + 1]
 
@@ -33,7 +36,7 @@ export default function ComplaintForm({ step, title, subtitle, submitLabel, onSu
       <Card>
         <div className="flex flex-wrap items-center gap-3">
           {previous ? (
-            <Button to={previous.to} variant="secondary">
+            <Button to={previous.to} state={state} variant="secondary">
               السابق
             </Button>
           ) : (

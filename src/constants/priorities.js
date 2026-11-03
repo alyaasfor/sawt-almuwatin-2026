@@ -1,4 +1,5 @@
-// Complaint priority keys (shared with the backend) and their Arabic names, highest first
+// Complaint priority keys (shared with the backend) and their Arabic names
+// Keep highest first: the dropdown options and the sort below follow this order
 export const PRIORITY_LABELS = {
   high: 'عالية',
   medium: 'متوسطة',

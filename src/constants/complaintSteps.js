@@ -4,5 +4,11 @@ import { CITIZEN_LINKS } from './navigation'
 export const COMPLAINT_STEPS = [
   { label: 'بيانات الشكوى', to: CITIZEN_LINKS.newComplaint },
   { label: 'تحديد الموقع', to: `${CITIZEN_LINKS.newComplaint}/location` },
-  { label: 'المراجعة والإرسال', to: `${CITIZEN_LINKS.newComplaint}/success` },
+  { label: 'المراجعة والإرسال', to: `${CITIZEN_LINKS.newComplaint}/review` },
 ]
+
+// Confirmation after sending; not one of the form steps
+export const COMPLAINT_SENT = `${CITIZEN_LINKS.newComplaint}/success`
+
+// The only area the municipality serves
+export const AREA = 'تادف'
