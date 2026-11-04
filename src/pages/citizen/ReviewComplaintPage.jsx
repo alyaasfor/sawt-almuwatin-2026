@@ -48,7 +48,7 @@ export default function ReviewComplaintPage() {
 
   // Demo: the backend saves the complaint and returns its id and date
   const send = () => {
-    const complaint = { ...state, id: `CMP-${String(Date.now()).slice(-6)}`, createdAt: new Date().toISOString() }
+    const complaint = { ...state, id: `CMP-${String(Date.now()).slice(-6)}`, status: 'received', createdAt: new Date().toISOString() }
     navigate(COMPLAINT_SENT, { state: complaint, replace: true })
   }
 

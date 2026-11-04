@@ -10,7 +10,7 @@ import Alert from '../../components/Alert'
 import InfoList from '../../components/InfoList'
 import { StatusBadge } from '../../components/Badges'
 import { TYPE_LABELS } from '../../constants/complaintTypes'
-import { COMPLAINT_STEPS } from '../../constants/complaintSteps'
+import { COMPLAINT_STEPS, fullAddress } from '../../constants/complaintSteps'
 import { CITIZEN_LINKS } from '../../constants/navigation'
 import { formatDate } from '../../utils/formatDate'
 
@@ -22,16 +22,20 @@ export default function ComplaintSentPage() {
   if (!complaint) return <Navigate to={CITIZEN_LINKS.dashboard} replace />
 
   const copyId = async () => {
-    await navigator.clipboard.writeText(complaint.id)
-    setCopied(true)
+    try {
+      await navigator.clipboard.writeText(complaint.id)
+      setCopied(true)
+    } catch {
+      // Copy is blocked (no HTTPS or no permission): the number is still shown
+    }
   }
 
   const summary = [
     { label: 'العنوان', value: complaint.title },
     { label: 'النوع', value: TYPE_LABELS[complaint.type] },
-    { label: 'الموقع', value: [complaint.street, complaint.landmark].filter(Boolean).join(' — ') },
+    { label: 'الموقع', value: fullAddress(complaint) },
     { label: 'التاريخ', value: formatDate(complaint.createdAt) },
-    { label: 'الحالة', value: <StatusBadge status="received" /> },
+    { label: 'الحالة', value: <StatusBadge status={complaint.status} /> },
   ]
 
   return (

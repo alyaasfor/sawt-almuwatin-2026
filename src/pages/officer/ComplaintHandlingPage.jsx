@@ -14,6 +14,7 @@ import MapPlaceholder from '../../components/MapPlaceholder'
 import { Deadline } from '../../components/ComplaintsTable'
 import { PriorityBadge, StatusBadge } from '../../components/Badges'
 import { TYPE_LABELS } from '../../constants/complaintTypes'
+import { fullAddress } from '../../constants/complaintSteps'
 import { OFFICER_LINKS } from '../../constants/navigation'
 import { isDone } from '../../constants/statuses'
 import { DEMO_COMPLAINTS, DEMO_DETAILS } from '../../data/demoComplaints'
@@ -86,7 +87,7 @@ export default function ComplaintHandlingPage() {
             <p className="border-t border-line-2 pt-3 text-body text-ink-2">{complaint.description}</p>
           </Card>
 
-          <Card title="صور الشكوى">
+          <Card title="صور المشكلة">
             <ImageGrid images={complaint.images} />
           </Card>
 
@@ -106,9 +107,7 @@ export default function ComplaintHandlingPage() {
         <aside className="flex flex-col gap-4">
           <Card title="الموقع">
             <MapPlaceholder className="h-40" />
-            <p className="text-label text-ink-2">
-              تادف — {complaint.street}، {complaint.landmark}
-            </p>
+            <p className="text-label text-ink-2">{fullAddress(complaint)}</p>
           </Card>
 
           {canEdit && (

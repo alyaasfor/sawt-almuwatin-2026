@@ -1,7 +1,8 @@
 // App entry — routes
 
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import PublicLayout from './layouts/PublicLayout'
+import NotFoundPage from './pages/public/NotFoundPage'
 import DashboardLayout from './layouts/DashboardLayout'
 import PageHeader from './layouts/PageHeader'
 import SplashScreen from './components/SplashScreen'
@@ -69,6 +70,7 @@ export default function App() {
           <Route path={AUTH_LINKS.login.to} element={<LoginPage />} />
           <Route path={AUTH_LINKS.register.to} element={<RegisterPage />} />
           <Route path={AUTH_LINKS.forgotPassword.to} element={<ForgotPasswordPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
 
         <Route path={CITIZEN_LINKS.dashboard} element={<DashboardLayout user={DEMO_CITIZEN} notifications={DEMO_NOTIFICATIONS} />}>
@@ -89,8 +91,6 @@ export default function App() {
           {menuRoutes('admin', ADMIN_PAGES)}
           <Route path={`${ADMIN_LINKS.complaints}/:id`} element={<AdminComplaintPage />} />
         </Route>
-
-        <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </BrowserRouter>
   )

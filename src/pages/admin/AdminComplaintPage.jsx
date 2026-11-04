@@ -14,9 +14,10 @@ import MapPlaceholder from '../../components/MapPlaceholder'
 import { Deadline } from '../../components/ComplaintsTable'
 import { PriorityBadge, StatusBadge } from '../../components/Badges'
 import { TYPE_LABELS } from '../../constants/complaintTypes'
+import { fullAddress } from '../../constants/complaintSteps'
 import { ADMIN_LINKS } from '../../constants/navigation'
 import { PRIORITY_OPTIONS } from '../../constants/priorities'
-import { STATUS_LABELS, WAITING_STATUSES, WORKING_STATUSES } from '../../constants/statuses'
+import { SOLVED_STATUSES, STATUS_LABELS, WAITING_STATUSES, WORKING_STATUSES } from '../../constants/statuses'
 import { DEMO_COMPLAINTS, DEMO_DETAILS } from '../../data/demoComplaints'
 import { DEMO_DEPARTMENTS, DEPARTMENT_NAMES } from '../../data/demoDepartments'
 import { DEMO_OFFICERS } from '../../data/demoUser'
@@ -26,8 +27,6 @@ const NOTE_KINDS = { internal: 'ملاحظة داخلية', admin: 'من الإ�
 const STATUS_ORDER = Object.keys(STATUS_LABELS)
 // Statuses where the assignment can still change
 const ASSIGNABLE_STATUSES = [...WAITING_STATUSES, ...WORKING_STATUSES]
-// Statuses with a photo after the fix
-const FIXED_STATUSES = ['resolved', 'closed']
 // Days the due date gets when nothing was set
 const DEFAULT_DUE_DAYS = 7
 
@@ -73,7 +72,8 @@ export default function AdminComplaintPage() {
     note: item.note,
   }))
   const timeline = notes.map((note) => ({ title: note.author.name, actor: NOTE_KINDS[note.kind], time: formatDate(note.time), note: note.text }))
-  const images = FIXED_STATUSES.includes(complaint.status) ? [...complaint.images, ...complaint.fixImages] : complaint.images
+  // The fix photos come with the solution
+  const showFix = SOLVED_STATUSES.includes(complaint.status) && complaint.fixImages.length > 0
 
   // Saves the change and logs the new status
   const act = (change, message, note) => {
@@ -133,9 +133,15 @@ export default function AdminComplaintPage() {
             <p className="border-t border-line-2 pt-3 text-body text-ink-2">{complaint.description}</p>
           </Card>
 
-          <Card title="صور الشكوى">
-            <ImageGrid images={images} />
+          <Card title="صور المشكلة">
+            <ImageGrid images={complaint.images} />
           </Card>
+
+          {showFix && (
+            <Card title="صور الإصلاح">
+              <ImageGrid images={complaint.fixImages} />
+            </Card>
+          )}
 
           <Card title="سجل الحالات">
             <Timeline items={history} />
@@ -190,9 +196,7 @@ export default function AdminComplaintPage() {
 
           <Card title="الموقع">
             <MapPlaceholder className="h-40" />
-            <p className="text-label text-ink-2">
-              تادف — {complaint.street}، {complaint.landmark}
-            </p>
+            <p className="text-label text-ink-2">{fullAddress(complaint)}</p>
           </Card>
         </aside>
       </div>

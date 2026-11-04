@@ -2,19 +2,18 @@
 // Updates reach the citizen on WhatsApp, so no updates log here
 
 import { Navigate, useOutletContext, useParams } from 'react-router-dom'
-import { Download } from 'lucide-react'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
 import Stepper from '../../components/Stepper'
-import Button from '../../components/Button'
 import Alert from '../../components/Alert'
 import InfoList from '../../components/InfoList'
 import ImageGrid from '../../components/ImageGrid'
 import MapPlaceholder from '../../components/MapPlaceholder'
 import { StatusBadge } from '../../components/Badges'
 import { TYPE_LABELS } from '../../constants/complaintTypes'
+import { fullAddress } from '../../constants/complaintSteps'
 import { CITIZEN_LINKS } from '../../constants/navigation'
-import { STATUS_LABELS } from '../../constants/statuses'
+import { SOLVED_STATUSES, STATUS_LABELS } from '../../constants/statuses'
 import { DEMO_COMPLAINTS, DEMO_DETAILS } from '../../data/demoComplaints'
 import { DEPARTMENT_NAMES } from '../../data/demoDepartments'
 import { DATE_ONLY, formatDate } from '../../utils/formatDate'
@@ -34,6 +33,8 @@ export default function ComplaintDetailsPage() {
 
   const complaint = { ...DEMO_DETAILS, ...found }
   const current = STATUS_PATH.indexOf(complaint.status)
+  // The fix photos come with the solution
+  const showFix = SOLVED_STATUSES.includes(complaint.status) && complaint.fixImages.length > 0
 
   const info = [
     { label: 'رقم الشكوى', value: <span dir="ltr">{complaint.id}</span> },
@@ -49,15 +50,7 @@ export default function ComplaintDetailsPage() {
       <PageHeader
         title={complaint.title}
         subtitle={<span dir="ltr">{complaint.id}</span>}
-        actions={
-          <>
-            <StatusBadge status={complaint.status} />
-            <Button variant="secondary" onClick={() => window.print()}>
-              <Download size={16} />
-              الإيصال
-            </Button>
-          </>
-        }
+        actions={<StatusBadge status={complaint.status} />}
       />
 
       {complaint.status === 'rejected' ? (
@@ -77,17 +70,21 @@ export default function ComplaintDetailsPage() {
             <p className="border-t border-line-2 pt-3 text-body text-ink-2">{complaint.description}</p>
           </Card>
 
-          <Card title="الصور">
-            <ImageGrid images={[...complaint.images, ...complaint.fixImages]} />
+          <Card title="صور المشكلة">
+            <ImageGrid images={complaint.images} />
           </Card>
+
+          {showFix && (
+            <Card title="صور الإصلاح">
+              <ImageGrid images={complaint.fixImages} />
+            </Card>
+          )}
         </div>
 
         <aside className="flex flex-col gap-4">
           <Card title="الموقع">
             <MapPlaceholder className="h-40" />
-            <p className="text-label text-ink-2">
-              تادف — {complaint.street}، {complaint.landmark}
-            </p>
+            <p className="text-label text-ink-2">{fullAddress(complaint)}</p>
           </Card>
         </aside>
       </div>
