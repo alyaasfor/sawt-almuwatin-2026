@@ -12,7 +12,7 @@ import BarChart from '../../components/charts/BarChart'
 import DonutChart from '../../components/charts/DonutChart'
 import HBarList from '../../components/charts/HBarList'
 import { TYPE_LABELS } from '../../constants/complaintTypes'
-import { SOLVED_STATUSES, STATUS_LABELS, WAITING_STATUSES, isDone, isLate } from '../../constants/statuses'
+import { SOLVED_STATUSES, WAITING_STATUSES, countByStatus, isDone, isLate } from '../../constants/statuses'
 import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 import { DEMO_DEPARTMENTS } from '../../data/demoDepartments'
 import { DAY, formatDate } from '../../utils/formatDate'
@@ -72,15 +72,13 @@ export default function ReportsPage() {
     return { label: formatDate(month, { month: 'short' }), value: DEMO_COMPLAINTS.filter(inMonth).length }
   })
 
-  // Only the types and statuses that have complaints
+  // Only the types that have complaints
   const byType = slices(
     Object.keys(TYPE_LABELS)
       .map((type) => ({ label: TYPE_LABELS[type], value: count((complaint) => complaint.type === type) }))
       .filter(({ value }) => value > 0),
   )
-  const byStatus = Object.keys(STATUS_LABELS)
-    .map((status) => ({ label: STATUS_LABELS[status], value: count((complaint) => complaint.status === status) }))
-    .filter(({ value }) => value > 0)
+  const byStatus = countByStatus(complaints)
 
   const departments = DEMO_DEPARTMENTS.map(({ id, name }) => {
     const own = complaints.filter(({ departmentId }) => departmentId === id)

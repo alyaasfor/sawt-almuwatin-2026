@@ -12,7 +12,7 @@ import NotificationList from '../../components/NotificationList'
 import MapPlaceholder from '../../components/MapPlaceholder'
 import HBarList from '../../components/charts/HBarList'
 import { ADMIN_LINKS } from '../../constants/navigation'
-import { STATUS_LABELS, WAITING_STATUSES, WORKING_STATUSES, isLate } from '../../constants/statuses'
+import { SOLVED_STATUSES, STATUS_LABELS, WAITING_STATUSES, WORKING_STATUSES, countByStatus, isLate } from '../../constants/statuses'
 import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 
 const URGENT_COLUMNS = ['id', 'title', 'street', 'deadline', 'status']
@@ -21,23 +21,20 @@ export default function AdminDashboard() {
   const { user, notifications } = useOutletContext()
   const complaints = DEMO_COMPLAINTS
 
-  const count = (status) => complaints.filter((complaint) => complaint.status === status).length
-  const waiting = complaints.filter(({ status }) => WAITING_STATUSES.includes(status))
+  // Waiting longest first
+  const waiting = complaints.filter(({ status }) => WAITING_STATUSES.includes(status)).toReversed()
   const working = complaints.filter(({ status }) => WORKING_STATUSES.includes(status))
   // Most overdue first
   const late = complaints.filter(isLate).toSorted((a, b) => new Date(a.dueDate) - new Date(b.dueDate))
-  const urgent = [...late, ...waiting].slice(0, 5)
+  // Up to 3 late, so waiting ones always get a place
+  const urgent = [...late.slice(0, 3), ...waiting].slice(0, 5)
 
   const stats = [
     { icon: Inbox, value: waiting.length, label: 'شكاوى بانتظار الإسناد', hint: 'تحتاج تحويلًا' },
     { icon: RefreshCw, value: working.length, label: 'لدى الأقسام المختصة' },
-    { icon: Check, value: count('resolved'), label: STATUS_LABELS.resolved },
+    { icon: Check, value: complaints.filter(({ status }) => SOLVED_STATUSES.includes(status)).length, label: STATUS_LABELS.resolved },
     { icon: CircleAlert, value: late.length, label: 'متأخرة عن المهلة', hint: 'تحتاج متابعة', tone: 'warning' },
   ]
-  // Only the statuses that have complaints
-  const byStatus = Object.keys(STATUS_LABELS)
-    .map((status) => ({ label: STATUS_LABELS[status], value: count(status) }))
-    .filter(({ value }) => value > 0)
 
   return (
     <>
@@ -60,7 +57,7 @@ export default function AdminDashboard() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="min-w-0 lg:col-span-2">
-          <Card title="شكاوى تحتاج إجراء" action={<ViewAllButton to={ADMIN_LINKS.complaints} />}>
+          <Card title="شكاوى تحتاج إجراءً" action={<ViewAllButton to={ADMIN_LINKS.complaints} />}>
             <ComplaintsTable rows={urgent} columns={URGENT_COLUMNS} linkTo={(row) => `${ADMIN_LINKS.complaints}/${row.id}`} />
           </Card>
         </div>
@@ -75,7 +72,7 @@ export default function AdminDashboard() {
           <NotificationList items={notifications.slice(0, 3)} />
         </Card>
         <Card title="الشكاوى حسب الحالة" action={<ViewAllButton to={ADMIN_LINKS.reports} />}>
-          <HBarList data={byStatus} />
+          <HBarList data={countByStatus(complaints)} />
         </Card>
       </div>
     </>

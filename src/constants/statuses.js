@@ -23,7 +23,13 @@ export const DONE_STATUSES = ['resolved', 'closed', 'rejected']
 // Fixed: solved by the department, or confirmed and closed by the admin
 export const SOLVED_STATUSES = ['resolved', 'closed']
 
-export const isDone =({ status }) => DONE_STATUSES.includes(status)
+export const isDone = ({ status }) => DONE_STATUSES.includes(status)
+
+// Count per status for charts, without empty statuses
+export const countByStatus = (complaints) =>
+  Object.keys(STATUS_LABELS)
+    .map((status) => ({ label: STATUS_LABELS[status], value: complaints.filter((complaint) => complaint.status === status).length }))
+    .filter(({ value }) => value > 0)
 
 // Open complaint past its due date; one with no due date yet is never late
 export const isLate = (complaint) => Boolean(complaint.dueDate) && !isDone(complaint) && daysLeft(complaint.dueDate) < 0

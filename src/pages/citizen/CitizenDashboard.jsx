@@ -11,7 +11,7 @@ import NewComplaintButton from '../../components/NewComplaintButton'
 import NotificationList from '../../components/NotificationList'
 import HBarList from '../../components/charts/HBarList'
 import { CITIZEN_LINKS } from '../../constants/navigation'
-import { STATUS_LABELS } from '../../constants/statuses'
+import { STATUS_LABELS, countByStatus, isDone } from '../../constants/statuses'
 import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 
 export default function CitizenDashboard() {
@@ -22,14 +22,11 @@ export default function CitizenDashboard() {
 
   const stats = [
     { icon: List, value: complaints.length, label: 'إجمالي شكاواي' },
-    { icon: RefreshCw, value: count('in_progress'), label: STATUS_LABELS.in_progress },
+    // Every stage before the end: received, review, assigned and in progress
+    { icon: RefreshCw, value: complaints.filter((complaint) => !isDone(complaint)).length, label: 'شكاوى مفتوحة' },
     { icon: Check, value: count('resolved'), label: STATUS_LABELS.resolved },
     { icon: Archive, value: count('closed'), label: STATUS_LABELS.closed },
   ]
-  // Only the statuses the citizen has
-  const byStatus = Object.keys(STATUS_LABELS)
-    .map((status) => ({ label: STATUS_LABELS[status], value: count(status) }))
-    .filter(({ value }) => value > 0)
 
   return (
     <>
@@ -45,22 +42,16 @@ export default function CitizenDashboard() {
         ))}
       </div>
 
-      <Card
-        title="آخر شكاواي"
-        action={<ViewAllButton to={CITIZEN_LINKS.complaints} />}
-      >
-        <ComplaintsTable rows={complaints.slice(0, 4)} />
+      <Card title="آخر شكاواي" action={<ViewAllButton to={CITIZEN_LINKS.complaints} />}>
+        <ComplaintsTable rows={complaints.slice(0, 4)} linkTo={(row) => `${CITIZEN_LINKS.complaints}/${row.id}`} />
       </Card>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card
-          title="آخر التحديثات"
-          action={<ViewAllButton to={CITIZEN_LINKS.notifications} />}
-        >
+        <Card title="آخر التحديثات" action={<ViewAllButton to={CITIZEN_LINKS.notifications} />}>
           <NotificationList items={notifications.slice(0, 3)} />
         </Card>
         <Card title="شكاواي حسب الحالة">
-          <HBarList data={byStatus} />
+          <HBarList data={countByStatus(complaints)} />
         </Card>
       </div>
     </>
