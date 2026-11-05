@@ -33,8 +33,8 @@ const DEFAULT_DUE_DAYS = 7
 const OFFICER_NAMES = Object.fromEntries(DEMO_OFFICERS.map(({ id, name }) => [id, name]))
 const DEPARTMENT_OPTIONS = [{ value: '', label: 'اختر القسم' }, ...DEMO_DEPARTMENTS.map(({ id, name }) => ({ value: id, label: name }))]
 
-// ISO date → yyyy-mm-dd for a date field
-const dateValue = (iso) => iso.slice(0, 10)
+// ISO date → local yyyy-mm-dd for a date field
+const dateValue = (iso) => new Date(iso).toLocaleDateString('en-CA')
 
 export default function AdminComplaintPage() {
   const { id } = useParams()
@@ -86,7 +86,14 @@ export default function AdminComplaintPage() {
 
   const assign = (assignment) => {
     const officer = OFFICER_NAMES[assignment.officerId]
-    act({ ...assignment, status: waiting ? 'assigned' : complaint.status }, `أُسندت الشكوى إلى ${officer} — ${DEPARTMENT_NAMES[assignment.departmentId]}.`)
+    const department = DEPARTMENT_NAMES[assignment.departmentId]
+    // New assignment, a move to another officer, or only the priority or due date changed
+    const message = waiting
+      ? `أُسندت الشكوى إلى ${officer} — ${department}.`
+      : assignment.officerId !== complaint.officerId
+        ? `نُقلت الشكوى إلى ${officer} — ${department}.`
+        : 'عُدّل إسناد الشكوى.'
+    act({ ...assignment, status: waiting ? 'assigned' : complaint.status }, message)
   }
 
   const reject = (event) => {
@@ -239,7 +246,7 @@ function AssignForm({ complaint, onAssign }) {
         required
       />
       <TextField as="select" name="priority" label="الأولوية" options={PRIORITY_OPTIONS} defaultValue={complaint.priority} />
-      <TextField type="date" name="dueDate" label="المهلة" defaultValue={dateValue(dueDate)} required />
+      <TextField type="date" name="dueDate" label="المهلة" defaultValue={dateValue(dueDate)} min={dateValue(new Date().toISOString())} required />
       <Button type="submit">{complaint.departmentId ? 'حفظ التعديل' : 'إسناد الشكوى'}</Button>
     </form>
   )

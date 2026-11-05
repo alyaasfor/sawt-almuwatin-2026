@@ -67,11 +67,12 @@ export default function App() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path={AUTH_LINKS.login.to} element={<LoginPage />} />
-          <Route path={AUTH_LINKS.register.to} element={<RegisterPage />} />
-          <Route path={AUTH_LINKS.forgotPassword.to} element={<ForgotPasswordPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
+
+        <Route path={AUTH_LINKS.login.to} element={<LoginPage />} />
+        <Route path={AUTH_LINKS.register.to} element={<RegisterPage />} />
+        <Route path={AUTH_LINKS.forgotPassword.to} element={<ForgotPasswordPage />} />
 
         <Route path={CITIZEN_LINKS.dashboard} element={<DashboardLayout user={DEMO_CITIZEN} notifications={DEMO_NOTIFICATIONS} />}>
           {menuRoutes('citizen', CITIZEN_PAGES)}

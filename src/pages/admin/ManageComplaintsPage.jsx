@@ -72,7 +72,7 @@ export default function ManageComplaintsPage() {
   }
 
   const tab = TABS.find(({ value }) => value === query.tab)
-  const text = query.search.trim().toUpperCase()
+  const text = query.search.trim()
   const visible = complaints
     .filter(
       (complaint) =>
@@ -80,7 +80,7 @@ export default function ManageComplaintsPage() {
         (!query.department || complaint.departmentId === query.department) &&
         (!query.type || complaint.type === query.type) &&
         (!query.priority || complaint.priority === query.priority) &&
-        (!text || complaint.id.includes(text) || complaint.title.includes(text)),
+        (!text || complaint.id.includes(text.toUpperCase()) || complaint.title.includes(text)),
     )
     .toSorted(SORTS[query.sort])
 
@@ -89,10 +89,12 @@ export default function ManageComplaintsPage() {
   const tabs = TABS.map((item) => ({ ...item, count: complaints.filter(item.match).length }))
   const waiting = complaints.filter(inStatuses(WAITING_STATUSES)).length
   const late = complaints.filter(isLate).length
+  // Only the parts with a count
+  const subtitle = [`${complaints.length} شكوى`, waiting && `${waiting} بانتظار الإسناد`, late && `${late} متأخرة`].filter(Boolean).join(' — ')
 
   return (
     <>
-      <PageHeader title="إدارة الشكاوى" subtitle={`${complaints.length} شكوى — ${waiting} بانتظار الإسناد، ${late} متأخرة`} />
+      <PageHeader title="إدارة الشكاوى" subtitle={subtitle} />
 
       <Tabs tabs={tabs} value={query.tab} onChange={(value) => change('tab', value)} />
 

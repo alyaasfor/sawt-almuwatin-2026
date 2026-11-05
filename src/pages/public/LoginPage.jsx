@@ -10,8 +10,9 @@ import { ROLE_OPTIONS } from '../../constants/roles'
 import { AUTH_LINKS } from '../../constants/navigation'
 
 const SIDE = {
-  title: 'منصة واحدة لكل المستخدمين',
-  text: 'قدّم شكواك وتابعها، أو عالج الشكاوى المسندة إليك حسب صلاحيتك. ليس لديك حساب؟',
+  title: 'أهلًا بعودتك',
+  text: 'ادخل لتقدّم شكواك وتتابعها، أو لتعالج الشكاوى المسندة إليك.',
+  question: 'ليس لديك حساب؟',
   link: AUTH_LINKS.register,
 }
 

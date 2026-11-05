@@ -8,8 +8,9 @@ import Button from '../../components/Button'
 import { AUTH_LINKS } from '../../constants/navigation'
 
 const SIDE = {
-  title: 'تذكّرت كلمة المرور؟',
-  text: 'عُد إلى صفحة الدخول وأكمل من حيث توقفت.',
+  title: 'لا تقلق',
+  text: 'نرسل لك رابطًا على بريدك، وتختار كلمة مرور جديدة في خطوتين.',
+  question: 'تذكّرت كلمة المرور؟',
   link: AUTH_LINKS.login,
 }
 

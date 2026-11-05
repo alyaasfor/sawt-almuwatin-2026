@@ -59,13 +59,13 @@ export default function AssignedComplaintsPage() {
   ]
 
   const tab = TABS.find(({ value }) => value === query.tab)
-  const text = query.search.trim().toUpperCase()
+  const text = query.search.trim()
   const visible = complaints
     .filter(
       (complaint) =>
         tab.match(complaint) &&
         (!query.street || complaint.street === query.street) &&
-        (!text || complaint.id.includes(text) || complaint.title.includes(text)),
+        (!text || complaint.id.includes(text.toUpperCase()) || complaint.title.includes(text)),
     )
     .toSorted(SORTS[query.sort])
 
@@ -73,10 +73,12 @@ export default function AssignedComplaintsPage() {
   const rows = visible.slice(first, first + PAGE_SIZE)
   const tabs = TABS.map((item) => ({ ...item, count: complaints.filter(item.match).length }))
   const late = complaints.filter(isLate).length
+  // Only the parts with a count
+  const subtitle = [`${complaints.length} شكوى`, late && `${late} متأخرة`].filter(Boolean).join(' — ')
 
   return (
     <>
-      <PageHeader title="الشكاوى المسندة إليّ" subtitle={late ? `${complaints.length} شكوى — ${late} منها متأخرة` : `${complaints.length} شكوى`} />
+      <PageHeader title="الشكاوى المسندة إليّ" subtitle={subtitle} />
 
       <Tabs tabs={tabs} value={query.tab} onChange={(value) => change('tab', value)} />
 

@@ -62,13 +62,13 @@ export default function MyComplaintsPage() {
   }
 
   const tab = TABS.find(({ value }) => value === query.tab)
-  const text = query.search.trim().toUpperCase()
+  const text = query.search.trim()
   const visible = complaints.filter(
     (complaint) =>
       inTab(tab, complaint.status) &&
       (!query.type || complaint.type === query.type) &&
       (!query.period || Date.now() - new Date(complaint.createdAt) <= query.period * DAY) &&
-      (!text || complaint.id.includes(text) || complaint.title.includes(text)),
+      (!text || complaint.id.includes(text.toUpperCase()) || complaint.title.includes(text)),
   )
 
   const first = (page - 1) * PAGE_SIZE

@@ -11,8 +11,9 @@ import { AUTH_LINKS } from '../../constants/navigation'
 import { DEMO_DEPARTMENTS } from '../../data/demoDepartments'
 
 const SIDE = {
-  title: 'أهلًا بعودتك',
-  text: 'لديك حساب بالفعل؟ سجّل دخولك لمتابعة شكاواك.',
+  title: 'انضم إلى صوت المواطن',
+  text: 'أنشئ حسابك في دقيقة، وبلّغ عن أي مشكلة في حيّك وتابعها حتى تُحل.',
+  question: 'لديك حساب بالفعل؟',
   link: AUTH_LINKS.login,
 }
 
