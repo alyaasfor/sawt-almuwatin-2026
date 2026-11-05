@@ -9,6 +9,7 @@ export default function NotFoundPage() {
 
   return (
     <section className={`flex flex-1 flex-col items-center justify-center py-20 text-center ${CONTAINER}`}>
+      <title>الصفحة غير موجودة</title>
       <p dir="ltr" className="text-giant font-bold text-forest-700">
         4<span className="text-wheat-400">0</span>4
       </p>

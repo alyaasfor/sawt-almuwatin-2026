@@ -5,7 +5,6 @@ import { Navigate, useNavigate, useOutletContext, useParams } from 'react-router
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
 import Button from '../../components/Button'
-import Alert from '../../components/Alert'
 import TextField from '../../components/TextField'
 import InfoList from '../../components/InfoList'
 import ImageGrid from '../../components/ImageGrid'
@@ -29,8 +28,8 @@ export default function ComplaintHandlingPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { user } = useOutletContext()
-  // Only complaints of the officer's department
-  const found = DEMO_COMPLAINTS.find((complaint) => complaint.id === id && complaint.departmentId === user.departmentId)
+  // Only complaints assigned to the officer
+  const found = DEMO_COMPLAINTS.find((complaint) => complaint.id === id && complaint.officerId === user.id)
   const [notes, setNotes] = useState(DEMO_DETAILS.notes)
   const [returning, setReturning] = useState(false)
 
@@ -38,9 +37,8 @@ export default function ComplaintHandlingPage() {
   if (!found) return <Navigate to={OFFICER_LINKS.complaints} replace />
 
   const complaint = { ...DEMO_DETAILS, ...found }
-  // A colleague's or a finished complaint is read only
-  const mine = complaint.officerId === user.id
-  const canEdit = mine && !isDone(complaint)
+  // A finished complaint is read only
+  const canEdit = !isDone(complaint)
 
   const info = [
     { label: 'النوع', value: TYPE_LABELS[complaint.type] },
@@ -77,8 +75,6 @@ export default function ComplaintHandlingPage() {
         }
         actions={<StatusBadge status={complaint.status} />}
       />
-
-      {!mine && <Alert title="للقراءة فقط">هذه الشكوى مسندة إلى زميل في القسم.</Alert>}
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">

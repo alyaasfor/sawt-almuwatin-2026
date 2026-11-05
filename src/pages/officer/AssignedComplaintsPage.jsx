@@ -1,4 +1,4 @@
-// 13 — Assigned complaints: tabs, scope, search and table
+// 13 — Assigned complaints: tabs, search, filters and table
 
 import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
@@ -10,7 +10,7 @@ import Pagination from '../../components/Pagination'
 import ComplaintsTable from '../../components/ComplaintsTable'
 import { OFFICER_LINKS } from '../../constants/navigation'
 import { PRIORITY_ORDER } from '../../constants/priorities'
-import { STATUS_LABELS, isDone, isLate } from '../../constants/statuses'
+import { SOLVED_STATUSES, STATUS_LABELS, isDone, isLate } from '../../constants/statuses'
 import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 
 const PAGE_SIZE = 7
@@ -24,7 +24,8 @@ const TABS = [
   { value: 'assigned', label: 'جديدة مسندة', match: hasStatus('assigned') },
   { value: 'in_progress', label: STATUS_LABELS.in_progress, match: hasStatus('in_progress') },
   { value: 'late', label: 'متأخرة', match: isLate },
-  { value: 'resolved', label: STATUS_LABELS.resolved, match: hasStatus('resolved') },
+  // Resolved, or confirmed and closed by the admin
+  { value: 'resolved', label: STATUS_LABELS.resolved, match: ({ status }) => SOLVED_STATUSES.includes(status) },
 ]
 
 // Finished complaints always go last
@@ -33,12 +34,11 @@ const SORTS = {
   priority: (a, b) => isDone(a) - isDone(b) || PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority],
 }
 
-const EMPTY_QUERY = { tab: 'all', search: '', scope: 'mine', street: '', sort: 'deadline' }
+const EMPTY_QUERY = { tab: 'all', search: '', street: '', sort: 'deadline' }
 
 export default function AssignedComplaintsPage() {
   const { user } = useOutletContext()
-  // The officer's department; the «scope» filter narrows it to the officer's own
-  const complaints = DEMO_COMPLAINTS.filter(({ departmentId }) => departmentId === user.departmentId)
+  const complaints = DEMO_COMPLAINTS.filter(({ officerId }) => officerId === user.id)
   const [query, setQuery] = useState(EMPTY_QUERY)
   const [page, setPage] = useState(1)
 
@@ -54,15 +54,13 @@ export default function AssignedComplaintsPage() {
 
   const streets = [...new Set(complaints.map(({ street }) => street))]
   const filters = [
-    { name: 'scope', label: 'النطاق', options: [{ value: 'mine', label: 'المسندة إليّ' }, { value: 'department', label: 'شكاوى القسم' }] },
     { name: 'street', label: 'الشارع', options: [{ value: '', label: 'الكل' }, ...streets.map((street) => ({ value: street, label: street }))] },
     { name: 'sort', label: 'الترتيب', options: [{ value: 'deadline', label: 'الأقرب للمهلة' }, { value: 'priority', label: 'الأولوية' }] },
   ]
 
-  const inScope = query.scope === 'mine' ? complaints.filter(({ officerId }) => officerId === user.id) : complaints
   const tab = TABS.find(({ value }) => value === query.tab)
   const text = query.search.trim().toUpperCase()
-  const visible = inScope
+  const visible = complaints
     .filter(
       (complaint) =>
         tab.match(complaint) &&
@@ -73,12 +71,12 @@ export default function AssignedComplaintsPage() {
 
   const first = (page - 1) * PAGE_SIZE
   const rows = visible.slice(first, first + PAGE_SIZE)
-  const tabs = TABS.map((item) => ({ ...item, count: inScope.filter(item.match).length }))
-  const late = inScope.filter(isLate).length
+  const tabs = TABS.map((item) => ({ ...item, count: complaints.filter(item.match).length }))
+  const late = complaints.filter(isLate).length
 
   return (
     <>
-      <PageHeader title="الشكاوى المسندة إليّ" subtitle={`${inScope.length} شكوى — ${late} منها متأخرة`} />
+      <PageHeader title="الشكاوى المسندة إليّ" subtitle={late ? `${complaints.length} شكوى — ${late} منها متأخرة` : `${complaints.length} شكوى`} />
 
       <Tabs tabs={tabs} value={query.tab} onChange={(value) => change('tab', value)} />
 
