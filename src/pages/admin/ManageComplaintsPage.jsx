@@ -1,6 +1,7 @@
 // Complaints management: every complaint in the municipality with tabs, search, filters and table
 
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
 import Tabs from '../../components/Tabs'
@@ -58,7 +59,8 @@ const EMPTY_QUERY = { tab: 'all', search: '', department: '', type: '', priority
 
 export default function ManageComplaintsPage() {
   const complaints = DEMO_COMPLAINTS
-  const [query, setQuery] = useState(EMPTY_QUERY)
+  const [params] = useSearchParams()
+  const [query, setQuery] = useState({ ...EMPTY_QUERY, department: params.get('department') ?? '' })
   const [page, setPage] = useState(1)
 
   // Any change starts again from page 1

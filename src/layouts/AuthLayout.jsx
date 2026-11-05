@@ -19,7 +19,7 @@ export default function AuthLayout({ title, subtitle, side, children }) {
 
   return (
     <div className="grid min-h-dvh bg-page lg:grid-cols-2">
-      <title>{`${title} — صوت المواطن`}</title>
+      <title>{`${title}`}</title>
       <SidePanel {...side} />
 
       <main className="relative flex flex-col items-center px-5 pt-2 pb-10 lg:justify-center lg:px-10 lg:py-20">

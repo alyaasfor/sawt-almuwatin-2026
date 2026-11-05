@@ -31,6 +31,7 @@ const PRIORITY_COLORS = {
 // Account statuses — reuse a complaint status color
 const ACCOUNT_STATUSES = {
   active: { label: 'نشط', tone: 'resolved' },
+  pending: { label: 'بانتظار الاعتماد', tone: 'review' },
   suspended: { label: 'موقوف', tone: 'rejected' },
 }
 

@@ -28,6 +28,9 @@ import ManageComplaintsPage from './pages/admin/ManageComplaintsPage'
 import AdminComplaintPage from './pages/admin/AdminComplaintPage'
 import ComplaintsMapPage from './pages/admin/ComplaintsMapPage'
 import ReportsPage from './pages/admin/ReportsPage'
+import DepartmentsPage from './pages/admin/DepartmentsPage'
+import UsersPage from './pages/admin/UsersPage'
+import AuditLogPage from './pages/admin/AuditLogPage'
 import { ADMIN_LINKS, AUTH_LINKS, CITIZEN_LINKS, MENUS, OFFICER_LINKS } from './constants/navigation'
 import { COMPLAINT_SENT, COMPLAINT_STEPS } from './constants/complaintSteps'
 import { DEMO_ADMIN_NOTIFICATIONS, DEMO_NOTIFICATIONS, DEMO_OFFICER_NOTIFICATIONS } from './data/demoNotifications'
@@ -52,6 +55,9 @@ const ADMIN_PAGES = {
   [ADMIN_LINKS.complaints]: <ManageComplaintsPage />,
   [ADMIN_LINKS.map]: <ComplaintsMapPage />,
   [ADMIN_LINKS.reports]: <ReportsPage />,
+  [ADMIN_LINKS.departments]: <DepartmentsPage />,
+  [ADMIN_LINKS.users]: <UsersPage />,
+  [ADMIN_LINKS.auditLog]: <AuditLogPage />,
   [ADMIN_LINKS.notifications]: <NotificationsPage />,
   [ADMIN_LINKS.profile]: <ProfilePage />,
 }
