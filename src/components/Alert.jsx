@@ -9,7 +9,8 @@ const TYPES = {
 }
 
 export default function Alert({ type = 'info', title, children }) {
-  const { icon: Icon, colors } = TYPES[type]
+  // An unknown type shows as info instead of breaking the page
+  const { icon: Icon, colors } = TYPES[type] ?? TYPES.info
 
   return (
     <div role={type === 'error' ? 'alert' : 'status'} className={`flex gap-2 rounded-card border p-3 text-table ${colors}`}>

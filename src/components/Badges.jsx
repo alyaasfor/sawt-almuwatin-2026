@@ -10,6 +10,9 @@ const BASE = 'inline-flex items-center whitespace-nowrap'
 const PILL = `${BASE} h-5.5 rounded-full px-2.5 text-badge font-medium`
 const TAG = `${BASE} h-5 rounded-tag px-1.5 text-caption`
 
+// Unknown values show in gray with their raw text, so a wrong value is easy to spot
+const NEUTRAL = 'bg-line-2 text-ink-2'
+
 // Complaint status colors; names come from STATUS_LABELS
 const STATUS_COLORS = {
   received: 'bg-st-received-bg text-st-received-text',
@@ -23,7 +26,7 @@ const STATUS_COLORS = {
 
 // Complaint priority colors: neutral, wheat, umber; names come from PRIORITY_LABELS
 const PRIORITY_COLORS = {
-  normal: 'bg-line-2 text-ink-2',
+  normal: NEUTRAL,
   medium: 'bg-wheat-50 text-wheat-800',
   high: 'bg-umber-50 text-umber-500',
 }
@@ -39,7 +42,7 @@ const ACCOUNT_STATUSES = {
 export function Badge({ colors, children }) {
   return (
     <span className={`${PILL} gap-1.5 ${colors}`}>
-      <span className="size-1.5 shrink-0 rounded-full bg-current" />
+      <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-current" />
       {children}
     </span>
   )
@@ -47,34 +50,31 @@ export function Badge({ colors, children }) {
 
 // Complaint status badge
 export function StatusBadge({ status, label }) {
-  const colors = STATUS_COLORS[status]
-  if (!colors) return null
+  if (!status) return null
 
-  return <Badge colors={colors}>{label ?? STATUS_LABELS[status]}</Badge>
+  return <Badge colors={STATUS_COLORS[status] ?? NEUTRAL}>{label ?? STATUS_LABELS[status] ?? status}</Badge>
 }
 
 // Account status badge
 export function AccountBadge({ status }) {
-  const config = ACCOUNT_STATUSES[status]
-  if (!config) return null
+  if (!status) return null
+  const config = ACCOUNT_STATUSES[status] ?? { label: status }
 
-  return <StatusBadge status={config.tone} label={config.label} />
+  return <StatusBadge status={config.tone ?? status} label={config.label} />
 }
 
 // Priority badge
 export function PriorityBadge({ priority, label }) {
-  const colors = PRIORITY_COLORS[priority]
-  if (!colors) return null
+  if (!priority) return null
 
-  return <span className={`${TAG} font-medium ${colors}`}>{label ?? PRIORITY_LABELS[priority]}</span>
+  return <span className={`${TAG} font-medium ${PRIORITY_COLORS[priority] ?? NEUTRAL}`}>{label ?? PRIORITY_LABELS[priority] ?? priority}</span>
 }
 
 // User role badge
 export function RoleBadge({ role }) {
-  const label = ROLE_LABELS[role]
-  if (!label) return null
+  if (!role) return null
 
-  return <span className={`${PILL} border border-wheat-400 bg-wheat-50 text-wheat-600`}>{label}</span>
+  return <span className={`${PILL} border border-wheat-400 bg-wheat-50 text-wheat-600`}>{ROLE_LABELS[role] ?? role}</span>
 }
 
 // Late flag, e.g. «متأخرة يومين»

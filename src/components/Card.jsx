@@ -7,8 +7,8 @@ export default function Card({ title, action, children }) {
     <section className={`flex flex-col gap-3 p-4 ${BOX}`}>
       {(title || action) && (
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-h4 font-bold text-forest-700">{title}</h2>
-          {action}
+          {title && <h2 className="text-h4 font-bold text-forest-700">{title}</h2>}
+          {action && <div className="ms-auto">{action}</div>}
         </div>
       )}
       {children}

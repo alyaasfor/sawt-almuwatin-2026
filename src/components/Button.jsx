@@ -23,10 +23,10 @@ const VARIANTS = {
   link: 'text-btn text-forest-500 underline not-disabled:hover:text-forest-700',
 }
 
-// Renders a link when «to» is given, otherwise a button
+// Renders a link when «to» is given, otherwise a button; unknown size or variant falls back to the default
 export default function Button({ to, variant = 'primary', size = 'md', className = '', ...props }) {
-  const sizeClasses = variant === 'link' ? '' : SIZES[size]
-  const classes = `${BASE} ${sizeClasses} ${VARIANTS[variant]} ${className}`
+  const sizeClasses = variant === 'link' ? '' : (SIZES[size] ?? SIZES.md)
+  const classes = `${BASE} ${sizeClasses} ${VARIANTS[variant] ?? VARIANTS.primary} ${className}`
 
   return to ? <Link to={to} className={classes} {...props} /> : <button type="button" className={classes} {...props} />
 }
