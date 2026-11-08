@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { BellRing, Clock, Mail, MapPin, MessageSquareText, Phone, Search, Siren, UserRoundPlus } from 'lucide-react'
+import { BellRing, ChevronDown, Clock, Mail, MapPin, MessageSquareText, Phone, Search, Siren, UserRoundPlus } from 'lucide-react'
 import Button from '../../components/Button'
 import Wave from '../../components/Wave'
 import { PATTERN, RING } from '../../components/styles'
@@ -45,6 +45,16 @@ const CONTACT = [
   { icon: Clock, label: 'الأحد – الخميس', value: '8 صباحًا – 2 ظهرًا' },
 ]
 
+// Short answers to what citizens ask most
+const FAQ = [
+  { question: 'هل أحتاج حسابًا لتقديم شكوى؟', answer: 'نعم، تنشئ حسابك برقم الهوية والجوال حتى نرسل لك كل تحديث على شكواك.' },
+  { question: 'كيف أتابع شكواي؟', answer: 'اكتب رقم الشكوى في مربع المتابعة أعلى الصفحة، أو افتح «شكاواي» من حسابك.' },
+  { question: 'كم تستغرق معالجة الشكوى؟', answer: 'تختلف حسب نوع المشكلة والقسم المختص، وتصلك رسالة عند كل تغيير في حالتها.' },
+  { question: 'هل يمكنني إرفاق صور؟', answer: 'نعم، صور بصيغة JPG أو PNG، وحجم الصورة الواحدة حتى 5 ميغابايت.' },
+  { question: 'ماذا لو رُفضت شكواي؟', answer: 'يظهر سبب الرفض في تفاصيل الشكوى، ويمكنك تقديم شكوى جديدة بمعلومات أوضح.' },
+  { question: 'من يرى بياناتي؟', answer: 'الموظف المختص بشكواك ومدير النظام فقط.' },
+]
+
 const EMERGENCY = [
   { label: 'الدفاع المدني', number: '113' },
   { label: 'الإسعاف', number: '110' },
@@ -67,6 +77,7 @@ export default function HomePage() {
       <Steps />
       <Types />
       <Stats />
+      <Faq />
       <Contact />
     </>
   )
@@ -222,6 +233,26 @@ function Stats() {
             ))}
           </div>
         </div>
+      </div>
+    </section>
+  )
+}
+
+// Each question opens its answer on click
+function Faq() {
+  return (
+    <section id="faq" className={`${SECTION} ${CONTAINER}`}>
+      <SectionHeading title="الأسئلة الشائعة" text="إجابات سريعة قبل أن تبدأ" />
+      <div className="mx-auto flex max-w-3xl flex-col gap-3">
+        {FAQ.map(({ question, answer }) => (
+          <details key={question} className="group rounded-tile bg-white ring-1 ring-line open:ring-forest-500">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-tile p-4 text-h4 font-bold text-forest-700 outline-none focus-visible:shadow-focus [&::-webkit-details-marker]:hidden">
+              {question}
+              <ChevronDown size={20} className="shrink-0 text-wheat-600 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+            </summary>
+            <p className="px-4 pb-4 text-body text-ink-2">{answer}</p>
+          </details>
+        ))}
       </div>
     </section>
   )
