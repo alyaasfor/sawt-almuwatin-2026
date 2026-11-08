@@ -1,8 +1,8 @@
 // T3 — Sidebar
 
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { LogOut } from 'lucide-react'
-import { MENUS, PORTAL_NAMES } from '../constants/navigation'
+import { MENUS, PORTAL_NAMES, ROLE_LINKS } from '../constants/navigation'
 import Avatar from '../components/Avatar'
 import Logo from '../components/Logo'
 import logoMark from '../assets/images/logo-mark-light.png'
@@ -13,12 +13,16 @@ const ROW =
   'flex h-10 items-center gap-2.5 rounded-btn px-3 text-body whitespace-nowrap md:max-lg:justify-center [&>svg]:shrink-0'
 const ICON_PROPS = { size: 18 }
 
-// Logo and portal name; the icon replaces them on tablet
+// Logo and portal name; the icon replaces them on tablet — both open the dashboard
 function Brand({ role, compactHide }) {
+  const home = ROLE_LINKS[role].dashboard
+
   return (
     <div className='mb-2 flex flex-col items-start gap-2 border-b border-side-line pb-3 md:max-lg:items-center'>
-      <Logo light className={compactHide} />
-      <img src={logoMark} alt='صوت المواطن' className='hidden size-10 object-contain md:max-lg:block' />
+      <Logo light to={home} className={compactHide} />
+      <Link to={home} className='hidden rounded-btn outline-none focus-visible:shadow-focus md:max-lg:block'>
+        <img src={logoMark} alt='صوت المواطن' className='size-10 object-contain' />
+      </Link>
       <div className={`whitespace-nowrap ${compactHide}`}>
         <small className='text-label text-wheat-400'>
           {PORTAL_NAMES[role]}

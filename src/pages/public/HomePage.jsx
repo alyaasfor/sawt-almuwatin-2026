@@ -1,14 +1,17 @@
 // 01 — Home
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { BellRing, ChevronDown, Clock, Mail, MapPin, MessageSquareText, Phone, Search, Siren, UserRoundPlus } from 'lucide-react'
 import Button from '../../components/Button'
+import { StatusBadge } from '../../components/Badges'
 import Wave from '../../components/Wave'
 import { PATTERN, RING } from '../../components/styles'
 import { COMPLAINT_TYPES } from '../../constants/complaintTypes'
 import { CITIZEN_LINKS } from '../../constants/navigation'
 import { CONTAINER } from '../../layouts/container'
+import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
+import { DATE_ONLY, formatDate } from '../../utils/formatDate'
 import heroImage from '../../assets/images/herosection.png'
 
 // Room for the sticky header when jumping to a section
@@ -125,9 +128,17 @@ function Hero() {
 }
 
 // Track a complaint by its number, no login needed; floats over the wave
+// Shows a short summary only — full details stay behind login
 function TrackBox() {
-  // Demo: the tracking result page comes later
-  const handleSubmit = (event) => event.preventDefault()
+  const [searched, setSearched] = useState(null)
+  // Demo: searches the demo list — asks the backend later
+  const complaint = searched && DEMO_COMPLAINTS.find((item) => item.id === searched)
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    const id = new FormData(event.currentTarget).get('complaintId')
+    setSearched(id.trim().toUpperCase())
+  }
 
   return (
     <div className={`relative -mt-10 md:-mt-14 ${CONTAINER}`}>
@@ -148,6 +159,29 @@ function TrackBox() {
           متابعة
         </Button>
       </form>
+
+      <div aria-live="polite" className="mx-auto max-w-2xl">
+        {searched && (
+          <div className="mt-3 rounded-tile bg-white p-4 ring-1 ring-line">
+            {complaint ? (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <div className="min-w-0 flex-1">
+                  <b className="block text-h4 text-forest-700">{complaint.title}</b>
+                  <span className="text-label text-ink-2">
+                    {complaint.id} · {formatDate(complaint.createdAt, DATE_ONLY)}
+                  </span>
+                </div>
+                <StatusBadge status={complaint.status} />
+                <Button to={`${CITIZEN_LINKS.complaints}/${complaint.id}`} variant="link">
+                  عرض التفاصيل
+                </Button>
+              </div>
+            ) : (
+              <p className="text-body text-umber-500">لم نجد شكوى بهذا الرقم، تأكّد منه وحاول مرة أخرى.</p>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

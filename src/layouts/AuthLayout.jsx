@@ -53,9 +53,9 @@ function SidePanel({ title, text }) {
       <span className={PATTERN} />
       <span className={`${RING} -start-36 -top-36 size-100 border-56`} />
 
-      <Link to="/" className="relative self-start">
+      <div className="relative self-start">
         <Logo light />
-      </Link>
+      </div>
 
       <div className="relative">
         <h2 className="text-h1 font-bold text-white lg:text-display">{title}</h2>

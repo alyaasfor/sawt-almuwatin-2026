@@ -93,7 +93,12 @@ export const PUBLIC_LINKS = [
   { to: '/#contact', label: 'تواصل معنا' },
 ]
 
-export const FOOTER_LINKS = ['الأسئلة الشائعة', 'سياسة الخصوصية', 'الشروط', 'الرقم الموحّد 940']
+// Quick links in the public footer
+export const FOOTER_LINKS = [
+  { to: '/#track', label: 'متابعة شكوى' },
+  { to: '/#faq', label: 'الأسئلة الشائعة' },
+  { to: '/#contact', label: 'تواصل معنا' },
+]
 
 // Links between the auth pages
 export const AUTH_LINKS = {
