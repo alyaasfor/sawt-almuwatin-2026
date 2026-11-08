@@ -9,7 +9,7 @@ const TONES = {
 }
 
 export default function StatCard({ icon: Icon, value, label, hint, tone = 'normal' }) {
-  const { color, box } = TONES[tone]
+  const { color, box } = TONES[tone] ?? TONES.normal
 
   return (
     <div className={`flex min-h-22 items-center gap-3 p-4 ${BOX}`}>

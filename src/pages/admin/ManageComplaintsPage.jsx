@@ -74,6 +74,8 @@ export default function ManageComplaintsPage() {
   }
 
   const tab = TABS.find(({ value }) => value === query.tab)
+  // «مسح» shows only after a search or filter changed
+  const changed = Object.keys(EMPTY_QUERY).some((key) => key !== 'tab' && query[key] !== EMPTY_QUERY[key])
   const text = query.search.trim()
   const visible = complaints
     .filter(
@@ -107,7 +109,7 @@ export default function ManageComplaintsPage() {
         filters={FILTERS}
         values={query}
         onChange={change}
-        onClear={clear}
+        onClear={changed ? clear : undefined}
       />
 
       <Card>

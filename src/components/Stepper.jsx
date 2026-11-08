@@ -27,7 +27,7 @@ export default function Stepper({ steps, current }) {
               {state === 'done' ? <Check size={14} /> : index + 1}
             </span>
             <span className={`text-table whitespace-nowrap ${LABEL[state]}`}>{label}</span>
-            <span className="h-0.5 flex-1 bg-line group-last:hidden" />
+            <span className={`h-0.5 flex-1 group-last:hidden ${state === 'done' ? 'bg-forest-500' : 'bg-line'}`} />
           </li>
         )
       })}

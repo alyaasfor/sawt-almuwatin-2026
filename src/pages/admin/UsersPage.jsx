@@ -59,6 +59,8 @@ export default function UsersPage() {
   }
 
   const tab = TABS.find(({ value }) => value === query.tab)
+  // «مسح» shows only after a search or filter changed
+  const changed = Object.keys(EMPTY_QUERY).some((key) => key !== 'tab' && query[key] !== EMPTY_QUERY[key])
   const text = query.search.trim().toLowerCase()
   const visible = users.filter(
     (account) =>
@@ -116,7 +118,7 @@ export default function UsersPage() {
         filters={FILTERS}
         values={query}
         onChange={change}
-        onClear={clear}
+        onClear={changed ? clear : undefined}
       />
 
       <Card>

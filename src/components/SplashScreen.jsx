@@ -1,11 +1,11 @@
-// Splash screen: shown once when the site opens, then fades out
+// Splash screen: shown once when the site opens, then fades out; a tap skips it
 
 import { useEffect, useState } from 'react'
 import logo from '../assets/images/logo-stacked-light.svg'
 import { PATTERN, RING } from './styles'
 
 // Same length as the gold bar animation (animate-load in index.css)
-const SHOW_MS = 1500
+const SHOW_MS = 2500
 const FADE_MS = 400
 const SEEN_KEY = 'splash-seen'
 
@@ -37,17 +37,25 @@ export default function SplashScreen() {
     }
   }, [visible])
 
+  // A tap starts the fade at once
+  useEffect(() => {
+    if (!leaving) return
+    const hide = setTimeout(() => setVisible(false), FADE_MS)
+    return () => clearTimeout(hide)
+  }, [leaving])
+
   if (!visible) return null
 
   return (
     <div
       role="status"
       aria-label="جارٍ تحميل صوت المواطن"
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-forest-700 transition-opacity duration-400 ${leaving ? 'opacity-0' : ''}`}
+      onClick={() => setLeaving(true)}
+      className={`fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center overflow-hidden bg-forest-700 transition-opacity duration-400 ${leaving ? 'opacity-0' : ''}`}
     >
       <span className={PATTERN} />
       <span className={`${RING} -end-24 -top-24 size-96 border-48`} />
-      <img src={logo} alt="صوت المواطن — نظام الشكاوى البلدية" width={359} height={250} className="relative w-60" />
+      <img src={logo} alt="صوت المواطن — نظام الشكاوى البلدية" width={359} height={250} className="relative w-60 animate-logo motion-reduce:animate-none" />
       <span className="relative mt-10 h-1 w-36 overflow-hidden rounded-full bg-white/15">
         <span className="block h-full w-0 animate-load rounded-full bg-wheat-400 motion-reduce:w-full motion-reduce:animate-none" />
       </span>
