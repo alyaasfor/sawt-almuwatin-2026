@@ -34,7 +34,7 @@ export function RadioCard({ children, className = '', ...props }) {
   )
 }
 
-// On/off switch, e.g. notification settings
+// On/off switch, e.g. notification settings; the knob starts at the line start (right in Arabic)
 export function Toggle({ label, className = '', ...props }) {
   return (
     <label className={`${LABEL} justify-between gap-3 ${className}`}>
@@ -46,7 +46,7 @@ export function Toggle({ label, className = '', ...props }) {
           className="peer h-5 w-9 cursor-pointer appearance-none rounded-full bg-field outline-none checked:bg-forest-500 focus-visible:shadow-focus disabled:cursor-not-allowed disabled:bg-disabled"
           {...props}
         />
-        <span className="pointer-events-none absolute top-0.75 left-0.75 size-3.5 rounded-full bg-white transition-transform peer-checked:translate-x-4" />
+        <span className="pointer-events-none absolute start-0.75 top-0.75 size-3.5 rounded-full bg-white transition-transform peer-checked:translate-x-4 rtl:peer-checked:-translate-x-4" />
       </span>
     </label>
   )
