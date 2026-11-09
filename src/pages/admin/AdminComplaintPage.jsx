@@ -125,35 +125,29 @@ export default function AdminComplaintPage() {
         }
         actions={<StatusBadge status={complaint.status} />}
       />
-
       {notice && <Alert type="success">{notice}</Alert>}
       {complaint.status === 'rejected' && (
         <Alert type="error" title="شكوى مرفوضة">
           {complaint.rejectReason}
         </Alert>
       )}
-
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
           <Card title="بيانات الشكوى">
             <InfoList items={info} />
             <p className="border-t border-line-2 pt-3 text-body text-ink-2">{complaint.description}</p>
           </Card>
-
           <Card title="صور المشكلة">
             <ImageGrid images={complaint.images} />
           </Card>
-
           {showFix && (
             <Card title="صور الإصلاح">
               <ImageGrid images={complaint.fixImages} />
             </Card>
           )}
-
           <Card title="سجل الحالات">
             <Timeline items={history} />
           </Card>
-
           <Card title="الملاحظات">
             <Timeline items={timeline} />
             <form onSubmit={addNote} className="flex flex-col gap-2 border-t border-line-2 pt-3">
@@ -164,14 +158,12 @@ export default function AdminComplaintPage() {
             </form>
           </Card>
         </div>
-
         <aside className="flex flex-col gap-4">
           {ASSIGNABLE_STATUSES.includes(complaint.status) && (
             <Card title={waiting ? 'إسناد الشكوى' : 'تعديل الإسناد'}>
               <AssignForm complaint={complaint} onAssign={assign} />
             </Card>
           )}
-
           {waiting && (
             <Card title="رفض الشكوى">
               {rejecting ? (
@@ -193,14 +185,12 @@ export default function AdminComplaintPage() {
               )}
             </Card>
           )}
-
           {complaint.status === 'resolved' && (
             <Card title="إغلاق الشكوى">
               <p className="text-table text-ink-2">راجع صورة ما بعد الإصلاح قبل الإغلاق.</p>
               <Button onClick={close}>تأكيد الحل وإغلاق الشكوى</Button>
             </Card>
           )}
-
           <Card title="الموقع">
             <MapPlaceholder className="h-40" />
             <p className="text-label text-ink-2">{fullAddress(complaint)}</p>

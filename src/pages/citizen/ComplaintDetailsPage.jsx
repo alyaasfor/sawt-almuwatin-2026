@@ -52,7 +52,6 @@ export default function ComplaintDetailsPage() {
         subtitle={<span dir="ltr">{complaint.id}</span>}
         actions={<StatusBadge status={complaint.status} />}
       />
-
       {complaint.status === 'rejected' ? (
         <Alert type="error" title="رُفضت الشكوى">
           {complaint.rejectReason}
@@ -62,25 +61,21 @@ export default function ComplaintDetailsPage() {
           <Stepper steps={PATH_LABELS} current={current} />
         </Card>
       )}
-
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="flex flex-col gap-4 lg:col-span-2">
           <Card title="بيانات الشكوى">
             <InfoList items={info} />
             <p className="border-t border-line-2 pt-3 text-body text-ink-2">{complaint.description}</p>
           </Card>
-
           <Card title="صور المشكلة">
             <ImageGrid images={complaint.images} />
           </Card>
-
           {showFix && (
             <Card title="صور الإصلاح">
               <ImageGrid images={complaint.fixImages} />
             </Card>
           )}
         </div>
-
         <aside className="flex flex-col gap-4">
           <Card title="الموقع">
             <MapPlaceholder className="h-40" />

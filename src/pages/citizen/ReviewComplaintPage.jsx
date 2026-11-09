@@ -59,7 +59,6 @@ export default function ReviewComplaintPage() {
           <Card title="بيانات الشكوى" action={<EditLink step={0} state={state} />}>
             <InfoList items={details} />
           </Card>
-
           <Card title="الصور" action={<EditLink step={0} state={state} />}>
             {previews.length > 0 ? (
               <div className="flex flex-wrap gap-3">
@@ -72,12 +71,10 @@ export default function ReviewComplaintPage() {
             )}
           </Card>
         </div>
-
         <aside className="flex flex-col gap-4">
           <Card title="الموقع" action={<EditLink step={1} state={state} />}>
             <InfoList items={location} />
           </Card>
-
           <Card title="بيانات المواطن">
             <InfoList items={citizen} />
           </Card>

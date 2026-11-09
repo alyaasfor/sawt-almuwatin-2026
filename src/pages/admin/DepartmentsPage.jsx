@@ -62,9 +62,7 @@ export default function DepartmentsPage() {
           </Button>
         }
       />
-
       {notice && <Alert type="success">{notice}</Alert>}
-
       {editing && (
         <Card title={editing.id ? 'تعديل القسم' : 'إضافة قسم جديد'}>
           <form key={editing.id ?? 'new'} onSubmit={save} onChange={() => setError('')} className="flex flex-wrap items-end gap-2">
@@ -76,7 +74,6 @@ export default function DepartmentsPage() {
           </form>
         </Card>
       )}
-
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {departments.map((department) => (
           <DepartmentCard
@@ -122,7 +119,6 @@ function DepartmentCard({ department, complaints, onEdit }) {
       ) : (
         <p className="text-body text-umber-500">لا يوجد مسؤول — لا يمكن إسناد شكاوى لهذا القسم</p>
       )}
-
       <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-line-2 pt-3">
         <span className={`${CHIP} bg-page text-ink-2`}>{officers.length} مسؤول</span>
         <span className={`${CHIP} bg-page text-ink-2`}>{complaints.length} شكوى مفتوحة</span>

@@ -109,13 +109,11 @@ export default function ReportsPage() {
           </>
         }
       />
-
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stats.map((stat) => (
           <StatCard key={stat.label} {...stat} />
         ))}
       </div>
-
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title={`الشكاوى الواردة — آخر ${MONTHS} أشهر`}>
           <BarChart data={byMonth} />
@@ -124,7 +122,6 @@ export default function ReportsPage() {
           {byType.length > 0 ? <DonutChart data={byType} /> : <Empty />}
         </Card>
       </div>
-
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="min-w-0 lg:col-span-2">
           <Card title="أداء الأقسام">

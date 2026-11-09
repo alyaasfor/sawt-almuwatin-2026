@@ -20,7 +20,6 @@ export default function PublicFooter() {
               <Logo light />
               <p className="mt-3 text-body text-hero-text">منصة بلدية تادف لاستقبال الشكاوى ومتابعتها حتى الإغلاق.</p>
             </div>
-
             <nav className="flex flex-col items-start gap-2 text-body">
               <b className="text-wheat-400">روابط سريعة</b>
               {FOOTER_LINKS.map(({ to, label }) => (
@@ -29,7 +28,6 @@ export default function PublicFooter() {
                 </Link>
               ))}
             </nav>
-
             <a href="tel:940" className="flex items-center gap-3 self-start rounded-full bg-white/10 py-2 ps-2 pe-5 hover:bg-white/15">
               <span className="flex size-10 items-center justify-center rounded-full bg-wheat-400 text-forest-900">
                 <Phone size={18} />
@@ -40,7 +38,6 @@ export default function PublicFooter() {
               </span>
             </a>
           </div>
-
           <p className="border-t border-white/10 py-4 text-center text-label font-light">© {new Date().getFullYear()} بلدية تادف · جميع الحقوق محفوظة</p>
         </div>
       </div>

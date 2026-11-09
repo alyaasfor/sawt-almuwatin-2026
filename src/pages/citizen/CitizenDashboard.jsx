@@ -35,17 +35,14 @@ export default function CitizenDashboard() {
         subtitle={`مرحبًا ${user.firstName}، هذا ملخّص شكاواك وآخر التحديثات`}
         actions={<NewComplaintButton />}
       />
-
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stats.map((stat) => (
           <StatCard key={stat.label} {...stat} />
         ))}
       </div>
-
       <Card title="آخر شكاواي" action={<ViewAllButton to={CITIZEN_LINKS.complaints} />}>
         <ComplaintsTable rows={complaints.slice(0, 4)} linkTo={(row) => `${CITIZEN_LINKS.complaints}/${row.id}`} />
       </Card>
-
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="آخر التحديثات" action={<ViewAllButton to={CITIZEN_LINKS.notifications} />}>
           <NotificationList items={notifications.slice(0, 3)} />

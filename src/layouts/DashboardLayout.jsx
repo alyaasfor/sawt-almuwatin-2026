@@ -33,7 +33,6 @@ export default function DashboardLayout({ user: account, notifications: initialN
       >
         <Sidebar user={user} counts={counts} onLogout={logout} />
       </div>
-
       {drawerOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
           <button type="button" onClick={closeDrawer} className="absolute inset-0 animate-fade bg-forest-900/40 motion-reduce:animate-none" aria-label="إغلاق" />
@@ -42,7 +41,6 @@ export default function DashboardLayout({ user: account, notifications: initialN
           </div>
         </div>
       )}
-
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar
           user={user}
@@ -51,11 +49,9 @@ export default function DashboardLayout({ user: account, notifications: initialN
           sidebarHidden={sidebarHidden}
           onSidebarToggle={() => setSidebarHidden(!sidebarHidden)}
         />
-
         <main className="flex flex-1 flex-col gap-3 overflow-y-auto p-4 md:gap-4 md:p-6">
           <Outlet context={{ user, setPhoto, notifications, setNotifications }} />
         </main>
-
         <BottomNav role={user.role} onMoreClick={openDrawer} />
       </div>
     </div>

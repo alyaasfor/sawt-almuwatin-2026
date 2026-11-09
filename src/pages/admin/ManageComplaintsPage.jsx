@@ -99,9 +99,7 @@ export default function ManageComplaintsPage() {
   return (
     <>
       <PageHeader title="إدارة الشكاوى" subtitle={subtitle} />
-
       <Tabs tabs={tabs} value={query.tab} onChange={(value) => change('tab', value)} />
-
       <SearchFilters
         search={query.search}
         onSearch={(value) => change('search', value)}
@@ -111,7 +109,6 @@ export default function ManageComplaintsPage() {
         onChange={change}
         onClear={changed ? clear : undefined}
       />
-
       <Card>
         <ComplaintsTable rows={rows} columns={COLUMNS} linkTo={(row) => `${ADMIN_LINKS.complaints}/${row.id}`} />
         {rows.length > 0 && (

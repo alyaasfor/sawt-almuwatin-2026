@@ -98,7 +98,6 @@ export default function UsersPage() {
   return (
     <>
       <PageHeader title="المستخدمون والموظفون" subtitle={[`${users.length} حسابًا`, pending && `${pending} بانتظار الاعتماد`].filter(Boolean).join(' — ')} />
-
       {notice && <Alert type="success">{notice}</Alert>}
       {pending > 0 && query.tab !== 'pending' && (
         <Alert title="طلبات بانتظار اعتمادك">
@@ -108,9 +107,7 @@ export default function UsersPage() {
           </Button>
         </Alert>
       )}
-
       <Tabs tabs={tabs} value={query.tab} onChange={(value) => change('tab', value)} />
-
       <SearchFilters
         search={query.search}
         onSearch={(value) => change('search', value)}
@@ -120,7 +117,6 @@ export default function UsersPage() {
         onChange={change}
         onClear={changed ? clear : undefined}
       />
-
       <Card>
         <Table columns={columns} rows={rows} empty="لا توجد حسابات مطابقة" />
         {rows.length > 0 && (

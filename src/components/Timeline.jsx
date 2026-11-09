@@ -15,7 +15,6 @@ export default function Timeline({ items }) {
             <span className={index === 0 ? CURRENT : PAST} />
             <span className="w-0.5 flex-1 bg-line group-last:hidden" />
           </div>
-
           <div className="flex flex-col gap-0.5 pb-4 group-last:pb-0">
             <b className="text-table font-medium text-ink">{item.title}</b>
             <span className="text-label font-light text-ink-2">

@@ -48,25 +48,21 @@ export default function AdminDashboard() {
           </Button>
         }
       />
-
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stats.map((stat) => (
           <StatCard key={stat.label} {...stat} />
         ))}
       </div>
-
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="min-w-0 lg:col-span-2">
           <Card title="شكاوى تحتاج إجراءً" action={<ViewAllButton to={ADMIN_LINKS.complaints} />}>
             <ComplaintsTable rows={urgent} columns={URGENT_COLUMNS} linkTo={(row) => `${ADMIN_LINKS.complaints}/${row.id}`} />
           </Card>
         </div>
-
         <Card title="مواقع الشكاوى" action={<ViewAllButton to={ADMIN_LINKS.map} />}>
           <MapPlaceholder className="min-h-60 flex-1" />
         </Card>
       </div>
-
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="آخر الإشعارات" action={<ViewAllButton to={ADMIN_LINKS.notifications} />}>
           <NotificationList items={notifications.slice(0, 3)} />

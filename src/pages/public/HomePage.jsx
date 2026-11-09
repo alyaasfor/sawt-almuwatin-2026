@@ -14,6 +14,8 @@ import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 import { DATE_ONLY, formatDate } from '../../utils/formatDate'
 import heroImage from '../../assets/images/herosection.png'
 
+// ——— Shared styles ———
+
 // Room for the sticky header when jumping to a section
 const SECTION = 'scroll-mt-20 py-16 md:py-20'
 // Round shape with its content centered — sizes and colors are added where used
@@ -23,6 +25,8 @@ const ICON = `${CIRCLE} bg-forest-50 text-forest-700`
 const RULE = 'h-0.5 rounded-full bg-wheat-400'
 // White box edge that turns green on hover or keyboard focus
 const LINK = 'ring-1 ring-line outline-none hover:ring-forest-500 focus-visible:shadow-focus'
+
+// ——— Content, in page order ———
 
 // Each step has its own color, as in the design
 const STEPS = [
@@ -40,14 +44,6 @@ const STATS = [
   { value: '6', label: 'أقسام مختصة' },
 ]
 
-// Demo contact details — replaced with the municipality's real ones
-const CONTACT = [
-  { icon: Phone, label: 'الرقم الموحّد', value: '940', href: 'tel:940' },
-  { icon: Mail, label: 'البريد', value: 'info@tadef.example', href: 'mailto:info@tadef.example', ltr: true },
-  { icon: MapPin, label: 'العنوان', value: 'الشارع الرئيسي، تادف' },
-  { icon: Clock, label: 'الأحد – الخميس', value: '8 صباحًا – 2 ظهرًا' },
-]
-
 // Short answers to what citizens ask most
 const FAQ = [
   { question: 'هل أحتاج حسابًا لتقديم شكوى؟', answer: 'نعم، تنشئ حسابك برقم الهوية والجوال حتى نرسل لك كل تحديث على شكواك.' },
@@ -58,11 +54,22 @@ const FAQ = [
   { question: 'من يرى بياناتي؟', answer: 'الموظف المختص بشكواك ومدير النظام فقط.' },
 ]
 
+// Demo contact details — replaced with the municipality's real ones
+const CONTACT = [
+  { icon: Phone, label: 'الرقم الموحّد', value: '940', href: 'tel:940' },
+  { icon: Mail, label: 'البريد', value: 'info@tadef.example', href: 'mailto:info@tadef.example', ltr: true },
+  { icon: MapPin, label: 'العنوان', value: 'الشارع الرئيسي، تادف' },
+  { icon: Clock, label: 'الأحد – الخميس', value: '8 صباحًا – 2 ظهرًا' },
+]
+
+// National emergency numbers, shown under the contact cards
 const EMERGENCY = [
   { label: 'الدفاع المدني', number: '113' },
   { label: 'الإسعاف', number: '110' },
   { label: 'الشرطة', number: '112' },
 ]
+
+// ——— Page ———
 
 export default function HomePage() {
   const { hash, key } = useLocation()
@@ -96,6 +103,8 @@ function SectionHeading({ title, text, dark }) {
     </div>
   )
 }
+
+// ——— Sections, in page order ———
 
 // Full-width green banner with the two main actions
 function Hero() {
@@ -159,7 +168,6 @@ function TrackBox() {
           متابعة
         </Button>
       </form>
-
       <div aria-live="polite" className="mx-auto max-w-2xl">
         {searched && (
           <div className="mt-3 rounded-tile bg-white p-4 ring-1 ring-line">
@@ -186,6 +194,7 @@ function TrackBox() {
   )
 }
 
+// Four numbered steps joined by a dotted gold curve on wide screens
 function Steps() {
   return (
     <section id="steps" className={`${SECTION} ${CONTAINER}`}>
@@ -250,6 +259,7 @@ function Types() {
   )
 }
 
+// Green panel with four round numbers; the main one is gold
 function Stats() {
   return (
     <section className={`pt-6 ${CONTAINER}`}>
@@ -272,22 +282,28 @@ function Stats() {
   )
 }
 
-// Each question opens its answer on click
+// Each question opens its answer on click; on a wheat band like the complaint types
 function Faq() {
   return (
-    <section id="faq" className={`${SECTION} ${CONTAINER}`}>
-      <SectionHeading title="الأسئلة الشائعة" text="إجابات سريعة قبل أن تبدأ" />
-      <div className="mx-auto flex max-w-3xl flex-col gap-3">
-        {FAQ.map(({ question, answer }) => (
-          <details key={question} className="group rounded-tile bg-white ring-1 ring-line open:ring-forest-500">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-tile p-4 text-h4 font-bold text-forest-700 outline-none focus-visible:shadow-focus [&::-webkit-details-marker]:hidden">
-              {question}
-              <ChevronDown size={20} className="shrink-0 text-wheat-600 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
-            </summary>
-            <p className="px-4 pb-4 text-body text-ink-2">{answer}</p>
-          </details>
-        ))}
+    <section id="faq" className="mt-12 scroll-mt-20 md:mt-16">
+      <Wave direction="up" className="fill-wheat-50" />
+      <div className="bg-wheat-50">
+        <div className={`pt-4 pb-12 ${CONTAINER}`}>
+          <SectionHeading title="الأسئلة الشائعة" text="إجابات سريعة قبل أن تبدأ" />
+          <div className="mx-auto flex max-w-3xl flex-col gap-3">
+            {FAQ.map(({ question, answer }) => (
+              <details key={question} className="group rounded-tile bg-white ring-1 ring-line open:ring-forest-500">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-tile p-4 text-h4 font-bold text-forest-700 outline-none focus-visible:shadow-focus [&::-webkit-details-marker]:hidden">
+                  {question}
+                  <ChevronDown size={20} className="shrink-0 text-wheat-600 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+                </summary>
+                <p className="px-4 pb-4 text-body text-ink-2">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </div>
+      <Wave className="fill-wheat-50" />
     </section>
   )
 }
@@ -297,7 +313,6 @@ function Contact() {
   return (
     <section id="contact" className={`${SECTION} ${CONTAINER}`}>
       <SectionHeading title="تواصل معنا" text="فريق البلدية جاهز لأسئلتك واقتراحاتك" />
-
       <ul className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
         {CONTACT.map(({ icon: Icon, label, value, href, ltr }) => {
           const Item = href ? 'a' : 'div'
@@ -316,7 +331,6 @@ function Contact() {
           )
         })}
       </ul>
-
       <div className="mx-auto mt-5 flex max-w-205 flex-wrap items-center gap-3 rounded-tile bg-umber-50 p-2.5 ring-1 ring-umber-100 md:rounded-full md:ps-2.5 md:pe-5">
         <span className={`size-10.5 bg-umber-500 text-white ${CIRCLE}`}>
           <Siren size={20} />

@@ -62,7 +62,6 @@ export default function UpdateStatusPage() {
   return (
     <form onSubmit={handleSubmit} className="contents">
       <PageHeader title="تحديث حالة الشكوى" subtitle={`${complaint.id} — ${complaint.title}`} />
-
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
           <Card title="الحالة الجديدة">
@@ -85,7 +84,6 @@ export default function UpdateStatusPage() {
             </div>
             <p className="text-caption text-ink-2">الحالات غير المتاحة لدورك تظهر باهتة، و«مغلقة» تتم من الإدارة بعد تأكيد الحل.</p>
           </Card>
-
           <Card title="الملاحظة">
             <Segmented name="noteKind" options={NOTE_KINDS} value={noteKind} onChange={setNoteKind} />
             <TextField
@@ -95,7 +93,6 @@ export default function UpdateStatusPage() {
               placeholder="اكتب ما تم…"
             />
           </Card>
-
           {resolving && (
             <Card title="توثيق الحل">
               <p className="text-table text-ink-2">صورة بعد الإصلاح، إلزامية عند «تم الحل».</p>
@@ -108,23 +105,19 @@ export default function UpdateStatusPage() {
               />
             </Card>
           )}
-
           <Card title="الإشعار">
             <Checkbox name="notify" label="إرسال إشعار للمواطن بالتحديث" defaultChecked />
             {resolving && <Checkbox name="askRating" label="طلب تقييم الخدمة من المواطن" defaultChecked />}
           </Card>
         </div>
-
         <aside className="flex flex-col gap-4">
           <Card title="سجل الحالات">
             <Timeline items={history} />
           </Card>
         </aside>
       </div>
-
       {error && <Alert type="error">{error}</Alert>}
       <Alert>سيتغيّر وضع الشكوى إلى «{STATUS_LABELS[status]}».</Alert>
-
       <div className="flex flex-wrap gap-2">
         <Button type="submit">حفظ التحديث</Button>
         <Button to={detailsLink} variant="secondary">

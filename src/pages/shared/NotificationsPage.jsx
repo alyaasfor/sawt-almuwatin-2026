@@ -81,9 +81,7 @@ export default function NotificationsPage() {
           </Button>
         }
       />
-
       <Tabs tabs={tabs} value={tab} onChange={setTab} />
-
       <div className="grid items-start gap-4 lg:grid-cols-3">
         <div className="min-w-0 lg:col-span-2">
           <Card>
@@ -96,7 +94,6 @@ export default function NotificationsPage() {
             ))}
           </Card>
         </div>
-
         <Card title="تفضيلات الإشعارات">
           <form onSubmit={savePreferences} className="flex flex-col gap-3">
             {CHANNELS.map(({ name, label }) => (

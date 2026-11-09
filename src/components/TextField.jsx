@@ -48,9 +48,7 @@ export default function TextField({ label, required, error, success, as: Control
           {required && <span className="text-umber-500"> *</span>}
         </label>
       )}
-
       {Control === 'select' ? <Select {...controlProps} options={options} /> : <Control {...controlProps} />}
-
       {message && <Message id={`${id}-message`} state={state} text={message} />}
     </div>
   )

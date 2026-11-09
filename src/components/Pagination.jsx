@@ -44,7 +44,6 @@ export default function Pagination({ page, total, onChange }) {
       <PageButton label="الصفحة السابقة" disabled={page === 1} onClick={() => onChange(page - 1)}>
         ›
       </PageButton>
-
       {getPages(page, total).map((item, index) =>
         item === ELLIPSIS ? (
           <span key={`gap-${index}`} className={`${CELL} ${PLAIN}`}>
@@ -56,7 +55,6 @@ export default function Pagination({ page, total, onChange }) {
           </PageButton>
         ),
       )}
-
       <PageButton label="الصفحة التالية" disabled={page === total} onClick={() => onChange(page + 1)}>
         ‹
       </PageButton>

@@ -81,9 +81,7 @@ export default function AssignedComplaintsPage() {
   return (
     <>
       <PageHeader title="الشكاوى المسندة إليّ" subtitle={subtitle} />
-
       <Tabs tabs={tabs} value={query.tab} onChange={(value) => change('tab', value)} />
-
       <SearchFilters
         search={query.search}
         onSearch={(value) => change('search', value)}
@@ -93,7 +91,6 @@ export default function AssignedComplaintsPage() {
         onChange={change}
         onClear={changed ? clear : undefined}
       />
-
       <Card>
         <ComplaintsTable rows={rows} columns={COLUMNS} linkTo={(row) => `${OFFICER_LINKS.complaints}/${row.id}`} />
         {rows.length > 0 && (

@@ -26,13 +26,10 @@ export default function ComplaintForm({ step, title, subtitle, submitLabel, onSu
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <PageHeader title={title} subtitle={subtitle} />
-
       <Card>
         <Stepper steps={LABELS} current={step} />
       </Card>
-
       {children}
-
       <Card>
         <div className="flex flex-wrap items-center gap-3">
           {previous ? (

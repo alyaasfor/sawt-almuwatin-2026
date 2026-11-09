@@ -23,7 +23,6 @@ export default function BottomNav({ role, onMoreClick }) {
           {short ?? label.split(' ')[0]}
         </NavLink>
       ))}
-
       <button type="button" onClick={onMoreClick} aria-current={inMore || undefined} className={`${ITEM} ${ACTIVE}`}>
         <Menu {...ICON_PROPS} />
         المزيد

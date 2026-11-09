@@ -90,7 +90,6 @@ export default function Sidebar({
   return (
     <aside className='flex h-full w-60 flex-col bg-forest-700 px-3 py-4 md:max-lg:w-18'>
       <Brand role={user.role} compactHide={compactHide} />
-
       <nav className='flex flex-col gap-0.5'>
         {MENUS[user.role].map((item) => (
           <MenuItem
@@ -102,7 +101,6 @@ export default function Sidebar({
           />
         ))}
       </nav>
-
       <button
         type='button'
         onClick={onLogout}
@@ -111,7 +109,6 @@ export default function Sidebar({
         <LogOut {...ICON_PROPS} />
         <span className={compactHide}>تسجيل الخروج</span>
       </button>
-
       <UserCard user={user} compactHide={compactHide} />
     </aside>
   )

@@ -29,7 +29,6 @@ export default function LineChart({ data, series, height = 180 }) {
           ))}
         </Chart>
       </ResponsiveContainer>
-
       <ul className="flex flex-wrap justify-center gap-4">
         {series.map((line, index) => (
           <li key={line.key} className="flex items-center gap-1.5 text-label text-ink-2">

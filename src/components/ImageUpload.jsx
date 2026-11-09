@@ -82,7 +82,6 @@ export default function ImageUpload({ max = 5, initial = [], onChange }) {
             </span>
           </label>
         )}
-
         {images.map(({ file, url }, index) => (
           <figure key={url} className="relative size-28 overflow-hidden rounded-card border border-img-border">
             <img src={url} alt={file.name} className="size-full object-cover" />
@@ -97,7 +96,6 @@ export default function ImageUpload({ max = 5, initial = [], onChange }) {
           </figure>
         ))}
       </div>
-
       {error && <Message id={`${id}-message`} state="error" text={error} />}
     </div>
   )

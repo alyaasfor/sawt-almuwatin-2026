@@ -115,9 +115,7 @@ export default function AuditLogPage() {
   return (
     <>
       <PageHeader title="سجل التغييرات" subtitle={`${LOG.length} عملية — للقراءة فقط، لا يمكن تعديله أو حذفه`} />
-
       <Tabs tabs={tabs} value={query.tab} onChange={(value) => change('tab', value)} />
-
       <SearchFilters
         search={query.search}
         onSearch={(value) => change('search', value)}
@@ -127,7 +125,6 @@ export default function AuditLogPage() {
         onChange={change}
         onClear={changed ? clear : undefined}
       />
-
       <Card>
         <Table columns={COLUMNS} rows={rows} empty="لا توجد عمليات مطابقة" />
         {rows.length > 0 && (

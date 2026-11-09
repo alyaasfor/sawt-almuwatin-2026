@@ -75,18 +75,15 @@ export default function ComplaintHandlingPage() {
         }
         actions={<StatusBadge status={complaint.status} />}
       />
-
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
           <Card title="بيانات الشكوى">
             <InfoList items={info} />
             <p className="border-t border-line-2 pt-3 text-body text-ink-2">{complaint.description}</p>
           </Card>
-
           <Card title="صور المشكلة">
             <ImageGrid images={complaint.images} />
           </Card>
-
           <Card title="ملاحظات المعالجة">
             <Timeline items={timeline} />
             {canEdit && (
@@ -99,13 +96,11 @@ export default function ComplaintHandlingPage() {
             )}
           </Card>
         </div>
-
         <aside className="flex flex-col gap-4">
           <Card title="الموقع">
             <MapPlaceholder className="h-40" />
             <p className="text-label text-ink-2">{fullAddress(complaint)}</p>
           </Card>
-
           {canEdit && (
             <Card title="الإجراءات">
               <Button to={`${OFFICER_LINKS.complaints}/${complaint.id}/update`}>تحديث حالة الشكوى</Button>

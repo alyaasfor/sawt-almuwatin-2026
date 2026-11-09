@@ -80,9 +80,7 @@ export default function MyComplaintsPage() {
   return (
     <>
       <PageHeader title="شكاواي" subtitle={`${complaints.length} شكوى`} actions={<NewComplaintButton />} />
-
       <Tabs tabs={tabs} value={query.tab} onChange={(value) => change('tab', value)} />
-
       <SearchFilters
         search={query.search}
         onSearch={(value) => change('search', value)}
@@ -92,7 +90,6 @@ export default function MyComplaintsPage() {
         onChange={change}
         onClear={changed ? clear : undefined}
       />
-
       <Card>
         <ComplaintsTable rows={rows} linkTo={(row) => `${CITIZEN_LINKS.complaints}/${row.id}`} />
         {rows.length > 0 && (

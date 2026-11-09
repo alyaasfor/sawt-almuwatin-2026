@@ -35,12 +35,10 @@ export default function NewComplaintPage() {
             <TextField name="title" label="عنوان الشكوى" placeholder="مثال: حفرة كبيرة أمام مدرسة الفيصل" defaultValue={state?.title} required />
             <TextField as="textarea" name="description" label="الوصف" placeholder="صف المشكلة باختصار…" defaultValue={state?.description} required />
           </Card>
-
           <Card title="صور المشكلة">
             <ImageUpload initial={images} onChange={setImages} />
           </Card>
         </div>
-
         <aside className="flex flex-col gap-4">
           <Card title="بيانات المواطن">
             <TextField label="الاسم" defaultValue={user.name} readOnly />
@@ -48,7 +46,6 @@ export default function NewComplaintPage() {
             <TextField label="البريد الإلكتروني" defaultValue={user.email} dir="ltr" readOnly />
             <p className="text-caption text-ink-2">تُعبأ تلقائيًا من حسابك، ويمكن تعديلها من الملف الشخصي.</p>
           </Card>
-
           <Alert title="نصيحة">صورة واضحة ووصف دقيق يساعدان على حل المشكلة بشكل أسرع.</Alert>
         </aside>
       </div>

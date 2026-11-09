@@ -64,7 +64,6 @@ export default function ProfilePage() {
   return (
     <>
       <PageHeader title="الملف الشخصي" subtitle="بيانات حسابك وكلمة المرور" />
-
       <div className="grid items-start gap-4 lg:grid-cols-3">
         <aside className="flex flex-col gap-4">
           <Card>
@@ -82,13 +81,11 @@ export default function ProfilePage() {
             {photoError && <Message id="photo-error" state="error" text={photoError} />}
             <InfoList items={account} />
           </Card>
-
           <Button to={ROLE_LINKS[user.role].notifications} variant="secondary">
             <Bell size={16} />
             تفضيلات الإشعارات
           </Button>
         </aside>
-
         <div className="flex flex-col gap-4 lg:col-span-2">
           <Card title="البيانات الشخصية">
             <form onSubmit={saveProfile} className="flex flex-col gap-4">
@@ -102,7 +99,6 @@ export default function ProfilePage() {
               </Button>
             </form>
           </Card>
-
           <Card title="تغيير كلمة المرور">
             <form onSubmit={changePassword} className="flex flex-col gap-4">
               <div className="grid gap-3 sm:grid-cols-2">

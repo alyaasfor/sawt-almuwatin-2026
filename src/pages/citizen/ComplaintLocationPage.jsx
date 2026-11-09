@@ -31,7 +31,6 @@ export default function ComplaintLocationPage() {
           </div>
           <TextField name="landmark" label="معلم قريب (اختياري)" placeholder="مثال: بجوار بوابة المدرسة" defaultValue={state.landmark} />
         </Card>
-
         <MapPlaceholder className="min-h-80 lg:col-span-2" />
       </div>
     </ComplaintForm>

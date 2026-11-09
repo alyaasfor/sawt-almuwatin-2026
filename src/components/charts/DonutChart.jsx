@@ -18,7 +18,6 @@ export default function DonutChart({ data }) {
           </li>
         ))}
       </ul>
-
       <div className="size-35 shrink-0">
         <ResponsiveContainer>
           <PieChart>

@@ -60,10 +60,8 @@ export default function PublicHeader() {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-forest-700">
       <div className={`flex h-16 items-center justify-between gap-6 ${CONTAINER}`}>
         <Logo light />
-
         <Links className="hidden gap-6 lg:flex" />
         <AuthButtons className="hidden lg:flex" />
-
         <button
           type="button"
           onClick={toggleMenu}
@@ -74,7 +72,6 @@ export default function PublicHeader() {
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
-
       {menuOpen && (
         <div className={`flex flex-col gap-4 border-t border-white/10 py-4 lg:hidden ${CONTAINER}`}>
           <Links className="flex flex-col items-start gap-3" onNavigate={closeMenu} />

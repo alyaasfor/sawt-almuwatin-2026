@@ -41,9 +41,7 @@ export default function Topbar({ user, counts = {}, onMenuClick, sidebarHidden =
       >
         <SidebarIcon size={22} />
       </button>
-
       <SearchBox placeholder="بحث برقم الشكوى أو العنوان…" className="flex-1 md:max-w-[42%]" />
-
       <div className="flex items-center gap-4">
         <span className="hidden md:inline-flex">
           <RoleBadge role={user.role} />

@@ -72,13 +72,11 @@ export default function RegisterPage() {
       <form onSubmit={handleSubmit} onChange={handleChange} className="flex flex-col gap-4">
         <Segmented name="role" options={ROLE_OPTIONS} value={role} onChange={setRole} />
         {role !== 'citizen' && <p className="text-label text-ink-2">حسابات الموظفين تُفعَّل بعد اعتماد مدير النظام.</p>}
-
         <div className="grid gap-3 sm:grid-cols-2">
           {fields.map((field) => (
             <TextField key={field.name} required error={errors[field.name]} {...field} />
           ))}
         </div>
-
         <Checkbox name="terms" label="أوافق على الشروط والأحكام وسياسة الخصوصية" required />
         <Button type="submit" size="lg">
           إنشاء الحساب

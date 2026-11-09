@@ -41,7 +41,6 @@ export default function ComplaintSentPage() {
   return (
     <>
       <PageHeader title="تأكيد إرسال الشكوى" />
-
       <Card>
         <div className="flex flex-col items-center gap-2 py-4 text-center">
           <span className="flex size-16 items-center justify-center rounded-full bg-forest-500 text-white ring-8 ring-forest-50">
@@ -50,7 +49,6 @@ export default function ComplaintSentPage() {
           <h2 className="mt-2 text-h2 font-bold text-forest-700">تم إرسال شكواك بنجاح</h2>
           <p className="text-body text-ink-2">سنُبلغك بكل تحديث على حالة الشكوى عبر واتساب وفي صفحة الإشعارات.</p>
         </div>
-
         <div className="flex flex-col items-center gap-1 rounded-card border border-dashed border-wheat-400 bg-wheat-50 p-4">
           <span className="text-label text-ink-2">رقم الشكوى</span>
           <b dir="ltr" className="text-display font-bold tracking-wide text-forest-700">
@@ -62,13 +60,10 @@ export default function ComplaintSentPage() {
           </Button>
         </div>
       </Card>
-
       <Card title="ملخّص الشكوى">
         <InfoList items={summary} />
       </Card>
-
       <Alert title="ماذا بعد؟">تُراجع الشكوى وتُحوَّل للقسم المختص خلال يوم عمل، والمدة المتوقعة للمعالجة 3–5 أيام عمل.</Alert>
-
       <div className="flex flex-wrap justify-center gap-3">
         <Button to={CITIZEN_LINKS.complaints}>متابعة الشكوى</Button>
         <Button to={CITIZEN_LINKS.dashboard} variant="secondary">
