@@ -5,7 +5,7 @@ import { Bell, Menu, PanelRightClose, PanelRightOpen } from 'lucide-react'
 import { RoleBadge } from '../components/Badges'
 import Avatar from '../components/Avatar'
 import SearchBox from '../components/SearchBox'
-import { MENUS } from '../constants/navigation'
+import { MENUS, ROLE_LINKS } from '../constants/navigation'
 
 // Bell link to the notifications page, with unread counter
 function NotificationBell({ to, count }) {
@@ -49,7 +49,9 @@ export default function Topbar({ user, counts = {}, onMenuClick, sidebarHidden =
           <RoleBadge role={user.role} />
         </span>
         <NotificationBell to={notificationsLink} count={counts.notifications} />
-        <Avatar name={user.name} src={user.photo} />
+        <Link to={ROLE_LINKS[user.role].profile} className="rounded-full outline-none focus-visible:shadow-focus" aria-label="الملف الشخصي">
+          <Avatar name={user.name} src={user.photo} />
+        </Link>
       </div>
     </header>
   )

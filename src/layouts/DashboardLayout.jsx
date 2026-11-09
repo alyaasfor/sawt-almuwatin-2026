@@ -36,8 +36,8 @@ export default function DashboardLayout({ user: account, notifications: initialN
 
       {drawerOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
-          <button type="button" onClick={closeDrawer} className="absolute inset-0 bg-forest-900/40" aria-label="إغلاق" />
-          <div className="absolute inset-y-0 start-0">
+          <button type="button" onClick={closeDrawer} className="absolute inset-0 animate-fade bg-forest-900/40 motion-reduce:animate-none" aria-label="إغلاق" />
+          <div className="absolute inset-y-0 start-0 animate-drawer motion-reduce:animate-none">
             <Sidebar user={user} counts={counts} drawer onNavigate={closeDrawer} onLogout={logout} />
           </div>
         </div>
