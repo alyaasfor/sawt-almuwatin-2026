@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { PATTERN, RING } from '../components/styles'
+import { PATTERN, RING, RULE } from '../components/styles'
 import Wave from '../components/Wave'
 import Logo from '../components/Logo'
 import heroImage from '../assets/images/herosection.png'
@@ -55,7 +55,7 @@ function SidePanel({ title, text }) {
       </div>
       <div className="relative">
         <h2 className="text-h1 font-bold text-white lg:text-display">{title}</h2>
-        <span className="mt-4 mb-3 block h-0.5 w-14 rounded-full bg-wheat-400" />
+        <span className={`mt-4 mb-3 block w-14 ${RULE}`} />
         <p className="max-w-md text-body-lg text-hero-text">{text}</p>
       </div>
       <img src={heroImage} alt="" width={1440} height={810} className="relative hidden w-full max-w-130 self-center lg:block" />

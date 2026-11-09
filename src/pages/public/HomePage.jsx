@@ -6,7 +6,7 @@ import { BellRing, ChevronDown, Clock, Mail, MapPin, MessageSquareText, Phone, S
 import Button from '../../components/Button'
 import { StatusBadge } from '../../components/Badges'
 import Wave from '../../components/Wave'
-import { PATTERN, RING } from '../../components/styles'
+import { PATTERN, RING, RULE } from '../../components/styles'
 import { COMPLAINT_TYPES } from '../../constants/complaintTypes'
 import { CITIZEN_LINKS } from '../../constants/navigation'
 import { CONTAINER } from '../../layouts/container'
@@ -21,8 +21,6 @@ const SECTION = 'scroll-mt-20 py-16 md:py-20'
 // Round shape with its content centered — sizes and colors are added where used
 const CIRCLE = 'flex shrink-0 items-center justify-center rounded-full'
 const ICON = `${CIRCLE} bg-forest-50 text-forest-700`
-// Short gold line under titles
-const RULE = 'h-0.5 rounded-full bg-wheat-400'
 // White box edge that turns green on hover or keyboard focus
 const LINK = 'ring-1 ring-line outline-none hover:ring-forest-500 focus-visible:shadow-focus'
 
@@ -30,7 +28,7 @@ const LINK = 'ring-1 ring-line outline-none hover:ring-forest-500 focus-visible:
 
 // Each step has its own color, as in the design
 const STEPS = [
-  { icon: UserRoundPlus, title: 'أنشئ حسابك', text: 'برقم الهوية والجوال', colors: 'bg-forest-700 text-white' },
+  { icon: UserRoundPlus, title: 'أنشئ حسابك', text: 'بالرقم الوطني والجوال', colors: 'bg-forest-700 text-white' },
   { icon: MessageSquareText, title: 'قدّم الشكوى', text: 'النوع والوصف والصورة', colors: 'bg-forest-500 text-white' },
   { icon: MapPin, title: 'حدّد الموقع', text: 'على الخريطة أو يدويًا', colors: 'bg-wheat-400 text-white' },
   { icon: BellRing, title: 'تابع الحالة', text: 'إشعار عند كل تحديث', colors: 'bg-forest-50 text-forest-700' },
@@ -46,7 +44,7 @@ const STATS = [
 
 // Short answers to what citizens ask most
 const FAQ = [
-  { question: 'هل أحتاج حسابًا لتقديم شكوى؟', answer: 'نعم، تنشئ حسابك برقم الهوية والجوال حتى نرسل لك كل تحديث على شكواك.' },
+  { question: 'هل أحتاج حسابًا لتقديم شكوى؟', answer: 'نعم، تنشئ حسابك بالرقم الوطني والجوال حتى نرسل لك كل تحديث على شكواك.' },
   { question: 'كيف أتابع شكواي؟', answer: 'اكتب رقم الشكوى في مربع المتابعة أعلى الصفحة، أو افتح «شكاواي» من حسابك.' },
   { question: 'كم تستغرق معالجة الشكوى؟', answer: 'تختلف حسب نوع المشكلة والقسم المختص، وتصلك رسالة عند كل تغيير في حالتها.' },
   { question: 'هل يمكنني إرفاق صور؟', answer: 'نعم، صور بصيغة JPG أو PNG، وحجم الصورة الواحدة حتى 5 ميغابايت.' },

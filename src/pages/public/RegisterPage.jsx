@@ -27,17 +27,20 @@ const NAME_FIELDS = [
   { name: 'firstName', label: 'الاسم الأول' },
   { name: 'lastName', label: 'اسم العائلة' },
 ]
-const PHONE_FIELD = { name: 'phone', label: 'رقم الجوال', type: 'tel', dir: 'ltr', placeholder: '05xxxxxxxx' }
+// Syrian mobile: 09 then 8 digits
+const PHONE_FIELD = { name: 'phone', label: 'رقم الجوال', type: 'tel', dir: 'ltr', placeholder: '09xxxxxxxx', inputMode: 'numeric', pattern: '09[0-9]{8}', maxLength: 10, title: 'رقم من 10 أرقام يبدأ بـ 09' }
 const PASSWORD_FIELDS = [
-  { name: 'password', label: 'كلمة المرور', type: 'password', autoComplete: 'new-password' },
+  { name: 'password', label: 'كلمة المرور', type: 'password', autoComplete: 'new-password', minLength: 8, placeholder: '8 أحرف على الأقل' },
   { name: 'confirmPassword', label: 'تأكيد كلمة المرور', type: 'password', autoComplete: 'new-password' },
 ]
 
 // Fields that change with the account type
 const ROLE_FIELDS = {
   citizen: [
-    { name: 'nationalId', label: 'رقم الهوية الوطنية', dir: 'ltr', inputMode: 'numeric' },
-    { name: 'email', label: 'البريد الإلكتروني', type: 'email', dir: 'ltr' },
+    // Syrian national number: 11 digits
+    { name: 'nationalId', label: 'الرقم الوطني', dir: 'ltr', inputMode: 'numeric', pattern: '[0-9]{11}', maxLength: 11, title: 'الرقم الوطني من 11 رقمًا' },
+    // Full row, so the two password fields share the next row
+    { name: 'email', label: 'البريد الإلكتروني', type: 'email', dir: 'ltr', className: 'sm:col-span-2' },
   ],
   officer: [EMPLOYEE_ID, { name: 'department', label: 'القسم', as: 'select', options: DEPARTMENTS }, OFFICIAL_EMAIL],
   admin: [EMPLOYEE_ID, OFFICIAL_EMAIL, { name: 'authCode', label: 'رمز التفويض', type: 'password' }],

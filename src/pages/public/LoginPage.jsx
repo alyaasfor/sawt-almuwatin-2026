@@ -7,7 +7,7 @@ import TextField from '../../components/TextField'
 import Button from '../../components/Button'
 import { Checkbox, Segmented } from '../../components/Choices'
 import { ROLE_OPTIONS } from '../../constants/roles'
-import { AUTH_LINKS } from '../../constants/navigation'
+import { AUTH_LINKS, ROLE_LINKS } from '../../constants/navigation'
 
 const SIDE = {
   title: 'أهلًا بعودتك',
@@ -23,7 +23,7 @@ export default function LoginPage() {
   // Demo: open the role dashboard; real login goes through authService later
   const handleSubmit = (event) => {
     event.preventDefault()
-    navigate(`/${role}`)
+    navigate(ROLE_LINKS[role].dashboard)
   }
 
   return (
@@ -32,7 +32,7 @@ export default function LoginPage() {
         <Segmented name="role" options={ROLE_OPTIONS} value={role} onChange={setRole} />
         <TextField
           name="identifier"
-          label={role === 'citizen' ? 'البريد الإلكتروني أو رقم الهوية' : 'الرقم الوظيفي أو البريد الرسمي'}
+          label={role === 'citizen' ? 'البريد الإلكتروني أو الرقم الوطني' : 'الرقم الوظيفي أو البريد الرسمي'}
           dir="ltr"
           autoComplete="username"
           required

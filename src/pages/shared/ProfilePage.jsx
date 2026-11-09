@@ -27,7 +27,7 @@ const PASSWORD_FIELDS = [
 
 // Account number per role
 const ACCOUNT_ID = {
-  citizen: { label: 'رقم الهوية', field: 'nationalId' },
+  citizen: { label: 'الرقم الوطني', field: 'nationalId' },
   officer: { label: 'الرقم الوظيفي', field: 'id' },
   admin: { label: 'الرقم الوظيفي', field: 'id' },
 }

@@ -2,8 +2,8 @@
 
 import { DEPARTMENT_NAMES } from './demoDepartments'
 
-const citizen = { firstName: 'محمد', lastName: 'الشمري' }
-const officer = { firstName: 'خالد', lastName: 'العتيبي' }
+const citizen = { firstName: 'محمد', lastName: 'الحلبي' }
+const officer = { firstName: 'خالد', lastName: 'الإدلبي' }
 const admin = { firstName: 'سارة', lastName: 'الأحمد' }
 
 export const DEMO_CITIZEN = {
@@ -13,8 +13,8 @@ export const DEMO_CITIZEN = {
   subtitle: 'مواطن',
   role: 'citizen',
   nationalId: '01020304050',
-  phone: '0554321987',
-  email: 'm.alshamri@mail.com',
+  phone: '0934321987',
+  email: 'm.alhalabi@mail.com',
   joinedAt: '2025-03-12',
   photo: null,
 }
@@ -26,8 +26,8 @@ export const DEMO_OFFICER = {
   subtitle: DEPARTMENT_NAMES.roads,
   role: 'officer',
   departmentId: 'roads',
-  phone: '0551234876',
-  email: 'k.alotaibi@mail.com',
+  phone: '0931234876',
+  email: 'k.aledlibi@mail.com',
   joinedAt: '2024-01-21',
   photo: null,
 }
@@ -38,7 +38,7 @@ export const DEMO_ADMIN = {
   name: `أ. ${admin.firstName} ${admin.lastName}`,
   subtitle: 'مدير النظام',
   role: 'admin',
-  phone: '0559876123',
+  phone: '0939876123',
   email: 's.alahmad@mail.com',
   joinedAt: '2023-09-03',
   photo: null,
@@ -47,12 +47,12 @@ export const DEMO_ADMIN = {
 // Demo data — every officer and their department, for the admin's assign form
 export const DEMO_OFFICERS = [
   { id: DEMO_OFFICER.id, name: DEMO_OFFICER.name, departmentId: DEMO_OFFICER.departmentId },
-  { id: 'EMP-20533', name: 'م. فهد القحطاني', departmentId: 'roads' },
-  { id: 'EMP-20617', name: 'م. ريم الزهراني', departmentId: 'lighting' },
-  { id: 'EMP-20644', name: 'أ. ماجد السبيعي', departmentId: 'cleaning' },
-  { id: 'EMP-20702', name: 'م. نورة الدوسري', departmentId: 'water' },
-  { id: 'EMP-20735', name: 'أ. سلمان الحربي', departmentId: 'parks' },
-  { id: 'EMP-20790', name: 'م. هند العنزي', departmentId: 'building' },
+  { id: 'EMP-20533', name: 'م. فادي الخطيب', departmentId: 'roads' },
+  { id: 'EMP-20617', name: 'م. ريم النجار', departmentId: 'lighting' },
+  { id: 'EMP-20644', name: 'أ. ماجد البيطار', departmentId: 'cleaning' },
+  { id: 'EMP-20702', name: 'م. نور الحموي', departmentId: 'water' },
+  { id: 'EMP-20735', name: 'أ. سامر العطار', departmentId: 'parks' },
+  { id: 'EMP-20790', name: 'م. هند الخياط', departmentId: 'building' },
 ]
 
 // Keeps only what the users table needs
@@ -71,17 +71,17 @@ const account = ({ id, name, role, departmentId = null, phone, email, joinedAt }
 export const DEMO_USERS = [
   account(DEMO_ADMIN),
   account(DEMO_OFFICER),
-  { id: 'EMP-20533', name: 'م. فهد القحطاني', role: 'officer', departmentId: 'roads', phone: '0553218765', email: 'f.alqahtani@mail.com', joinedAt: '2024-02-14', status: 'active' },
-  { id: 'EMP-20617', name: 'م. ريم الزهراني', role: 'officer', departmentId: 'lighting', phone: '0557712340', email: 'r.alzahrani@mail.com', joinedAt: '2024-03-02', status: 'active' },
-  { id: 'EMP-20644', name: 'أ. ماجد السبيعي', role: 'officer', departmentId: 'cleaning', phone: '0558840215', email: 'm.alsubaie@mail.com', joinedAt: '2024-04-18', status: 'active' },
-  { id: 'EMP-20702', name: 'م. نورة الدوسري', role: 'officer', departmentId: 'water', phone: '0551098734', email: 'n.aldosari@mail.com', joinedAt: '2024-06-09', status: 'active' },
-  { id: 'EMP-20735', name: 'أ. سلمان الحربي', role: 'officer', departmentId: 'parks', phone: '0556623901', email: 's.alharbi@mail.com', joinedAt: '2024-08-27', status: 'active' },
-  { id: 'EMP-20790', name: 'م. هند العنزي', role: 'officer', departmentId: 'building', phone: '0552237865', email: 'h.alanazi@mail.com', joinedAt: '2025-01-11', status: 'active' },
-  { id: 'EMP-20841', name: 'م. عبدالله المطيري', role: 'officer', departmentId: 'lighting', phone: '0554419082', email: 'a.almutairi@mail.com', joinedAt: '2026-11-02', status: 'pending' },
-  { id: 'EMP-20856', name: 'أ. لمى الشهري', role: 'officer', departmentId: 'cleaning', phone: '0559910476', email: 'l.alshehri@mail.com', joinedAt: '2026-11-04', status: 'pending' },
+  { id: 'EMP-20533', name: 'م. فادي الخطيب', role: 'officer', departmentId: 'roads', phone: '0933218765', email: 'f.alkhatib@mail.com', joinedAt: '2024-02-14', status: 'active' },
+  { id: 'EMP-20617', name: 'م. ريم النجار', role: 'officer', departmentId: 'lighting', phone: '0937712340', email: 'r.alnajjar@mail.com', joinedAt: '2024-03-02', status: 'active' },
+  { id: 'EMP-20644', name: 'أ. ماجد البيطار', role: 'officer', departmentId: 'cleaning', phone: '0938840215', email: 'm.albitar@mail.com', joinedAt: '2024-04-18', status: 'active' },
+  { id: 'EMP-20702', name: 'م. نور الحموي', role: 'officer', departmentId: 'water', phone: '0931098734', email: 'n.alhamwi@mail.com', joinedAt: '2024-06-09', status: 'active' },
+  { id: 'EMP-20735', name: 'أ. سامر العطار', role: 'officer', departmentId: 'parks', phone: '0936623901', email: 's.alattar@mail.com', joinedAt: '2024-08-27', status: 'active' },
+  { id: 'EMP-20790', name: 'م. هند الخياط', role: 'officer', departmentId: 'building', phone: '0932237865', email: 'h.alkhayyat@mail.com', joinedAt: '2025-01-11', status: 'active' },
+  { id: 'EMP-20841', name: 'م. عبدالله السقا', role: 'officer', departmentId: 'lighting', phone: '0934419082', email: 'a.alsakka@mail.com', joinedAt: '2026-11-02', status: 'pending' },
+  { id: 'EMP-20856', name: 'أ. لمى القباني', role: 'officer', departmentId: 'cleaning', phone: '0939910476', email: 'l.alqabbani@mail.com', joinedAt: '2026-11-04', status: 'pending' },
   account(DEMO_CITIZEN),
-  { id: 'CIT-10311', name: 'عبدالرحمن الغامدي', role: 'citizen', departmentId: null, phone: '0550187632', email: 'a.alghamdi@mail.com', joinedAt: '2025-05-20', status: 'active' },
-  { id: 'CIT-10408', name: 'منى القرني', role: 'citizen', departmentId: null, phone: '0557765210', email: 'm.alqarni@mail.com', joinedAt: '2025-09-03', status: 'active' },
-  { id: 'CIT-10522', name: 'تركي العمري', role: 'citizen', departmentId: null, phone: '0553340918', email: 't.alomari@mail.com', joinedAt: '2026-02-16', status: 'active' },
-  { id: 'CIT-10590', name: 'بدر الرشيدي', role: 'citizen', departmentId: null, phone: '0558821047', email: 'b.alrashidi@mail.com', joinedAt: '2025-12-08', status: 'suspended' },
+  { id: 'CIT-10311', name: 'عبدالرحمن الدباغ', role: 'citizen', departmentId: null, phone: '0930187632', email: 'a.aldabbagh@mail.com', joinedAt: '2025-05-20', status: 'active' },
+  { id: 'CIT-10408', name: 'منى الشامي', role: 'citizen', departmentId: null, phone: '0937765210', email: 'm.alshami@mail.com', joinedAt: '2025-09-03', status: 'active' },
+  { id: 'CIT-10522', name: 'طارق العلي', role: 'citizen', departmentId: null, phone: '0933340918', email: 't.alali@mail.com', joinedAt: '2026-02-16', status: 'active' },
+  { id: 'CIT-10590', name: 'باسل الحسن', role: 'citizen', departmentId: null, phone: '0938821047', email: 'b.alhasan@mail.com', joinedAt: '2025-12-08', status: 'suspended' },
 ]
