@@ -12,6 +12,7 @@ import TextField, { Message } from '../../components/TextField'
 import { IMAGE_TYPE_ERROR, IMAGE_TYPES } from '../../components/ImageUpload'
 import { ROLE_LINKS } from '../../constants/navigation'
 import { NEW_PASSWORD_FIELDS, PASSWORD_MISMATCH } from '../../constants/passwordFields'
+import { DEPARTMENT_NAMES } from '../../data/demoDepartments'
 import { DATE_ONLY, formatDate } from '../../utils/formatDate'
 
 const PERSONAL_FIELDS = [
@@ -38,10 +39,16 @@ export default function ProfilePage() {
   const [photoError, setPhotoError] = useState('')
 
   const accountId = ACCOUNT_ID[user.role]
+  const isStaff = user.role !== 'citizen'
+  const isOfficer = user.role === 'officer'
+  // Work data is shown only: the admin changes it from the staff pages
   const account = [
     { label: accountId.label, value: <span dir="ltr">{user[accountId.field]}</span> },
+    isStaff && { label: 'المسمّى الوظيفي', value: user.jobTitle },
+    isOfficer && { label: 'القسم', value: DEPARTMENT_NAMES[user.departmentId] },
+    isOfficer && { label: 'تاريخ التعيين', value: formatDate(user.hireDate, DATE_ONLY) },
     { label: 'تاريخ التسجيل', value: formatDate(user.joinedAt, DATE_ONLY) },
-  ]
+  ].filter(Boolean)
 
   // Shown at once; uploaded to the backend later
   const changePhoto = (event) => {
@@ -80,6 +87,7 @@ export default function ProfilePage() {
             </div>
             {photoError && <Message id="photo-error" state="error" text={photoError} />}
             <InfoList items={account} />
+            {isStaff && <p className="text-label text-ink-2">بياناتك الوظيفية يعدّلها مدير النظام فقط.</p>}
           </Card>
           <Button to={ROLE_LINKS[user.role].notifications} variant="secondary">
             <Bell size={16} />
