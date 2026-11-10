@@ -104,6 +104,8 @@ export default function App() {
           <Route path={`${ADMIN_LINKS.complaints}/:id`} element={<AdminComplaintPage />} />
           <Route path={`${ADMIN_LINKS.officers}/new`} element={<AccountFormPage key="officer" role="officer" />} />
           <Route path={`${ADMIN_LINKS.admins}/new`} element={<AccountFormPage key="admin" role="admin" />} />
+          <Route path={`${ADMIN_LINKS.officers}/:id/edit`} element={<AccountFormPage key="officer" role="officer" />} />
+          <Route path={`${ADMIN_LINKS.admins}/:id/edit`} element={<AccountFormPage key="admin" role="admin" />} />
           <Route path={`${ADMIN_LINKS.citizens}/:id`} element={<AccountDetailsPage key="citizen" role="citizen" />} />
           <Route path={`${ADMIN_LINKS.officers}/:id`} element={<AccountDetailsPage key="officer" role="officer" />} />
           <Route path={`${ADMIN_LINKS.admins}/:id`} element={<AccountDetailsPage key="admin" role="admin" />} />

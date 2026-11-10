@@ -1,7 +1,7 @@
 // 22b — One account's details for the admin: what every account has; each kind adds its own part later
 
 import { Navigate, useParams } from 'react-router-dom'
-import { ArrowRight, Check, List, RefreshCw } from 'lucide-react'
+import { ArrowRight, Check, List, Pencil, RefreshCw } from 'lucide-react'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
 import Button from '../../components/Button'
@@ -48,10 +48,18 @@ export default function AccountDetailsPage({ role }) {
         title={account.name}
         subtitle={`ملف ${single}`}
         actions={
-          <Button to={to} variant="secondary">
-            <ArrowRight size={18} />
-            العودة للقائمة
-          </Button>
+          <>
+            {isStaff && (
+              <Button to={`${to}/${account.id}/edit`}>
+                <Pencil size={18} />
+                تعديل البيانات
+              </Button>
+            )}
+            <Button to={to} variant="secondary">
+              <ArrowRight size={18} />
+              العودة للقائمة
+            </Button>
+          </>
         }
       />
       <Card title="بيانات الحساب">
