@@ -25,7 +25,7 @@ const ACTIONS = {
   note_add: { label: 'إضافة ملاحظة', area: 'complaints', colors: 'bg-line-2 text-ink-2' },
   complaint_close: { label: 'إغلاق شكوى', area: 'complaints', colors: 'bg-forest-700 text-white' },
   complaint_reject: { label: 'رفض شكوى', area: 'complaints', colors: 'bg-umber-50 text-umber-500' },
-  user_approve: { label: 'اعتماد حساب', area: 'accounts', colors: 'bg-wheat-50 text-wheat-800' },
+  user_create: { label: 'إنشاء حساب', area: 'accounts', colors: 'bg-wheat-50 text-wheat-800' },
   user_suspend: { label: 'إيقاف حساب', area: 'accounts', colors: 'bg-umber-50 text-umber-500' },
   user_reactivate: { label: 'إعادة تفعيل', area: 'accounts', colors: 'bg-wheat-50 text-wheat-800' },
   department_add: { label: 'إضافة قسم', area: 'departments', colors: 'bg-wheat-50 text-wheat-800' },

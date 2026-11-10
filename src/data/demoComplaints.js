@@ -1,11 +1,15 @@
 import { inDays, minutesAgo } from './demoDates'
-import { DEMO_ADMIN, DEMO_CITIZEN, DEMO_OFFICER, DEMO_OFFICERS } from './demoUser'
+import { DEMO_ADMIN, DEMO_CITIZEN, DEMO_OFFICER } from './demoUser'
 
 const CITIZEN = DEMO_CITIZEN.id
 const OTHER_CITIZEN = 'CIT-10871'
 
-// Officers in the same order as DEMO_OFFICERS; ME and COLLEAGUE share the roads department
-const [ME, COLLEAGUE, LIGHTING, CLEANING, WATER] = DEMO_OFFICERS.map(({ id }) => id)
+// Officers by account number; ME and COLLEAGUE share the roads department
+const ME = DEMO_OFFICER.id
+const COLLEAGUE = 'EMP-20533'
+const LIGHTING = 'EMP-20617'
+const CLEANING = 'EMP-20644'
+const WATER = 'EMP-20702'
 
 // Demo data — every complaint in the municipality, loaded from the backend later; newest first
 // One shape for all roles. departmentId, officerId, assignedAt and dueDate stay null until the admin assigns the complaint

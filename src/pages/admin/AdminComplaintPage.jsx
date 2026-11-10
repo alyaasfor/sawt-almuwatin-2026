@@ -20,7 +20,7 @@ import { PRIORITY_OPTIONS } from '../../constants/priorities'
 import { SOLVED_STATUSES, STATUS_LABELS, WAITING_STATUSES, WORKING_STATUSES } from '../../constants/statuses'
 import { DEMO_COMPLAINTS, DEMO_DETAILS } from '../../data/demoComplaints'
 import { DEMO_DEPARTMENTS, DEPARTMENT_NAMES } from '../../data/demoDepartments'
-import { DEMO_OFFICERS } from '../../data/demoUser'
+import { DEMO_OFFICERS, DEMO_USERS } from '../../data/demoUser'
 import { DATE_ONLY, DAY, formatDate } from '../../utils/formatDate'
 
 const NOTE_KINDS = { internal: 'ملاحظة داخلية', admin: 'من الإدارة' }
@@ -30,7 +30,8 @@ const ASSIGNABLE_STATUSES = [...WAITING_STATUSES, ...WORKING_STATUSES]
 // Days the due date gets when nothing was set
 const DEFAULT_DUE_DAYS = 7
 
-const OFFICER_NAMES = Object.fromEntries(DEMO_OFFICERS.map(({ id, name }) => [id, name]))
+// Names of every account, so a suspended officer still shows on old complaints
+const OFFICER_NAMES = Object.fromEntries(DEMO_USERS.map(({ id, name }) => [id, name]))
 const DEPARTMENT_OPTIONS = [{ value: '', label: 'اختر القسم' }, ...DEMO_DEPARTMENTS.map(({ id, name }) => ({ value: id, label: name }))]
 
 // ISO date → local yyyy-mm-dd for a date field

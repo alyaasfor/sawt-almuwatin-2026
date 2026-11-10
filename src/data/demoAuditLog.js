@@ -11,7 +11,7 @@ const LIGHTING_OFFICER = { id: 'EMP-20617', name: 'م. ريم النجار', rol
 const NEW_CITIZEN = { id: 'CIT-10522', name: 'طارق العلي', role: 'citizen' }
 
 export const DEMO_AUDIT_LOG = [
-  { id: 'LOG-0020', time: '2026-11-05T10:42:00', actor: ADMIN, action: 'user_approve', target: 'EMP-20790', details: 'اعتماد حساب م. هند الخياط' },
+  { id: 'LOG-0020', time: '2026-11-05T10:42:00', actor: ADMIN, action: 'user_create', target: 'EMP-20856', details: 'إنشاء حساب موظف: أ. لمى القباني' },
   { id: 'LOG-0019', time: '2026-11-05T09:15:00', actor: OFFICER, action: 'status_change', target: 'CMP-004817', details: 'من «تم التحويل» إلى «قيد المعالجة»' },
   { id: 'LOG-0018', time: '2026-11-04T16:30:00', actor: ADMIN, action: 'complaint_assign', target: 'CMP-004842', details: 'إلى م. خالد الإدلبي — قسم الطرق والحفريات' },
   { id: 'LOG-0017', time: '2026-11-04T13:05:00', actor: NEW_CITIZEN, action: 'complaint_create', target: 'CMP-004858', details: 'عمود إنارة مائل' },
