@@ -9,6 +9,7 @@ import Tabs from '../../components/Tabs'
 import SearchFilters from '../../components/SearchFilters'
 import Pagination from '../../components/Pagination'
 import ComplaintsTable from '../../components/ComplaintsTable'
+import { ACCOUNT_PAGES } from '../../constants/accounts'
 import { COMPLAINT_TYPES } from '../../constants/complaintTypes'
 import { ADMIN_LINKS } from '../../constants/navigation'
 import { PRIORITY_OPTIONS, PRIORITY_ORDER } from '../../constants/priorities'
@@ -32,6 +33,12 @@ const TABS = [
   { value: 'closed', label: STATUS_LABELS.closed, match: inStatuses(['closed']) },
   { value: 'rejected', label: STATUS_LABELS.rejected, match: inStatuses(['rejected']) },
 ]
+
+// Opened from an account's details (?citizen= or ?officer=): only that account's complaints
+const BY_ACCOUNT = {
+  citizen: { field: 'citizenId', title: 'شكاوى' },
+  officer: { field: 'officerId', title: 'الشكاوى المسندة إلى' },
+}
 
 // Complaints with no due date yet go after the dated ones; finished ones always go last
 const dueTime = ({ dueDate }) => (dueDate ? new Date(dueDate).getTime() : Infinity)
@@ -61,9 +68,9 @@ const EMPTY_QUERY = { tab: 'all', search: '', department: '', type: '', priority
 
 export default function ManageComplaintsPage() {
   const [params] = useSearchParams()
-  // Opened from a citizen's details: show only their complaints
-  const citizen = DEMO_USERS.find(({ id, role }) => id === params.get('citizen') && role === 'citizen')
-  const complaints = citizen ? DEMO_COMPLAINTS.filter(({ citizenId }) => citizenId === citizen.id) : DEMO_COMPLAINTS
+  const role = Object.keys(BY_ACCOUNT).find((key) => params.has(key))
+  const account = role && DEMO_USERS.find((user) => user.id === params.get(role) && user.role === role)
+  const complaints = account ? DEMO_COMPLAINTS.filter((complaint) => complaint[BY_ACCOUNT[role].field] === account.id) : DEMO_COMPLAINTS
   const [query, setQuery] = useState({ ...EMPTY_QUERY, department: params.get('department') ?? '' })
   const [page, setPage] = useState(1)
 
@@ -98,7 +105,7 @@ export default function ManageComplaintsPage() {
   const waiting = complaints.filter(inStatuses(WAITING_STATUSES)).length
   const late = complaints.filter(isLate).length
   // Only the parts with a count
-  const subtitle = [citizen && `شكاوى ${citizen.name}`, `${complaints.length} شكوى`, waiting && `${waiting} بانتظار الإسناد`, late && `${late} متأخرة`]
+  const subtitle = [account && `${BY_ACCOUNT[role].title} ${account.name}`, `${complaints.length} شكوى`, waiting && `${waiting} بانتظار الإسناد`, late && `${late} متأخرة`]
     .filter(Boolean)
     .join(' — ')
 
@@ -108,10 +115,10 @@ export default function ManageComplaintsPage() {
         title="إدارة الشكاوى"
         subtitle={subtitle}
         actions={
-          citizen && (
+          account && (
             <>
-              <Button to={`${ADMIN_LINKS.citizens}/${citizen.id}`} variant="secondary">
-                ملف المواطن
+              <Button to={`${ACCOUNT_PAGES[role].to}/${account.id}`} variant="secondary">
+                ملف {ACCOUNT_PAGES[role].single}
               </Button>
               <Button to={ADMIN_LINKS.complaints} variant="link">
                 كل الشكاوى
