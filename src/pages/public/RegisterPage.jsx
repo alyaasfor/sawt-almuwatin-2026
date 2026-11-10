@@ -7,6 +7,7 @@ import TextField from '../../components/TextField'
 import Button from '../../components/Button'
 import { Checkbox } from '../../components/Choices'
 import { AUTH_LINKS } from '../../constants/navigation'
+import { PERSON_FIELDS } from '../../constants/accountFields'
 
 const SIDE = {
   title: 'انضم إلى صوت المواطن',
@@ -20,17 +21,7 @@ const PASSWORD_FIELDS = [
   { name: 'confirmPassword', label: 'تأكيد كلمة المرور', type: 'password', autoComplete: 'new-password' },
 ]
 
-const FIELDS = [
-  { name: 'firstName', label: 'الاسم الأول' },
-  { name: 'lastName', label: 'اسم العائلة' },
-  // Syrian mobile: 09 then 8 digits
-  { name: 'phone', label: 'رقم الجوال', type: 'tel', dir: 'ltr', placeholder: '09xxxxxxxx', inputMode: 'numeric', pattern: '09[0-9]{8}', maxLength: 10, title: 'رقم من 10 أرقام يبدأ بـ 09' },
-  // Syrian national number: 11 digits
-  { name: 'nationalId', label: 'الرقم الوطني', dir: 'ltr', inputMode: 'numeric', pattern: '[0-9]{11}', maxLength: 11, title: 'الرقم الوطني من 11 رقمًا' },
-  // Full row, so the two password fields share the next row
-  { name: 'email', label: 'البريد الإلكتروني', type: 'email', dir: 'ltr', className: 'sm:col-span-2' },
-  ...PASSWORD_FIELDS,
-]
+const FIELDS = [...PERSON_FIELDS, ...PASSWORD_FIELDS]
 
 export default function RegisterPage() {
   const [errors, setErrors] = useState({})

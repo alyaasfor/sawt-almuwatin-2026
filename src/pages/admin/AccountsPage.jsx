@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
+import { Plus } from 'lucide-react'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
 import Tabs from '../../components/Tabs'
@@ -35,7 +36,7 @@ const EMPTY_QUERY = { tab: 'all', search: '', department: '' }
 // role = 'citizen' | 'officer' | 'admin'
 export default function AccountsPage({ role }) {
   const { user } = useOutletContext()
-  const { title, to } = ACCOUNT_PAGES[role]
+  const { title, single, to } = ACCOUNT_PAGES[role]
   // Only officers belong to a department
   const byDepartment = role === 'officer'
   const [users, setUsers] = useState(() => DEMO_USERS.filter((account) => account.role === role))
@@ -105,7 +106,18 @@ export default function AccountsPage({ role }) {
 
   return (
     <>
-      <PageHeader title={title} subtitle={`${users.length} حسابًا`} />
+      <PageHeader
+        title={title}
+        subtitle={`${users.length} حسابًا`}
+        actions={
+          role !== 'citizen' && (
+            <Button to={`${to}/new`}>
+              <Plus size={18} />
+              إضافة {single}
+            </Button>
+          )
+        }
+      />
       {notice && <Alert type="success">{notice}</Alert>}
       <Tabs tabs={tabs} value={query.tab} onChange={(value) => change('tab', value)} />
       <SearchFilters

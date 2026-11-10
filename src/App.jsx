@@ -31,6 +31,7 @@ import ReportsPage from './pages/admin/ReportsPage'
 import DepartmentsPage from './pages/admin/DepartmentsPage'
 import AccountsPage from './pages/admin/AccountsPage'
 import AccountDetailsPage from './pages/admin/AccountDetailsPage'
+import AccountFormPage from './pages/admin/AccountFormPage'
 import AuditLogPage from './pages/admin/AuditLogPage'
 import { ADMIN_LINKS, AUTH_LINKS, CITIZEN_LINKS, MENUS, OFFICER_LINKS } from './constants/navigation'
 import { COMPLAINT_SENT, COMPLAINT_STEPS } from './constants/complaintSteps'
@@ -101,6 +102,8 @@ export default function App() {
         <Route path={ADMIN_LINKS.dashboard} element={<DashboardLayout user={DEMO_ADMIN} notifications={DEMO_ADMIN_NOTIFICATIONS} />}>
           {menuRoutes('admin', ADMIN_PAGES)}
           <Route path={`${ADMIN_LINKS.complaints}/:id`} element={<AdminComplaintPage />} />
+          <Route path={`${ADMIN_LINKS.officers}/new`} element={<AccountFormPage key="officer" role="officer" />} />
+          <Route path={`${ADMIN_LINKS.admins}/new`} element={<AccountFormPage key="admin" role="admin" />} />
           <Route path={`${ADMIN_LINKS.citizens}/:id`} element={<AccountDetailsPage key="citizen" role="citizen" />} />
           <Route path={`${ADMIN_LINKS.officers}/:id`} element={<AccountDetailsPage key="officer" role="officer" />} />
           <Route path={`${ADMIN_LINKS.admins}/:id`} element={<AccountDetailsPage key="admin" role="admin" />} />

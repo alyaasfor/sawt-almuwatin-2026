@@ -10,7 +10,7 @@ import StatCard from '../../components/StatCard'
 import InfoList from '../../components/InfoList'
 import { AccountBadge } from '../../components/Badges'
 import { ACCOUNT_PAGES } from '../../constants/accounts'
-import { ADMIN_LINKS } from '../../constants/navigation'
+import { ADMIN_LINKS, MENUS } from '../../constants/navigation'
 import { SOLVED_STATUSES, isDone } from '../../constants/statuses'
 import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 import { DEMO_DEPARTMENTS } from '../../data/demoDepartments'
@@ -27,12 +27,13 @@ export default function AccountDetailsPage({ role }) {
   if (!account) return <Navigate to={to} replace />
 
   const isOfficer = role === 'officer'
+  const isStaff = role !== 'citizen'
   const department = DEMO_DEPARTMENTS.find(({ id }) => id === account.departmentId)
 
   // Never the password: the page shows only what the account list holds
   const info = [
-    { label: isOfficer ? 'الرقم الوظيفي' : 'رقم الحساب', value: <span dir="ltr">{account.id}</span> },
-    isOfficer && { label: 'المسمّى الوظيفي', value: account.jobTitle },
+    { label: isStaff ? 'الرقم الوظيفي' : 'رقم الحساب', value: <span dir="ltr">{account.id}</span> },
+    isStaff && { label: 'المسمّى الوظيفي', value: account.jobTitle },
     isOfficer && { label: 'القسم', value: department?.name },
     isOfficer && { label: 'تاريخ التعيين', value: formatDate(account.hireDate, DATE_ONLY) },
     { label: 'البريد الإلكتروني', value: <span dir="ltr">{account.email}</span> },
@@ -69,6 +70,7 @@ export default function AccountDetailsPage({ role }) {
           empty="لم يقدّم هذا المواطن أي شكوى بعد."
         />
       )}
+      {role === 'admin' && <AdminPermissions />}
       {isOfficer && (
         <ComplaintsCard
           title="الشكاوى المسندة"
@@ -80,6 +82,25 @@ export default function AccountDetailsPage({ role }) {
         />
       )}
     </>
+  )
+}
+
+// Every admin can manage all of these; their own pages (dashboard, notifications, profile) are left out
+const PERMISSIONS = MENUS.admin.filter(({ to }) => ![ADMIN_LINKS.dashboard, ADMIN_LINKS.notifications, ADMIN_LINKS.profile].includes(to))
+
+function AdminPermissions() {
+  return (
+    <Card title="الصلاحيات">
+      <p className="text-body text-ink-2">صلاحيات كاملة على النظام، مثل كل المديرين:</p>
+      <ul className="flex flex-wrap gap-2">
+        {PERMISSIONS.map(({ to, label, icon: Icon }) => (
+          <li key={to} className="flex items-center gap-1.5 rounded-full bg-forest-50 px-3 py-1 text-label text-forest-700">
+            <Icon size={16} />
+            {label}
+          </li>
+        ))}
+      </ul>
+    </Card>
   )
 }
 
