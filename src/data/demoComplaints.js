@@ -2,7 +2,8 @@ import { inDays, minutesAgo } from './demoDates'
 import { DEMO_ADMIN, DEMO_CITIZEN, DEMO_OFFICER } from './demoUser'
 
 const CITIZEN = DEMO_CITIZEN.id
-const OTHER_CITIZEN = 'CIT-10871'
+// Real citizens from the account list, so their details show their complaints
+const OTHER_CITIZEN = 'CIT-10311'
 
 // Officers by account number; ME and COLLEAGUE share the roads department
 const ME = DEMO_OFFICER.id
@@ -15,7 +16,7 @@ const WATER = 'EMP-20702'
 // One shape for all roles. departmentId, officerId, assignedAt and dueDate stay null until the admin assigns the complaint
 export const DEMO_COMPLAINTS = [
   { id: 'CMP-004860', title: 'أشجار تحجب الإشارة', type: 'parks', street: 'شارع الحديقة', priority: 'medium', status: 'received', createdAt: minutesAgo(10), assignedAt: null, dueDate: null, departmentId: null, officerId: null, citizenId: CITIZEN },
-  { id: 'CMP-004858', title: 'عمود إنارة مائل', type: 'lighting', street: 'حي البساتين', priority: 'high', status: 'received', createdAt: minutesAgo(95), assignedAt: null, dueDate: null, departmentId: null, officerId: null, citizenId: OTHER_CITIZEN },
+  { id: 'CMP-004858', title: 'عمود إنارة مائل', type: 'lighting', street: 'حي البساتين', priority: 'high', status: 'received', createdAt: minutesAgo(95), assignedAt: null, dueDate: null, departmentId: null, officerId: null, citizenId: 'CIT-10522' },
   { id: 'CMP-004855', title: 'تسرّب مياه من الشبكة', type: 'water', street: 'شارع السوق', priority: 'high', status: 'received', createdAt: inDays(-1), assignedAt: null, dueDate: null, departmentId: null, officerId: null, citizenId: OTHER_CITIZEN },
   { id: 'CMP-004849', title: 'حاوية نفايات ممتلئة', type: 'cleaning', street: 'شارع الجامع', priority: 'medium', status: 'review', createdAt: inDays(-2), assignedAt: null, dueDate: null, departmentId: null, officerId: null, citizenId: OTHER_CITIZEN },
   { id: 'CMP-004842', title: 'غطاء تصريف مكسور', type: 'roads', street: 'الشارع الرئيسي', priority: 'high', status: 'assigned', createdAt: inDays(-2), assignedAt: inDays(-1), dueDate: inDays(5), departmentId: 'roads', officerId: ME, citizenId: OTHER_CITIZEN },

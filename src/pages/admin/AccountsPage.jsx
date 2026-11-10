@@ -11,18 +11,12 @@ import Pagination from '../../components/Pagination'
 import Button from '../../components/Button'
 import Alert from '../../components/Alert'
 import { AccountBadge } from '../../components/Badges'
+import { ACCOUNT_PAGES } from '../../constants/accounts'
 import { DEMO_DEPARTMENTS, DEPARTMENT_NAMES } from '../../data/demoDepartments'
 import { DEMO_USERS } from '../../data/demoUser'
 import { DATE_ONLY, formatDate } from '../../utils/formatDate'
 
 const PAGE_SIZE = 8
-
-// Title and department filter for each kind of account
-const ROLE_PAGES = {
-  citizen: { title: 'المواطنون', byDepartment: false },
-  officer: { title: 'الموظفون', byDepartment: true },
-  admin: { title: 'المديرون', byDepartment: false },
-}
 
 const TABS = [
   { value: 'all', label: 'الكل', match: () => true },
@@ -41,7 +35,9 @@ const EMPTY_QUERY = { tab: 'all', search: '', department: '' }
 // role = 'citizen' | 'officer' | 'admin'
 export default function AccountsPage({ role }) {
   const { user } = useOutletContext()
-  const { title, byDepartment } = ROLE_PAGES[role]
+  const { title, to } = ACCOUNT_PAGES[role]
+  // Only officers belong to a department
+  const byDepartment = role === 'officer'
   const [users, setUsers] = useState(() => DEMO_USERS.filter((account) => account.role === role))
   const [query, setQuery] = useState(EMPTY_QUERY)
   const [page, setPage] = useState(1)
@@ -96,6 +92,15 @@ export default function AccountsPage({ role }) {
     { key: 'joinedAt', label: 'تاريخ الانضمام', render: ({ joinedAt }) => formatDate(joinedAt, DATE_ONLY) },
     { key: 'status', label: 'الحالة', render: ({ status }) => <AccountBadge status={status} /> },
     { key: 'actions', label: 'الإجراء', render: (account) => <Actions account={account} self={account.id === user.id} onStatus={setStatus} /> },
+    {
+      key: 'details',
+      label: '',
+      render: ({ id }) => (
+        <Button to={`${to}/${id}`} variant="link">
+          عرض التفاصيل
+        </Button>
+      ),
+    },
   ].filter(Boolean)
 
   return (

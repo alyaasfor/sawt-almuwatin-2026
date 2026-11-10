@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
+import Button from '../../components/Button'
 import Tabs from '../../components/Tabs'
 import SearchFilters from '../../components/SearchFilters'
 import Pagination from '../../components/Pagination'
@@ -14,6 +15,7 @@ import { PRIORITY_OPTIONS, PRIORITY_ORDER } from '../../constants/priorities'
 import { STATUS_LABELS, WAITING_STATUSES, WORKING_STATUSES, isDone, isLate } from '../../constants/statuses'
 import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 import { DEMO_DEPARTMENTS } from '../../data/demoDepartments'
+import { DEMO_USERS } from '../../data/demoUser'
 
 const PAGE_SIZE = 7
 const COLUMNS = ['id', 'title', 'type', 'department', 'priority', 'deadline', 'status']
@@ -58,8 +60,10 @@ const FILTERS = [
 const EMPTY_QUERY = { tab: 'all', search: '', department: '', type: '', priority: '', sort: 'newest' }
 
 export default function ManageComplaintsPage() {
-  const complaints = DEMO_COMPLAINTS
   const [params] = useSearchParams()
+  // Opened from a citizen's details: show only their complaints
+  const citizen = DEMO_USERS.find(({ id, role }) => id === params.get('citizen') && role === 'citizen')
+  const complaints = citizen ? DEMO_COMPLAINTS.filter(({ citizenId }) => citizenId === citizen.id) : DEMO_COMPLAINTS
   const [query, setQuery] = useState({ ...EMPTY_QUERY, department: params.get('department') ?? '' })
   const [page, setPage] = useState(1)
 
@@ -94,11 +98,28 @@ export default function ManageComplaintsPage() {
   const waiting = complaints.filter(inStatuses(WAITING_STATUSES)).length
   const late = complaints.filter(isLate).length
   // Only the parts with a count
-  const subtitle = [`${complaints.length} شكوى`, waiting && `${waiting} بانتظار الإسناد`, late && `${late} متأخرة`].filter(Boolean).join(' — ')
+  const subtitle = [citizen && `شكاوى ${citizen.name}`, `${complaints.length} شكوى`, waiting && `${waiting} بانتظار الإسناد`, late && `${late} متأخرة`]
+    .filter(Boolean)
+    .join(' — ')
 
   return (
     <>
-      <PageHeader title="إدارة الشكاوى" subtitle={subtitle} />
+      <PageHeader
+        title="إدارة الشكاوى"
+        subtitle={subtitle}
+        actions={
+          citizen && (
+            <>
+              <Button to={`${ADMIN_LINKS.citizens}/${citizen.id}`} variant="secondary">
+                ملف المواطن
+              </Button>
+              <Button to={ADMIN_LINKS.complaints} variant="link">
+                كل الشكاوى
+              </Button>
+            </>
+          )
+        }
+      />
       <Tabs tabs={tabs} value={query.tab} onChange={(value) => change('tab', value)} />
       <SearchFilters
         search={query.search}
