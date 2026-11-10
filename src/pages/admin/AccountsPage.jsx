@@ -1,4 +1,4 @@
-// 22 — Users and staff: every account, approving new staff, suspending and reactivating
+// 22 — Accounts of one kind (citizens, officers or admins): search, suspend and reactivate
 
 import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
@@ -10,30 +10,39 @@ import Table from '../../components/Table'
 import Pagination from '../../components/Pagination'
 import Button from '../../components/Button'
 import Alert from '../../components/Alert'
-import { AccountBadge, RoleBadge } from '../../components/Badges'
+import { AccountBadge } from '../../components/Badges'
 import { DEMO_DEPARTMENTS, DEPARTMENT_NAMES } from '../../data/demoDepartments'
 import { DEMO_USERS } from '../../data/demoUser'
 import { DATE_ONLY, formatDate } from '../../utils/formatDate'
 
 const PAGE_SIZE = 8
 
+// Title and department filter for each kind of account
+const ROLE_PAGES = {
+  citizen: { title: 'المواطنون', byDepartment: false },
+  officer: { title: 'الموظفون', byDepartment: true },
+  admin: { title: 'المديرون', byDepartment: false },
+}
+
 const TABS = [
   { value: 'all', label: 'الكل', match: () => true },
-  { value: 'citizen', label: 'المواطنون', match: ({ role }) => role === 'citizen' },
-  { value: 'staff', label: 'الموظفون', match: ({ role }) => role !== 'citizen' },
-  { value: 'pending', label: 'بانتظار الاعتماد', match: ({ status }) => status === 'pending' },
+  { value: 'active', label: 'نشطة', match: ({ status }) => status === 'active' },
   { value: 'suspended', label: 'موقوفة', match: ({ status }) => status === 'suspended' },
 ]
 
-const FILTERS = [
-  { name: 'department', label: 'القسم', options: [{ value: '', label: 'الكل' }, ...DEMO_DEPARTMENTS.map(({ id, name }) => ({ value: id, label: name }))] },
-]
+const DEPARTMENT_FILTER = {
+  name: 'department',
+  label: 'القسم',
+  options: [{ value: '', label: 'الكل' }, ...DEMO_DEPARTMENTS.map(({ id, name }) => ({ value: id, label: name }))],
+}
 
 const EMPTY_QUERY = { tab: 'all', search: '', department: '' }
 
-export default function UsersPage() {
+// role = 'citizen' | 'officer' | 'admin'
+export default function AccountsPage({ role }) {
   const { user } = useOutletContext()
-  const [users, setUsers] = useState(DEMO_USERS)
+  const { title, byDepartment } = ROLE_PAGES[role]
+  const [users, setUsers] = useState(() => DEMO_USERS.filter((account) => account.role === role))
   const [query, setQuery] = useState(EMPTY_QUERY)
   const [page, setPage] = useState(1)
   const [notice, setNotice] = useState('')
@@ -53,10 +62,6 @@ export default function UsersPage() {
     setUsers(users.map((item) => (item.id === account.id ? { ...item, status } : item)))
     setNotice(message)
   }
-  const reject = (account) => {
-    setUsers(users.filter((item) => item.id !== account.id))
-    setNotice(`رُفض طلب ${account.name}.`)
-  }
 
   const tab = TABS.find(({ value }) => value === query.tab)
   // «مسح» shows only after a search or filter changed
@@ -72,7 +77,6 @@ export default function UsersPage() {
   const first = (page - 1) * PAGE_SIZE
   const rows = visible.slice(first, first + PAGE_SIZE)
   const tabs = TABS.map((item) => ({ ...item, count: users.filter(item.match).length }))
-  const pending = users.filter(({ status }) => status === 'pending').length
 
   const columns = [
     {
@@ -87,32 +91,23 @@ export default function UsersPage() {
         </>
       ),
     },
-    { key: 'role', label: 'الدور', render: ({ role }) => <RoleBadge role={role} /> },
-    { key: 'department', label: 'القسم', render: ({ departmentId }) => DEPARTMENT_NAMES[departmentId] ?? '—' },
+    byDepartment && { key: 'department', label: 'القسم', render: ({ departmentId }) => DEPARTMENT_NAMES[departmentId] ?? '—' },
     { key: 'phone', label: 'الجوال', render: ({ phone }) => <span dir="ltr">{phone}</span> },
     { key: 'joinedAt', label: 'تاريخ الانضمام', render: ({ joinedAt }) => formatDate(joinedAt, DATE_ONLY) },
     { key: 'status', label: 'الحالة', render: ({ status }) => <AccountBadge status={status} /> },
-    { key: 'actions', label: 'الإجراء', render: (account) => <Actions account={account} self={account.id === user.id} onStatus={setStatus} onReject={reject} /> },
-  ]
+    { key: 'actions', label: 'الإجراء', render: (account) => <Actions account={account} self={account.id === user.id} onStatus={setStatus} /> },
+  ].filter(Boolean)
 
   return (
     <>
-      <PageHeader title="المستخدمون والموظفون" subtitle={[`${users.length} حسابًا`, pending && `${pending} بانتظار الاعتماد`].filter(Boolean).join(' — ')} />
+      <PageHeader title={title} subtitle={`${users.length} حسابًا`} />
       {notice && <Alert type="success">{notice}</Alert>}
-      {pending > 0 && query.tab !== 'pending' && (
-        <Alert title="طلبات بانتظار اعتمادك">
-          سجّل {pending} من الموظفين ويحتاجون موافقتك قبل الدخول.{' '}
-          <Button variant="link" onClick={() => change('tab', 'pending')}>
-            عرض الطلبات
-          </Button>
-        </Alert>
-      )}
       <Tabs tabs={tabs} value={query.tab} onChange={(value) => change('tab', value)} />
       <SearchFilters
         search={query.search}
         onSearch={(value) => change('search', value)}
         placeholder="ابحث بالاسم أو الرقم أو الجوال أو البريد…"
-        filters={FILTERS}
+        filters={byDepartment ? [DEPARTMENT_FILTER] : []}
         values={query}
         onChange={change}
         onClear={changed ? clear : undefined}
@@ -132,22 +127,9 @@ export default function UsersPage() {
   )
 }
 
-// New staff: approve or reject; others: suspend or reactivate; never your own account
-function Actions({ account, self, onStatus, onReject }) {
+// Suspend or reactivate; never your own account
+function Actions({ account, self, onStatus }) {
   if (self) return <span className="text-caption text-ink-2">حسابك</span>
-
-  if (account.status === 'pending') {
-    return (
-      <div className="flex gap-2">
-        <Button size="sm" onClick={() => onStatus(account, 'active', `اعتُمد حساب ${account.name}.`)}>
-          اعتماد
-        </Button>
-        <Button size="sm" variant="dangerOutline" onClick={() => onReject(account)}>
-          رفض
-        </Button>
-      </div>
-    )
-  }
 
   if (account.status === 'suspended') {
     return (

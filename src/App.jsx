@@ -29,7 +29,7 @@ import AdminComplaintPage from './pages/admin/AdminComplaintPage'
 import ComplaintsMapPage from './pages/admin/ComplaintsMapPage'
 import ReportsPage from './pages/admin/ReportsPage'
 import DepartmentsPage from './pages/admin/DepartmentsPage'
-import UsersPage from './pages/admin/UsersPage'
+import AccountsPage from './pages/admin/AccountsPage'
 import AuditLogPage from './pages/admin/AuditLogPage'
 import { ADMIN_LINKS, AUTH_LINKS, CITIZEN_LINKS, MENUS, OFFICER_LINKS } from './constants/navigation'
 import { COMPLAINT_SENT, COMPLAINT_STEPS } from './constants/complaintSteps'
@@ -50,13 +50,16 @@ const OFFICER_PAGES = {
   [OFFICER_LINKS.notifications]: <NotificationsPage />,
   [OFFICER_LINKS.profile]: <ProfilePage />,
 }
+// The three account pages share one component; a key per role keeps their lists apart
 const ADMIN_PAGES = {
   [ADMIN_LINKS.dashboard]: <AdminDashboard />,
   [ADMIN_LINKS.complaints]: <ManageComplaintsPage />,
   [ADMIN_LINKS.map]: <ComplaintsMapPage />,
   [ADMIN_LINKS.reports]: <ReportsPage />,
   [ADMIN_LINKS.departments]: <DepartmentsPage />,
-  [ADMIN_LINKS.users]: <UsersPage />,
+  [ADMIN_LINKS.citizens]: <AccountsPage key="citizen" role="citizen" />,
+  [ADMIN_LINKS.officers]: <AccountsPage key="officer" role="officer" />,
+  [ADMIN_LINKS.admins]: <AccountsPage key="admin" role="admin" />,
   [ADMIN_LINKS.auditLog]: <AuditLogPage />,
   [ADMIN_LINKS.notifications]: <NotificationsPage />,
   [ADMIN_LINKS.profile]: <ProfilePage />,

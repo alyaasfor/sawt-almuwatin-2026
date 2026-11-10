@@ -2,6 +2,7 @@
 
 import {
   Bell,
+  BriefcaseBusiness,
   Building2,
   ChartColumn,
   CircleUserRound,
@@ -10,6 +11,7 @@ import {
   List,
   MapPin,
   Plus,
+  ShieldCheck,
   Users,
 } from 'lucide-react'
 
@@ -77,7 +79,9 @@ export const MENUS = {
     { to: ADMIN_LINKS.map, label: 'خريطة الشكاوى', icon: MapPin },
     { to: ADMIN_LINKS.reports, label: 'الإحصائيات والتقارير', icon: ChartColumn },
     { to: ADMIN_LINKS.departments, label: 'الأقسام والمسؤولون', icon: Building2 },
-    { to: ADMIN_LINKS.users, label: 'المستخدمون والموظفون', icon: Users },
+    { to: ADMIN_LINKS.citizens, label: 'المواطنون', icon: Users },
+    { to: ADMIN_LINKS.officers, label: 'الموظفون', icon: BriefcaseBusiness },
+    { to: ADMIN_LINKS.admins, label: 'المديرون', icon: ShieldCheck },
     { to: ADMIN_LINKS.auditLog, label: 'سجل التغييرات', icon: History },
     { to: ADMIN_LINKS.notifications, label: 'الإشعارات', icon: Bell, countKey: 'notifications' },
     { to: ADMIN_LINKS.profile, label: 'الملف الشخصي', icon: CircleUserRound },
