@@ -1,22 +1,27 @@
-// 10 — Complaint details: status, data, images and location
+// 10 — Complaint details: status, data, images, location, and the appeal on a closed complaint
 // Updates reach the citizen on the notifications page, so no updates log here
 
+import { useState } from 'react'
 import { Navigate, useOutletContext, useParams } from 'react-router-dom'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
 import Stepper from '../../components/Stepper'
 import Alert from '../../components/Alert'
+import Button from '../../components/Button'
+import TextField from '../../components/TextField'
 import InfoList from '../../components/InfoList'
 import ImageGrid from '../../components/ImageGrid'
 import MapPlaceholder from '../../components/MapPlaceholder'
+import ComplaintLocation from '../../components/ComplaintLocation'
+import AppealsCard from '../../components/AppealsCard'
 import { StatusBadge } from '../../components/Badges'
+import { MAX_APPEALS, appealBlock, appealDaysLeft } from '../../constants/appeals'
 import { TYPE_LABELS } from '../../constants/complaintTypes'
-import { fullAddress } from '../../constants/complaintSteps'
 import { CITIZEN_LINKS } from '../../constants/navigation'
 import { SOLVED_STATUSES, STATUS_LABELS } from '../../constants/statuses'
 import { DEMO_COMPLAINTS, DEMO_DETAILS } from '../../data/demoComplaints'
 import { DEPARTMENT_NAMES } from '../../data/demoDepartments'
-import { DATE_ONLY, formatDate } from '../../utils/formatDate'
+import { DATE_ONLY, daysText, formatDate } from '../../utils/formatDate'
 
 // Normal path of a complaint; «rejected» is shown apart
 const STATUS_PATH = ['received', 'review', 'assigned', 'in_progress', 'resolved', 'closed']
@@ -25,16 +30,19 @@ const PATH_LABELS = STATUS_PATH.map((status) => STATUS_LABELS[status])
 export default function ComplaintDetailsPage() {
   const { id } = useParams()
   const { user } = useOutletContext()
+  // Shown at once; sent to the backend later
+  const [changes, setChanges] = useState({})
+  const [notice, setNotice] = useState('')
   // Only the citizen's own complaints
   const found = DEMO_COMPLAINTS.find((complaint) => complaint.id === id && complaint.citizenId === user.id)
 
   // Unknown number: back to the list
   if (!found) return <Navigate to={CITIZEN_LINKS.complaints} replace />
 
-  const complaint = { ...DEMO_DETAILS, ...found }
+  const complaint = { ...DEMO_DETAILS, ...found, ...changes }
   const current = STATUS_PATH.indexOf(complaint.status)
-  // The fix photos come with the solution
-  const showFix = SOLVED_STATUSES.includes(complaint.status) && complaint.fixImages.length > 0
+  // The fix photos come with the solution, and stay after an appeal reopens it
+  const showFix = (SOLVED_STATUSES.includes(complaint.status) || complaint.closedAt) && complaint.fixImages.length > 0
 
   const info = [
     { label: 'رقم الشكوى', value: <span dir="ltr">{complaint.id}</span> },
@@ -43,7 +51,14 @@ export default function ComplaintDetailsPage() {
     // Both stay empty until the admin assigns the complaint
     { label: 'القسم المختص', value: DEPARTMENT_NAMES[complaint.departmentId] ?? '—' },
     { label: 'الموعد المتوقع', value: complaint.dueDate ? formatDate(complaint.dueDate, DATE_ONLY) : '—' },
-  ]
+    complaint.closedAt && { label: 'تاريخ الإغلاق', value: formatDate(complaint.closedAt, DATE_ONLY) },
+  ].filter(Boolean)
+
+  // The complaint goes back to review; its data, close date and earlier appeals stay
+  const appeal = (reason) => {
+    setChanges({ status: 'review', appeals: [...complaint.appeals, { time: new Date().toISOString(), reason }] })
+    setNotice('أُرسل اعتراضك، وعادت الشكوى إلى المراجعة.')
+  }
 
   return (
     <>
@@ -52,6 +67,7 @@ export default function ComplaintDetailsPage() {
         subtitle={<span dir="ltr">{complaint.id}</span>}
         actions={<StatusBadge status={complaint.status} />}
       />
+      {notice && <Alert type="success">{notice}</Alert>}
       {complaint.status === 'rejected' ? (
         <Alert type="error" title="رُفضت الشكوى">
           {complaint.rejectReason}
@@ -75,14 +91,58 @@ export default function ComplaintDetailsPage() {
               <ImageGrid images={complaint.fixImages} />
             </Card>
           )}
+          <AppealsCard appeals={complaint.appeals} />
         </div>
         <aside className="flex flex-col gap-4">
+          {complaint.status === 'closed' && <AppealCard complaint={complaint} onAppeal={appeal} />}
           <Card title="الموقع">
             <MapPlaceholder className="h-40" />
-            <p className="text-label text-ink-2">{fullAddress(complaint)}</p>
+            <p className="text-label text-ink-2">
+              <ComplaintLocation {...complaint} />
+            </p>
           </Card>
         </aside>
       </div>
     </>
+  )
+}
+
+// Always on a closed complaint; usable within the appeal window while appeals are left, otherwise it says why not
+function AppealCard({ complaint, onAppeal }) {
+  const [writing, setWriting] = useState(false)
+  const block = appealBlock(complaint)
+  // While usable, one or two appeals are left
+  const left = MAX_APPEALS - complaint.appeals.length === 1 ? 'بقي لك اعتراض واحد' : 'لك اعتراضان'
+  const hint = block || `يمكنك الاعتراض خلال ${daysText(appealDaysLeft(complaint), 'يوم', 'يومين')} — ${left}.`
+
+  const submit = (event) => {
+    event.preventDefault()
+    const reason = new FormData(event.currentTarget).get('reason').trim()
+    if (reason) onAppeal(reason)
+  }
+
+  return (
+    <Card title="الاعتراض على الإغلاق">
+      {writing ? (
+        <form onSubmit={submit} className="flex flex-col gap-3">
+          <TextField as="textarea" name="reason" label="سبب الاعتراض" placeholder="ما الذي لم يُحل بعد؟" minLength={10} required />
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit">إرسال الاعتراض</Button>
+            <Button variant="secondary" onClick={() => setWriting(false)}>
+              إلغاء
+            </Button>
+          </div>
+        </form>
+      ) : (
+        <>
+          <Button variant="secondary" disabled={Boolean(block)} onClick={() => setWriting(true)} aria-describedby="appeal-hint" className="self-start">
+            تقديم اعتراض
+          </Button>
+          <p id="appeal-hint" className={`text-label ${block ? 'text-umber-500' : 'text-ink-2'}`}>
+            {hint}
+          </p>
+        </>
+      )}
+    </Card>
   )
 }

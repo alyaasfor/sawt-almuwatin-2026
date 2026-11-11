@@ -6,6 +6,7 @@ import ComplaintForm from '../../layouts/ComplaintForm'
 import Card from '../../components/Card'
 import Button from '../../components/Button'
 import InfoList from '../../components/InfoList'
+import ComplaintLocation from '../../components/ComplaintLocation'
 import { TYPE_LABELS } from '../../constants/complaintTypes'
 import { AREA, COMPLAINT_SENT, COMPLAINT_STEPS } from '../../constants/complaintSteps'
 
@@ -26,7 +27,7 @@ export default function ReviewComplaintPage() {
   }, [images])
 
   // Opened without the location step: start again
-  if (!state?.street) return <Navigate to={COMPLAINT_STEPS[0].to} replace />
+  if (!state?.method) return <Navigate to={COMPLAINT_STEPS[0].to} replace />
 
   const details = [
     { label: 'النوع', value: TYPE_LABELS[state.type] },
@@ -35,10 +36,7 @@ export default function ReviewComplaintPage() {
   ]
   const location = [
     { label: 'المنطقة', value: AREA },
-    { label: 'الشارع', value: state.street },
-    { label: 'رقم المبنى', value: state.building || '—' },
-    { label: 'الرمز البريدي', value: state.postalCode || '—' },
-    { label: 'معلم قريب', value: state.landmark || '—' },
+    { label: state.method === 'gps' ? 'الموقع' : 'وصف المكان', value: <ComplaintLocation {...state} /> },
   ]
   const citizen = [
     { label: 'الاسم', value: user.name },

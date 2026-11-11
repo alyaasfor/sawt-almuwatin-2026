@@ -24,7 +24,6 @@ const COLUMNS = {
   title: { key: 'title', label: 'العنوان' },
   type: { key: 'type', label: 'النوع', render: (row) => TYPE_LABELS[row.type] },
   createdAt: { key: 'createdAt', label: 'تاريخ التقديم', render: (row) => formatDate(row.createdAt, DAY_MONTH) },
-  street: { key: 'street', label: 'الشارع' },
   department: { key: 'departmentId', label: 'القسم', render: (row) => DEPARTMENT_NAMES[row.departmentId] ?? '—' },
   priority: { key: 'priority', label: 'الأولوية', render: (row) => <PriorityBadge priority={row.priority} /> },
   deadline: { key: 'dueDate', label: 'المهلة', render: (row) => <Deadline {...row} /> },

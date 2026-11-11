@@ -14,7 +14,7 @@ import { SOLVED_STATUSES, STATUS_LABELS, isDone, isLate } from '../../constants/
 import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 
 const PAGE_SIZE = 7
-const COLUMNS = ['id', 'title', 'street', 'priority', 'deadline', 'status']
+const COLUMNS = ['id', 'title', 'type', 'priority', 'deadline', 'status']
 
 const hasStatus = (status) => (complaint) => complaint.status === status
 
@@ -34,7 +34,9 @@ const SORTS = {
   priority: (a, b) => isDone(a) - isDone(b) || PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority],
 }
 
-const EMPTY_QUERY = { tab: 'all', search: '', street: '', sort: 'deadline' }
+const FILTERS = [{ name: 'sort', label: 'الترتيب', options: [{ value: 'deadline', label: 'الأقرب للمهلة' }, { value: 'priority', label: 'الأولوية' }] }]
+
+const EMPTY_QUERY = { tab: 'all', search: '', sort: 'deadline' }
 
 export default function AssignedComplaintsPage() {
   const { user } = useOutletContext()
@@ -52,11 +54,6 @@ export default function AssignedComplaintsPage() {
     setPage(1)
   }
 
-  const streets = [...new Set(complaints.map(({ street }) => street))]
-  const filters = [
-    { name: 'street', label: 'الشارع', options: [{ value: '', label: 'الكل' }, ...streets.map((street) => ({ value: street, label: street }))] },
-    { name: 'sort', label: 'الترتيب', options: [{ value: 'deadline', label: 'الأقرب للمهلة' }, { value: 'priority', label: 'الأولوية' }] },
-  ]
 
   const tab = TABS.find(({ value }) => value === query.tab)
   // «مسح» shows only after a search or filter changed
@@ -66,7 +63,6 @@ export default function AssignedComplaintsPage() {
     .filter(
       (complaint) =>
         tab.match(complaint) &&
-        (!query.street || complaint.street === query.street) &&
         (!text || complaint.id.includes(text.toUpperCase()) || complaint.title.includes(text)),
     )
     .toSorted(SORTS[query.sort])
@@ -86,7 +82,7 @@ export default function AssignedComplaintsPage() {
         search={query.search}
         onSearch={(value) => change('search', value)}
         placeholder="ابحث برقم الشكوى أو العنوان…"
-        filters={filters}
+        filters={FILTERS}
         values={query}
         onChange={change}
         onClear={changed ? clear : undefined}

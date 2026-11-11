@@ -1,4 +1,4 @@
-// K3 — Choices: checkbox, radio card, toggle, segmented
+// K3 — Choices: checkbox, radio card, segmented
 
 import { Check } from 'lucide-react'
 
@@ -30,24 +30,6 @@ export function RadioCard({ children, className = '', ...props }) {
     <label className={`${LABEL} gap-3 rounded-btn border-[1.5px] border-line bg-white p-3 has-checked:border-forest-500 has-checked:bg-forest-50 has-disabled:opacity-50 ${className}`}>
       <Mark type="radio" shape="rounded-full" {...props} />
       {children}
-    </label>
-  )
-}
-
-// On/off switch, e.g. notification settings; the knob starts at the line start (right in Arabic)
-export function Toggle({ label, className = '', ...props }) {
-  return (
-    <label className={`${LABEL} justify-between gap-3 ${className}`}>
-      {label}
-      <span className="relative flex shrink-0">
-        <input
-          type="checkbox"
-          role="switch"
-          className="peer h-5 w-9 cursor-pointer appearance-none rounded-full bg-field outline-none checked:bg-forest-500 focus-visible:shadow-focus disabled:cursor-not-allowed disabled:bg-disabled"
-          {...props}
-        />
-        <span className="pointer-events-none absolute start-0.75 top-0.75 size-3.5 rounded-full bg-white transition-transform peer-checked:translate-x-4 rtl:peer-checked:-translate-x-4" />
-      </span>
     </label>
   )
 }

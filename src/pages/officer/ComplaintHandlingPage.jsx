@@ -10,10 +10,10 @@ import InfoList from '../../components/InfoList'
 import ImageGrid from '../../components/ImageGrid'
 import Timeline from '../../components/Timeline'
 import MapPlaceholder from '../../components/MapPlaceholder'
+import ComplaintLocation from '../../components/ComplaintLocation'
 import { Deadline } from '../../components/ComplaintsTable'
 import { PriorityBadge, StatusBadge } from '../../components/Badges'
 import { TYPE_LABELS } from '../../constants/complaintTypes'
-import { fullAddress } from '../../constants/complaintSteps'
 import { OFFICER_LINKS } from '../../constants/navigation'
 import { isDone } from '../../constants/statuses'
 import { DEMO_COMPLAINTS, DEMO_DETAILS } from '../../data/demoComplaints'
@@ -99,7 +99,9 @@ export default function ComplaintHandlingPage() {
         <aside className="flex flex-col gap-4">
           <Card title="الموقع">
             <MapPlaceholder className="h-40" />
-            <p className="text-label text-ink-2">{fullAddress(complaint)}</p>
+            <p className="text-label text-ink-2">
+              <ComplaintLocation {...complaint} />
+            </p>
           </Card>
           {canEdit && (
             <Card title="الإجراءات">

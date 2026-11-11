@@ -12,6 +12,3 @@ export const COMPLAINT_SENT = `${CITIZEN_LINKS.newComplaint}/success`
 
 // The only area the municipality serves
 export const AREA = 'تادف'
-
-// Area, street and the optional landmark, without empty parts
-export const fullAddress = ({ street, landmark }) => [AREA, street, landmark].filter(Boolean).join('، ')

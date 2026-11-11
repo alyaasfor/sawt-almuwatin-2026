@@ -8,9 +8,10 @@ import Card from '../../components/Card'
 import Button from '../../components/Button'
 import Alert from '../../components/Alert'
 import InfoList from '../../components/InfoList'
+import ComplaintLocation from '../../components/ComplaintLocation'
 import { StatusBadge } from '../../components/Badges'
 import { TYPE_LABELS } from '../../constants/complaintTypes'
-import { COMPLAINT_STEPS, fullAddress } from '../../constants/complaintSteps'
+import { COMPLAINT_STEPS } from '../../constants/complaintSteps'
 import { CITIZEN_LINKS } from '../../constants/navigation'
 import { formatDate } from '../../utils/formatDate'
 
@@ -33,7 +34,7 @@ export default function ComplaintSentPage() {
   const summary = [
     { label: 'العنوان', value: complaint.title },
     { label: 'النوع', value: TYPE_LABELS[complaint.type] },
-    { label: 'الموقع', value: fullAddress(complaint) },
+    { label: 'الموقع', value: <ComplaintLocation {...complaint} /> },
     { label: 'التاريخ', value: formatDate(complaint.createdAt) },
     { label: 'الحالة', value: <StatusBadge status={complaint.status} /> },
   ]

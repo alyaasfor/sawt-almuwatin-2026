@@ -11,10 +11,11 @@ import InfoList from '../../components/InfoList'
 import ImageGrid from '../../components/ImageGrid'
 import Timeline from '../../components/Timeline'
 import MapPlaceholder from '../../components/MapPlaceholder'
+import ComplaintLocation from '../../components/ComplaintLocation'
+import AppealsCard from '../../components/AppealsCard'
 import { Deadline } from '../../components/ComplaintsTable'
 import { PriorityBadge, StatusBadge } from '../../components/Badges'
 import { TYPE_LABELS } from '../../constants/complaintTypes'
-import { fullAddress } from '../../constants/complaintSteps'
 import { ADMIN_LINKS } from '../../constants/navigation'
 import { PRIORITY_OPTIONS } from '../../constants/priorities'
 import { SOLVED_STATUSES, STATUS_LABELS, WAITING_STATUSES, WORKING_STATUSES } from '../../constants/statuses'
@@ -104,7 +105,8 @@ export default function AdminComplaintPage() {
     setRejecting(false)
   }
 
-  const close = () => act({ status: 'closed' }, 'أُغلقت الشكوى.')
+  // The close date starts the citizen's appeal window
+  const close = () => act({ status: 'closed', closedAt: new Date().toISOString() }, 'أُغلقت الشكوى.')
 
   const addNote = (event) => {
     event.preventDefault()
@@ -149,6 +151,7 @@ export default function AdminComplaintPage() {
           <Card title="سجل الحالات">
             <Timeline items={history} />
           </Card>
+          <AppealsCard appeals={complaint.appeals} />
           <Card title="الملاحظات">
             <Timeline items={timeline} />
             <form onSubmit={addNote} className="flex flex-col gap-2 border-t border-line-2 pt-3">
@@ -194,7 +197,9 @@ export default function AdminComplaintPage() {
           )}
           <Card title="الموقع">
             <MapPlaceholder className="h-40" />
-            <p className="text-label text-ink-2">{fullAddress(complaint)}</p>
+            <p className="text-label text-ink-2">
+              <ComplaintLocation {...complaint} />
+            </p>
           </Card>
         </aside>
       </div>

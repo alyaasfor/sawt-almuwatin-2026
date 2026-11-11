@@ -30,7 +30,7 @@ const WORK_FIELDS = {
 
 const PASSWORD_FIELD = { name: 'password', label: 'كلمة المرور الأولية', autoComplete: 'new-password', minLength: 8, placeholder: '8 أحرف على الأقل' }
 
-// Name and national number stay as registered; only contact and work data change
+// The name stays as registered; only contact and work data change
 const CONTACT_FIELDS = PERSON_FIELDS.filter(({ name }) => name === 'phone' || name === 'email')
 
 // role = 'officer' | 'admin'
@@ -47,7 +47,7 @@ export default function AccountFormPage({ role }) {
   const page = account
     ? {
         title: `تعديل بيانات ${account.name}`,
-        subtitle: 'الاسم والرقم الوطني لا يتغيّران من هنا',
+        subtitle: 'الاسم لا يتغيّر من هنا',
         back: `${to}/${account.id}`,
         fields: [...CONTACT_FIELDS, ...WORK_FIELDS[role]],
         submit: 'حفظ التعديلات',

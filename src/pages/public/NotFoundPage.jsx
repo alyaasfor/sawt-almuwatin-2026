@@ -7,7 +7,7 @@ import { CONTAINER } from '../../layouts/container'
 
 export default function NotFoundPage() {
   const navigate = useNavigate()
-  // React Router counts the pages visited inside the site; 0 = the visitor opened this link first (e.g. from WhatsApp)
+  // React Router counts the pages visited inside the site; 0 = the visitor opened this link first (e.g. from a shared link)
   const canGoBack = window.history.state?.idx > 0
 
   return (

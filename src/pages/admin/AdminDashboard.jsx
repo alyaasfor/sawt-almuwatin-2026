@@ -15,7 +15,7 @@ import { ADMIN_LINKS } from '../../constants/navigation'
 import { SOLVED_STATUSES, STATUS_LABELS, WAITING_STATUSES, WORKING_STATUSES, countByStatus, isLate } from '../../constants/statuses'
 import { DEMO_COMPLAINTS } from '../../data/demoComplaints'
 
-const URGENT_COLUMNS = ['id', 'title', 'street', 'deadline', 'status']
+const URGENT_COLUMNS = ['id', 'title', 'type', 'deadline', 'status']
 
 export default function AdminDashboard() {
   const { user, notifications } = useOutletContext()
