@@ -1,12 +1,12 @@
 import { inDays, minutesAgo } from './demoDates'
 
 // Demo data — loaded from the backend later; newest first
-// type: status_changed (with the new status) for the citizen; assigned, reminder, late for the officer;
+// type: status_changed (with the new status) for the citizen; its text carries the officer's message when there is one; assigned, reminder, late for the officer;
 // new, returned, late, awaiting_close for the admin
 export const DEMO_NOTIFICATIONS = [
   { id: 1, type: 'status_changed', status: 'received', complaintId: 'CMP-004860', title: 'تم استلام شكواك', text: 'CMP-004860 — أشجار تحجب الإشارة', createdAt: minutesAgo(10), unread: true },
   { id: 2, type: 'status_changed', status: 'assigned', complaintId: 'CMP-004702', title: 'حُوّلت شكواك إلى المختص', text: 'CMP-004702 — قسم الإنارة', createdAt: inDays(-1), unread: true },
-  { id: 3, type: 'status_changed', status: 'in_progress', complaintId: 'CMP-004817', title: 'بدأت معالجة شكواك', text: 'CMP-004817 — قسم الطرق والحفريات', createdAt: inDays(-2), unread: true },
+  { id: 3, type: 'status_changed', status: 'in_progress', complaintId: 'CMP-004817', title: 'بدأت معالجة شكواك', text: 'CMP-004817 — تم تحويل المشكلة إلى فريق الصيانة وسيتم العمل عليها قريبًا.', createdAt: inDays(-2), unread: true },
   { id: 4, type: 'status_changed', status: 'resolved', complaintId: 'CMP-004533', title: 'تم حل شكواك', text: 'CMP-004533 — شكرًا لتعاونك', createdAt: inDays(-3) },
   { id: 5, type: 'status_changed', status: 'closed', complaintId: 'CMP-004410', title: 'تم إغلاق شكواك', text: 'CMP-004410 — شكرًا لتعاونك', createdAt: inDays(-25) },
   { id: 6, type: 'status_changed', status: 'rejected', complaintId: 'CMP-004302', title: 'رُفضت شكواك', text: 'CMP-004302 — السبب: خارج اختصاص البلدية', createdAt: inDays(-43) },

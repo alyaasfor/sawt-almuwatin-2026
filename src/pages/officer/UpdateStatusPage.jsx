@@ -1,4 +1,5 @@
-// 15 — Update complaint status: new status, note and proof of the fix
+// 15 — Update complaint status: new status, an optional message to the citizen, and proof of the fix
+// The citizen always gets a notification of the update, with the message when there is one
 
 import { useState } from 'react'
 import { Navigate, useNavigate, useOutletContext, useParams } from 'react-router-dom'
@@ -9,7 +10,7 @@ import Alert from '../../components/Alert'
 import TextField from '../../components/TextField'
 import ImageUpload from '../../components/ImageUpload'
 import Timeline from '../../components/Timeline'
-import { Checkbox, RadioCard, Segmented } from '../../components/Choices'
+import { Checkbox, RadioCard } from '../../components/Choices'
 import { StatusBadge } from '../../components/Badges'
 import { OFFICER_LINKS } from '../../constants/navigation'
 import { STATUS_LABELS, isDone } from '../../constants/statuses'
@@ -21,18 +22,12 @@ const NEXT = { assigned: ['in_progress'], in_progress: ['resolved'] }
 const CHOICES = ['in_progress', 'resolved', 'closed']
 const STATUS_ORDER = Object.keys(STATUS_LABELS)
 
-const NOTE_KINDS = [
-  { value: 'public', label: 'ملاحظة للمواطن' },
-  { value: 'internal', label: 'ملاحظة داخلية' },
-]
-
 export default function UpdateStatusPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { user } = useOutletContext()
   const found = DEMO_COMPLAINTS.find((complaint) => complaint.id === id)
   const [status, setStatus] = useState(NEXT[found?.status]?.[0])
-  const [noteKind, setNoteKind] = useState('public')
   const [afterImages, setAfterImages] = useState([])
   const [error, setError] = useState('')
 
@@ -84,14 +79,14 @@ export default function UpdateStatusPage() {
             </div>
             <p className="text-caption text-ink-2">الحالات غير المتاحة لدورك تظهر باهتة، و«مغلقة» تتم من الإدارة بعد تأكيد الحل.</p>
           </Card>
-          <Card title="الملاحظة">
-            <Segmented name="noteKind" options={NOTE_KINDS} value={noteKind} onChange={setNoteKind} />
+          <Card title="رسالة للمواطن">
             <TextField
               as="textarea"
-              name="note"
-              label={noteKind === 'public' ? 'تظهر للمواطن في الإشعار' : 'تظهر للموظفين فقط'}
-              placeholder="اكتب ما تم…"
+              name="message"
+              label="اختيارية — تصل للمواطن مع إشعار التحديث، ويقرؤها في تفاصيل الشكوى"
+              placeholder="مثال: تم تحويل المشكلة إلى فريق الصيانة وسيتم العمل عليها قريبًا."
             />
+            <p className="text-caption text-ink-2">للملاحظات الداخلية بين الموظفين استخدم «الملاحظات» في صفحة الشكوى.</p>
           </Card>
           {resolving && (
             <Card title="توثيق الحل">
@@ -106,7 +101,7 @@ export default function UpdateStatusPage() {
             </Card>
           )}
           <Card title="الإشعار">
-            <Checkbox name="notify" label="إرسال إشعار للمواطن بالتحديث" defaultChecked />
+            <p className="text-table text-ink-2">يصل للمواطن إشعار بالحالة الجديدة تلقائيًا، ومعه رسالتك إن كتبتها.</p>
             {resolving && <Checkbox name="askRating" label="طلب تقييم الخدمة من المواطن" defaultChecked />}
           </Card>
         </div>

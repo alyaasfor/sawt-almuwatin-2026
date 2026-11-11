@@ -1,5 +1,5 @@
-// 10 — Complaint details: status, data, images, location, and the appeal on a closed complaint
-// Updates reach the citizen on the notifications page, so no updates log here
+// 10 — Complaint details: status, data, images, location, updates with their messages, and the appeal on a closed complaint
+// Each update comes as a notification; its «عرض» opens this page to read the full message (no chat, one-way only)
 
 import { useState } from 'react'
 import { Navigate, useOutletContext, useParams } from 'react-router-dom'
@@ -11,6 +11,7 @@ import Button from '../../components/Button'
 import TextField from '../../components/TextField'
 import InfoList from '../../components/InfoList'
 import ImageGrid from '../../components/ImageGrid'
+import Timeline from '../../components/Timeline'
 import MapPlaceholder from '../../components/MapPlaceholder'
 import ComplaintLocation from '../../components/ComplaintLocation'
 import AppealsCard from '../../components/AppealsCard'
@@ -26,6 +27,7 @@ import { DATE_ONLY, daysText, formatDate } from '../../utils/formatDate'
 // Normal path of a complaint; «rejected» is shown apart
 const STATUS_PATH = ['received', 'review', 'assigned', 'in_progress', 'resolved', 'closed']
 const PATH_LABELS = STATUS_PATH.map((status) => STATUS_LABELS[status])
+const STATUS_ORDER = Object.keys(STATUS_LABELS)
 
 export default function ComplaintDetailsPage() {
   const { id } = useParams()
@@ -43,6 +45,12 @@ export default function ComplaintDetailsPage() {
   const current = STATUS_PATH.indexOf(complaint.status)
   // The fix photos come with the solution, and stay after an appeal reopens it
   const showFix = (SOLVED_STATUSES.includes(complaint.status) || complaint.closedAt) && complaint.fixImages.length > 0
+
+  // Updates up to the complaint's status, newest first, each with the officer's message if any; a rejected one never left review
+  const reached = STATUS_ORDER.indexOf(complaint.status === 'rejected' ? 'review' : complaint.status)
+  const updates = complaint.history
+    .filter((item) => STATUS_ORDER.indexOf(item.status) <= reached)
+    .map((item) => ({ title: STATUS_LABELS[item.status], time: formatDate(item.time), note: item.note }))
 
   const info = [
     { label: 'رقم الشكوى', value: <span dir="ltr">{complaint.id}</span> },
@@ -91,6 +99,9 @@ export default function ComplaintDetailsPage() {
               <ImageGrid images={complaint.fixImages} />
             </Card>
           )}
+          <Card title="تحديثات الشكوى">
+            <Timeline items={updates} />
+          </Card>
           <AppealsCard appeals={complaint.appeals} />
         </div>
         <aside className="flex flex-col gap-4">

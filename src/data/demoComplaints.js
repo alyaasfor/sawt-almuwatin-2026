@@ -70,9 +70,10 @@ export const DEMO_DETAILS = {
     { id: 2, author: person(DEMO_OFFICER), kind: 'internal', time: inDays(-2), text: 'تم الكشف الميداني، الحفرة بعمق 25 سم تقريبًا وتحتاج ردمًا وسفلتة.' },
     { id: 1, author: person(DEMO_ADMIN), kind: 'admin', time: inDays(-3), text: 'أولوية عالية لقربها من مدرسة.' },
   ],
-  // Status changes, newest first
+  // Status changes, newest first; «note» is the optional message to the citizen, sent with the update's notification
+  // Internal notes for staff live in «notes» above and never reach the citizen
   history: [
-    { status: 'in_progress', actor: person(DEMO_OFFICER), time: inDays(-2), note: 'تم الكشف الميداني.' },
+    { status: 'in_progress', actor: person(DEMO_OFFICER), time: inDays(-2), note: 'تم تحويل المشكلة إلى فريق الصيانة وسيتم العمل عليها قريبًا.' },
     { status: 'assigned', actor: person(DEMO_ADMIN), time: inDays(-3) },
     { status: 'review', actor: person(DEMO_ADMIN), time: inDays(-4) },
     { status: 'received', actor: SYSTEM, time: inDays(-4) },
