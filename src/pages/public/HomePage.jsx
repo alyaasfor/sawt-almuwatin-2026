@@ -28,7 +28,7 @@ const LINK = 'ring-1 ring-line outline-none hover:ring-forest-500 focus-visible:
 
 // Each step has its own color, as in the design
 const STEPS = [
-  { icon: UserRoundPlus, title: 'أنشئ حسابك', text: 'بالرقم الوطني والجوال', colors: 'bg-forest-700 text-white' },
+  { icon: UserRoundPlus, title: 'أنشئ حسابك', text: 'بالجوال والبريد الإلكتروني', colors: 'bg-forest-700 text-white' },
   { icon: MessageSquareText, title: 'قدّم الشكوى', text: 'النوع والوصف والصورة', colors: 'bg-forest-500 text-white' },
   { icon: MapPin, title: 'حدّد الموقع', text: 'على الخريطة أو يدويًا', colors: 'bg-wheat-400 text-white' },
   { icon: BellRing, title: 'تابع الحالة', text: 'إشعار عند كل تحديث', colors: 'bg-forest-50 text-forest-700' },
@@ -44,7 +44,7 @@ const STATS = [
 
 // Short answers to what citizens ask most
 const FAQ = [
-  { question: 'هل أحتاج حسابًا لتقديم شكوى؟', answer: 'نعم، تنشئ حسابك بالرقم الوطني والجوال حتى نرسل لك كل تحديث على شكواك.' },
+  { question: 'هل أحتاج حسابًا لتقديم شكوى؟', answer: 'نعم، تنشئ حسابك بجوالك وبريدك الإلكتروني في دقيقة، حتى نرسل لك كل تحديث على شكواك.' },
   { question: 'كيف أتابع شكواي؟', answer: 'اكتب رقم الشكوى في مربع المتابعة أعلى الصفحة، أو افتح «شكاواي» من حسابك.' },
   { question: 'كم تستغرق معالجة الشكوى؟', answer: 'تختلف حسب نوع المشكلة والقسم المختص، وتصلك رسالة عند كل تغيير في حالتها.' },
   { question: 'هل يمكنني إرفاق صور؟', answer: 'نعم، صور بصيغة JPG أو PNG، وحجم الصورة الواحدة حتى 5 ميغابايت.' },

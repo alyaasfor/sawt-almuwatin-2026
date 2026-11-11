@@ -1,5 +1,5 @@
 // 10 — Complaint details: status, data, images and location
-// Updates reach the citizen on WhatsApp, so no updates log here
+// Updates reach the citizen on the notifications page, so no updates log here
 
 import { Navigate, useOutletContext, useParams } from 'react-router-dom'
 import PageHeader from '../../layouts/PageHeader'

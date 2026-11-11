@@ -1,6 +1,6 @@
 // Admin adds a staff account, or edits one (/:id/edit); the employee changes the first password after logging in
 
-import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
@@ -37,6 +37,7 @@ const CONTACT_FIELDS = PERSON_FIELDS.filter(({ name }) => name === 'phone' || na
 export default function AccountFormPage({ role }) {
   const navigate = useNavigate()
   const { id } = useParams()
+  const [params] = useSearchParams()
   const { single, to } = ACCOUNT_PAGES[role]
   const account = DEMO_USERS.find((item) => item.id === id && item.role === role)
 
@@ -81,7 +82,7 @@ export default function AccountFormPage({ role }) {
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="grid gap-3 sm:grid-cols-2">
             {page.fields.map((field) => (
-              <TextField key={field.name} required defaultValue={account?.[field.name]} {...field} />
+              <TextField key={field.name} required defaultValue={account ? account[field.name] : (params.get(field.name) ?? undefined)} {...field} />
             ))}
           </div>
           <Button type="submit" className="self-start">

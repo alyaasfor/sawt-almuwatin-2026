@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
-import { Bell } from 'lucide-react'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
 import Avatar from '../../components/Avatar'
@@ -10,7 +9,6 @@ import Button from '../../components/Button'
 import InfoList from '../../components/InfoList'
 import TextField, { Message } from '../../components/TextField'
 import { IMAGE_TYPE_ERROR, IMAGE_TYPES } from '../../components/ImageUpload'
-import { ROLE_LINKS } from '../../constants/navigation'
 import { NEW_PASSWORD_FIELDS, PASSWORD_MISMATCH } from '../../constants/passwordFields'
 import { DEPARTMENT_NAMES } from '../../data/demoDepartments'
 import { DATE_ONLY, formatDate } from '../../utils/formatDate'
@@ -28,7 +26,7 @@ const PASSWORD_FIELDS = [
 
 // Account number per role
 const ACCOUNT_ID = {
-  citizen: { label: 'الرقم الوطني', field: 'nationalId' },
+  citizen: { label: 'رقم الحساب', field: 'id' },
   officer: { label: 'الرقم الوظيفي', field: 'id' },
   admin: { label: 'الرقم الوظيفي', field: 'id' },
 }
@@ -89,10 +87,6 @@ export default function ProfilePage() {
             <InfoList items={account} />
             {isStaff && <p className="text-label text-ink-2">بياناتك الوظيفية يعدّلها مدير النظام فقط.</p>}
           </Card>
-          <Button to={ROLE_LINKS[user.role].notifications} variant="secondary">
-            <Bell size={16} />
-            تفضيلات الإشعارات
-          </Button>
         </aside>
         <div className="flex flex-col gap-4 lg:col-span-2">
           <Card title="البيانات الشخصية">

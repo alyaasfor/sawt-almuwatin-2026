@@ -12,7 +12,6 @@ export const DEMO_CITIZEN = {
   name: `${citizen.firstName} ${citizen.lastName}`,
   subtitle: 'مواطن',
   role: 'citizen',
-  nationalId: '01020304050',
   phone: '0934321987',
   email: 'm.alhalabi@mail.com',
   joinedAt: '2025-03-12',

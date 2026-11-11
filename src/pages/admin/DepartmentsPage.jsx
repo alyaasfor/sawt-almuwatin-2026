@@ -1,6 +1,7 @@
 // 21 — Departments and officers: each department, its officers and its open complaints
 
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Building2, Plus } from 'lucide-react'
 import PageHeader from '../../layouts/PageHeader'
 import Card from '../../components/Card'
@@ -111,14 +112,22 @@ function DepartmentCard({ department, complaints, onEdit }) {
       }
     >
       {officers.length > 0 ? (
-        <ul className="flex flex-col gap-1.5 text-body text-ink">
+        <ul className="flex flex-col gap-1.5 text-body">
           {officers.map(({ id, name }) => (
-            <li key={id}>{name}</li>
+            <li key={id}>
+              <Link to={`${ADMIN_LINKS.officers}/${id}`} className="text-ink hover:text-forest-700 hover:underline">
+                {name}
+              </Link>
+            </li>
           ))}
         </ul>
       ) : (
         <p className="text-body text-umber-500">لا يوجد مسؤول — لا يمكن إسناد شكاوى لهذا القسم</p>
       )}
+      <Button to={`${ADMIN_LINKS.officers}/new?departmentId=${department.id}`} variant="link" className="self-start">
+        <Plus size={16} />
+        إضافة موظف للقسم
+      </Button>
       <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-line-2 pt-3">
         <span className={`${CHIP} bg-page text-ink-2`}>{officers.length} مسؤول</span>
         <span className={`${CHIP} bg-page text-ink-2`}>{complaints.length} شكوى مفتوحة</span>
