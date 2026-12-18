@@ -2,6 +2,8 @@
 
 import { APPEAL_DAYS } from './appeals'
 import { AUTH_LINKS, CITIZEN_LINKS } from './navigation'
+import { STATUS_LABELS } from './statuses'
+import { DATE_ONLY, formatDate } from '../utils/formatDate'
 import { normalizeArabic } from '../utils/text'
 
 // Buttons under the welcome message and under «I did not understand»
@@ -76,4 +78,15 @@ export function replyFor(text) {
 export function answerFor(intent) {
   if (intent === 'track') return { intent: 'ask-number', text: ASK_NUMBER }
   return FAQ.find((item) => item.intent === intent) ?? { intent: 'fallback', text: FALLBACK }
+}
+
+// The reply to a tracked complaint, or to a number that matches none
+export function trackText(id, complaint) {
+  if (!complaint) return { intent: 'not-found', text: `لا توجد شكوى بالرقم ${id}. تأكد من الرقم وحاول مرة أخرى.` }
+  const { title, status, createdAt } = complaint
+  return {
+    intent: 'tracked',
+    text: `الشكوى ${id} «${title}»، قُدّمت في ${formatDate(createdAt, DATE_ONLY)}، وحالتها الآن: ${STATUS_LABELS[status] ?? status}.`,
+    link: { label: 'عرض التفاصيل', to: `${CITIZEN_LINKS.complaints}/${id}` },
+  }
 }
