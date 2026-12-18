@@ -68,8 +68,10 @@ export function findComplaintId(text) {
 export function replyFor(text) {
   const clean = normalizeArabic(latinDigits(text))
   const id = findComplaintId(clean)
-  if (id) return { intent: 'track', id }
-  if (/شكوتي|شكواي|تتبع|تابع|شو صار|وين وصلت/.test(clean)) return { intent: 'ask-number', text: ASK_NUMBER }
+  const asksTracking = /شكوتي|شكواي|تتبع|تابع|شو صار|وين وصلت/.test(clean)
+  // A number is a complaint id only after «CMP», alone in the message, or with a tracking word
+  if (id && (clean.includes('cmp') || !/\p{L}/u.test(clean) || asksTracking)) return { intent: 'track', id }
+  if (asksTracking) return { intent: 'ask-number', text: ASK_NUMBER }
   const match = FAQ.find(({ keywords }) => keywords.some((word) => clean.includes(word)))
   return match ?? { intent: 'fallback', text: FALLBACK }
 }
