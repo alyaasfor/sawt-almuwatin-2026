@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import PublicHeader from './PublicHeader'
 import PublicFooter from './PublicFooter'
+import ChatBot from '../components/ChatBot'
 
 // Each page sets its own width (PAGE), so a section can span the full screen
 export default function PublicLayout() {
@@ -21,6 +22,7 @@ export default function PublicLayout() {
         <Outlet />
       </main>
       <PublicFooter />
+      <ChatBot />
     </div>
   )
 }
