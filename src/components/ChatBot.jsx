@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Bot, Send, X } from 'lucide-react'
+import { Bot, RotateCcw, Send, X } from 'lucide-react'
 import { QUICK, adminText, answerFor, citizenOpenText, officerText, replyFor, trackText } from '../constants/botReplies'
 import { getAdminSummary, getCitizenOpen, getOfficerSummary, trackComplaint } from '../services/botApi'
 
@@ -35,6 +35,19 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 // The greeting beside the closed button: shown once per visit, a moment after the page opens
 const HINT_KEY = 'chatbot-hint-seen'
 const HINT_DELAY_MS = 1500
+// The conversation is kept for this visit, so a page reload does not lose it
+const MESSAGES_KEY = 'chatbot-messages'
+const MAX_KEPT = 50
+const firstMessage = (role) => [{ from: 'bot', text: WELCOME[role], quick: true }]
+function savedMessages(role) {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(`${MESSAGES_KEY}-${role}`))
+    return Array.isArray(saved) && saved.length ? saved : firstMessage(role)
+  } catch {
+    return firstMessage(role)
+  }
+}
+
 const hintSeen = () => {
   try {
     return sessionStorage.getItem(HINT_KEY) === '1'
@@ -47,11 +60,13 @@ const hintSeen = () => {
 export default function ChatBot({ user = null }) {
   const role = user?.role ?? 'public'
   const [open, setOpen] = useState(false)
-  const [messages, setMessages] = useState([{ from: 'bot', text: WELCOME[role], quick: true }])
+  const [messages, setMessages] = useState(() => savedMessages(role))
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [hint, setHint] = useState(false)
   const listRef = useRef(null)
+  const inputRef = useRef(null)
+  const buttonRef = useRef(null)
 
   useEffect(() => {
     if (hintSeen()) return
@@ -71,6 +86,34 @@ export default function ChatBot({ user = null }) {
   function toggle() {
     hideHint()
     setOpen(!open)
+  }
+
+  function close() {
+    setOpen(false)
+    buttonRef.current?.focus()
+  }
+
+  // Esc closes the window; on larger screens the cursor waits in the message box
+  useEffect(() => {
+    if (!open) return
+    if (window.matchMedia('(min-width: 768px)').matches) inputRef.current?.focus()
+    const onKey = (event) => event.key === 'Escape' && close()
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(`${MESSAGES_KEY}-${role}`, JSON.stringify(messages.slice(-MAX_KEPT)))
+    } catch {
+      // Storage may be blocked; the conversation then lasts until the page reloads
+    }
+  }, [messages, role])
+
+  function restart() {
+    if (busy) return
+    setMessages(firstMessage(role))
+    inputRef.current?.focus()
   }
 
   // Keep the newest message in view
@@ -113,7 +156,7 @@ export default function ChatBot({ user = null }) {
   function choose(item) {
     if (busy) return
     add({ from: 'user', text: item.label })
-    respond(answerFor(item.intent))
+    respond(answerFor(item.intent, role))
   }
 
   // In the dashboards the phone has a bottom menu, so the button sits above it
@@ -139,9 +182,14 @@ export default function ChatBot({ user = null }) {
                 </span>
               </div>
             </div>
-            <button type="button" onClick={() => setOpen(false)} aria-label="إغلاق" className="rounded-btn-sm p-1 hover:bg-white/10">
-              <X size={18} />
-            </button>
+            <div className="flex gap-1">
+              <button type="button" onClick={restart} disabled={busy} aria-label="محادثة جديدة" title="محادثة جديدة" className="rounded-btn-sm p-1.5 hover:bg-white/10 disabled:opacity-50">
+                <RotateCcw size={16} />
+              </button>
+              <button type="button" onClick={close} aria-label="إغلاق" title="إغلاق (Esc)" className="rounded-btn-sm p-1.5 hover:bg-white/10">
+                <X size={18} />
+              </button>
+            </div>
           </header>
 
           <div ref={listRef} aria-live="polite" className="flex flex-1 flex-col gap-2 overflow-y-auto bg-page p-3">
@@ -187,6 +235,7 @@ export default function ChatBot({ user = null }) {
 
           <form onSubmit={send} className="flex gap-2 border-t border-line p-2">
             <input
+              ref={inputRef}
               value={text}
               onChange={(event) => setText(event.target.value)}
               aria-label="رسالتك"
@@ -219,6 +268,7 @@ export default function ChatBot({ user = null }) {
         )}
 
         <button
+          ref={buttonRef}
           type="button"
           onClick={toggle}
           aria-label={open ? 'إغلاق المساعد' : 'فتح مساعد صوت المواطن الذكي'}
