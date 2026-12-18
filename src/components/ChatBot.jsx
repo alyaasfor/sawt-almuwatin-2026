@@ -451,7 +451,7 @@ export default function ChatBot({ user = null }) {
         </section>
       )}
 
-      <div className="flex items-center gap-3">
+      <div className="flex flex-col items-end gap-2">
         {hint && !open && (
           <div className={`relative flex max-w-[16rem] items-start gap-1 overflow-hidden rounded-card rounded-ee-check bg-white py-2.5 ps-3.5 pe-1 glow-gold ${MOTION}`}>
             <Shine />
@@ -468,31 +468,40 @@ export default function ChatBot({ user = null }) {
           </div>
         )}
 
-        <span className="relative flex size-17 shrink-0 items-center justify-center">
-          {!open && <span aria-hidden="true" className="absolute inset-0 animate-glow-spin rounded-full light-ring motion-reduce:animate-none" />}
-          {hint && !open && <span aria-hidden="true" className="absolute inset-1 animate-halo rounded-full bg-wheat-400 motion-reduce:hidden" />}
+        {open ? (
           <button
             ref={buttonRef}
             type="button"
             onClick={toggle}
-            aria-label={open ? 'إغلاق المساعد' : 'فتح مساعد صوت المواطن الذكي'}
-            aria-expanded={open}
-            className="relative flex size-15 items-center justify-center rounded-full chat-night text-white shadow-float outline-none transition hover:scale-105 hover:glow-gold focus-visible:shadow-focus active:scale-95 motion-reduce:transition-none"
+            aria-label="إغلاق المساعد"
+            aria-expanded="true"
+            className="flex size-13 animate-fade items-center justify-center rounded-full chat-night text-white shadow-float outline-none transition hover:scale-105 hover:glow-gold focus-visible:shadow-focus active:scale-95 motion-reduce:animate-none motion-reduce:transition-none"
           >
-            {open ? (
-              <X size={26} className="animate-fade motion-reduce:animate-none" />
-            ) : (
-              <span className="flex size-11 items-center justify-center rounded-full bg-white">
-                <img src={logoMark} alt="" className="size-8" />
-              </span>
-            )}
-            {!open && (
-              <span className="absolute -end-0.5 -top-0.5 flex size-4.5 items-center justify-center rounded-full border-2 border-white bg-wheat-400">
-                <Sparkles size={9} className="text-forest-900" />
-              </span>
-            )}
+            <X size={24} />
           </button>
-        </span>
+        ) : (
+          <button
+            ref={buttonRef}
+            type="button"
+            onClick={toggle}
+            aria-label="فتح مساعد صوت المواطن الذكي"
+            aria-expanded="false"
+            className="relative flex animate-fade items-center gap-2.5 overflow-hidden rounded-full chat-night py-2 ps-2 pe-5 text-white shadow-float glow-gold outline-none transition hover:-translate-y-0.5 focus-visible:shadow-focus active:scale-95 motion-reduce:animate-none motion-reduce:transition-none"
+          >
+            <Shine />
+            <span className="relative flex size-11 shrink-0 items-center justify-center">
+              <span aria-hidden="true" className="absolute inset-0 animate-glow-spin rounded-full light-ring motion-reduce:animate-none" />
+              <span className="relative flex size-10 items-center justify-center rounded-full bg-white">
+                <img src={logoMark} alt="" className="size-7" />
+              </span>
+            </span>
+            <span className="relative flex flex-col text-start leading-tight">
+              <b className="text-body">اسألني</b>
+              <span className="text-caption text-hero-text">مساعدك الذكي</span>
+            </span>
+            <Sparkles size={16} className="relative animate-twinkle text-wheat-400 motion-reduce:animate-none" />
+          </button>
+        )}
       </div>
     </div>
   )
