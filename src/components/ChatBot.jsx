@@ -3,13 +3,28 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Bot, Send, X } from 'lucide-react'
-import { QUICK, answerFor, replyFor, trackText } from '../constants/botReplies'
-import { trackComplaint } from '../services/botApi'
+import { QUICK, adminText, answerFor, citizenOpenText, officerText, replyFor, trackText } from '../constants/botReplies'
+import { getAdminSummary, getCitizenOpen, getOfficerSummary, trackComplaint } from '../services/botApi'
 
+// First message and the greeting beside the closed button, per role; public = not logged in
 const WELCOME = {
-  from: 'bot',
-  text: 'أهلًا بك 👋 أنا مساعد صوت المواطن الذكي.\nأساعدك تتابع شكواك، وأعرّفك بخطوات التقديم والاعتراض. كيف أقدر أساعدك اليوم؟',
-  quick: true,
+  public: 'أهلًا بك 👋 أنا مساعد صوت المواطن الذكي.\nأساعدك تتابع شكواك، وأعرّفك بخطوات التقديم والاعتراض. كيف أقدر أساعدك اليوم؟',
+  citizen: 'أهلًا بك 👋 أنا مساعد صوت المواطن الذكي.\nأقدر أعرض لك شكاواك المفتوحة، أو أجاوبك عن التقديم والاعتراض.',
+  officer: 'أهلًا بك 👋 أنا مساعد صوت المواطن الذكي.\nأعرض لك شكاواك المسندة والمتأخرة منها، لتعرف من وين تبدأ.',
+  admin: 'أهلًا بك 👋 أنا مساعد صوت المواطن الذكي.\nأعطيك ملخص اليوم عن النظام كله بضغطة.',
+}
+const HINT = {
+  public: '{HINT[role]}',
+  citizen: 'اسألني عن شكاواك المفتوحة',
+  officer: 'اسألني: شو عندي اليوم؟',
+  admin: 'اسألني عن ملخص اليوم',
+}
+
+// Replies built from the logged-in user's data
+const LOADERS = {
+  'my-open': (user) => getCitizenOpen(user.id).then(citizenOpenText),
+  'officer-today': (user) => getOfficerSummary(user.id).then(officerText),
+  'admin-daily': () => getAdminSummary().then(adminText),
 }
 const OFFLINE = 'تعذّر الاتصال الآن، حاول بعد قليل.'
 
@@ -28,9 +43,11 @@ const hintSeen = () => {
   }
 }
 
-export default function ChatBot() {
+// user = the logged-in account in the dashboards; none on the public pages
+export default function ChatBot({ user = null }) {
+  const role = user?.role ?? 'public'
   const [open, setOpen] = useState(false)
-  const [messages, setMessages] = useState([WELCOME])
+  const [messages, setMessages] = useState([{ from: 'bot', text: WELCOME[role], quick: true }])
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [hint, setHint] = useState(false)
@@ -64,11 +81,15 @@ export default function ChatBot() {
   const add = (message) => setMessages((list) => [...list, message])
 
   async function respond(reply) {
+    const load =
+      reply.intent === 'track'
+        ? () => trackComplaint(reply.id).then((complaint) => trackText(reply.id, complaint, role))
+        : LOADERS[reply.intent] && (() => LOADERS[reply.intent](user))
     setBusy(true)
     try {
-      if (reply.intent === 'track') {
-        const [complaint] = await Promise.all([trackComplaint(reply.id), wait(TYPING_MS)])
-        add({ from: 'bot', ...trackText(reply.id, complaint) })
+      if (load) {
+        const [answer] = await Promise.all([load(), wait(TYPING_MS)])
+        add({ from: 'bot', ...answer })
       } else {
         await wait(TYPING_MS)
         add({ from: 'bot', text: reply.text, link: reply.link, quick: reply.intent === 'fallback' })
@@ -86,7 +107,7 @@ export default function ChatBot() {
     if (!value || busy) return
     add({ from: 'user', text: value })
     setText('')
-    respond(replyFor(value))
+    respond(replyFor(value, role))
   }
 
   function choose(item) {
@@ -95,12 +116,15 @@ export default function ChatBot() {
     respond(answerFor(item.intent))
   }
 
+  // In the dashboards the phone has a bottom menu, so the button sits above it
+  const place = user ? 'bottom-20' : 'bottom-4'
+
   return (
-    <div className="fixed end-4 bottom-4 z-40 flex flex-col items-end gap-3 md:end-6 md:bottom-6">
+    <div className={`fixed end-4 z-40 flex flex-col items-end gap-3 md:end-6 md:bottom-6 ${place}`}>
       {open && (
         <section
           aria-label="مساعد صوت المواطن الذكي"
-          className="flex h-[30rem] max-h-[calc(100dvh-7rem)] w-[22rem] max-w-[calc(100vw-2rem)] animate-fade flex-col overflow-hidden rounded-modal bg-white shadow-modal ring-1 ring-line motion-reduce:animate-none"
+          className="flex h-[30rem] max-h-[calc(100dvh-11rem)] md:max-h-[calc(100dvh-7rem)] w-[22rem] max-w-[calc(100vw-2rem)] animate-fade flex-col overflow-hidden rounded-modal bg-white shadow-modal ring-1 ring-line motion-reduce:animate-none"
         >
           <header className="flex items-center justify-between bg-forest-700 px-4 py-3 text-white">
             <div className="flex items-center gap-3">
@@ -137,7 +161,7 @@ export default function ChatBot() {
                 </p>
                 {message.quick && (
                   <div className="flex flex-wrap gap-2">
-                    {QUICK.map((item) => (
+                    {QUICK[role].map((item) => (
                       <button
                         key={item.intent}
                         type="button"
@@ -186,7 +210,7 @@ export default function ChatBot() {
           <div className="flex max-w-[15rem] animate-fade items-start gap-1 rounded-card bg-white py-2 ps-3 pe-1 shadow-float ring-1 ring-line motion-reduce:animate-none">
             <button type="button" onClick={toggle} className="text-start text-label text-ink-2">
               <b className="block text-body text-forest-700">أهلًا 👋 أنا مساعدك الذكي</b>
-              اسألني عن شكواك أو عن أي خطوة
+              {HINT[role]}
             </button>
             <button type="button" onClick={hideHint} aria-label="إخفاء الترحيب" className="rounded-btn-sm p-1 text-placeholder hover:text-ink">
               <X size={14} />
