@@ -145,6 +145,12 @@
   --animate-logo: logo-in 2.5s ease-out both;
   --animate-drawer: drawer-in 250ms ease-out;
   --animate-fade: fade-in 200ms ease-out;
+  /* Chat assistant: window, messages, typing dots, attention ring */
+  --animate-chat-in: chat-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-chat-out: chat-out 160ms ease-in forwards;
+  --animate-msg-in: msg-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-typing: typing 1.2s ease-in-out infinite;
+  --animate-halo: halo 2.4s ease-out infinite;
   @keyframes load {
     from { width: 0; }
     to { width: 100%; }
@@ -170,6 +176,44 @@
   @keyframes fade-in {
     from {
       opacity: 0;
+    }
+  }
+  @keyframes chat-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.94);
+    }
+  }
+  @keyframes chat-out {
+    to {
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+    }
+  }
+  @keyframes msg-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes typing {
+    0%, 60%, 100% {
+      opacity: 0.35;
+      transform: translateY(0);
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(-4px);
+    }
+  }
+  @keyframes halo {
+    0% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.6);
     }
   }
 }
