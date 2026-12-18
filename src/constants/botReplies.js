@@ -66,6 +66,81 @@ const STATUSES_TEXT = [
   '• مرفوضة: خارج الاختصاص أو مكررة، مع ذكر السبب للمواطن',
 ].join('\n')
 
+// Everyday talk: greetings, thanks, how are you, goodbye; a reply list gives a different answer each time
+const SMALL_TALK = [
+  {
+    intent: 'bye',
+    keywords: ['مع السلامه', 'باي', 'الله معك', 'يلا سلام', 'تصبح علي خير'],
+    text: ['الله معك 👋 بخدمتك أي وقت.', 'مع السلامة 🌿 نتمنى لك يومًا جميلًا.', 'بأمان الله 🤍 إذا احتجت شي، أنا هون.'],
+  },
+  {
+    intent: 'salam',
+    keywords: ['السلام عليكم', 'سلام عليكم', 'سلام'],
+    text: ['وعليكم السلام ورحمة الله وبركاته 🌿\nأهلًا وسهلًا، كيف أقدر أساعدك؟', 'وعليكم السلام ورحمة الله 🤍\nنوّرت، شو بتحتاج اليوم؟'],
+    quick: true,
+  },
+  {
+    intent: 'morning',
+    keywords: ['صباح الخير', 'صباحو', 'صباح النور'],
+    text: ['صباح النور والسرور ☀️\nكيف أقدر أساعدك اليوم؟', 'صباح الورد 🌷 أهلًا فيك، شو بتحتاج؟'],
+    quick: true,
+  },
+  {
+    intent: 'evening',
+    keywords: ['مساء الخير', 'مسا الخير', 'مسائو', 'مساء النور'],
+    text: ['مساء النور 🌙\nكيف أقدر أساعدك؟', 'مساء الورد 🌷 أهلًا فيك، شو بتحتاج؟'],
+    quick: true,
+  },
+  {
+    intent: 'occasion',
+    keywords: ['رمضان كريم', 'رمضان مبارك', 'عيد مبارك', 'كل عام وانتم بخير', 'جمعه مباركه'],
+    text: ['وعليك تنعاد بالخير والبركة 🌙✨\nكيف أقدر أساعدك؟', 'علينا وعليك بالخير 🤍 كل عام وأنت بخير.'],
+  },
+  {
+    intent: 'how-are-you',
+    keywords: ['كيفك', 'كيف حالك', 'شلونك', 'كيف الحال', 'شو اخبارك', 'كيفكم'],
+    text: ['الحمد لله بخير، شكرًا لسؤالك 😊 إنت كيفك؟\nإذا عندك أي سؤال عن شكواك، أنا جاهز.', 'تمام والحمد لله 🌿 ودائمًا جاهز لخدمتك. شو بتحتاج؟'],
+  },
+  {
+    intent: 'thanks',
+    keywords: ['شكرا', 'مشكور', 'يعطيك العافيه', 'تسلم', 'ممنون', 'الله يعطيك'],
+    text: ['العفو، هذا واجبنا 🌿', 'الله يعافيك 🌷 بخدمتك أي وقت.', 'تسلم إنت 🤍 إذا احتجت شي تاني أنا هون.'],
+  },
+  {
+    intent: 'ok',
+    keywords: ['اوك', 'ok', 'طيب', 'ماشي', 'تمام شكرا'],
+    text: ['تمام 👍 إذا احتجت أي شي، أنا هون.', 'ممتاز 🌿 بخدمتك.'],
+  },
+  {
+    intent: 'praise',
+    keywords: ['شاطر', 'برافو', 'ممتاز', 'رائع', 'حلو', 'عاش'],
+    text: ['شكرًا لك! 😊 يسعدني أكون مفيد.', 'كلك ذوق 🌷 هدفنا نسهّل عليك.'],
+  },
+  {
+    intent: 'human',
+    keywords: ['انت بوت', 'انت روبوت', 'انت انسان', 'بدي موظف', 'احكي مع', 'موظف حقيقي', 'بدي انسان'],
+    text: 'أنا مساعد آلي 🤖 بجاوب فورًا على أسئلة المنصة.\nإذا بدك تحكي مع موظف من البلدية: الرقم الموحّد 940، من الأحد إلى الخميس، 8 صباحًا – 2 ظهرًا.',
+  },
+  {
+    intent: 'upset',
+    keywords: ['زعلان', 'معصب', 'مستاء', 'ما حدا رد', 'ما حدا عم يرد', 'مهملين', 'سيء', 'زفت'],
+    text: 'معك حق تنزعج 🙏 ونحنا هون لنساعدك.\nإذا شكواك انغلقت وما انحلت المشكلة، فيك تقدّم اعتراض خلال 15 يومًا. وإذا تأخرت، تواصل معنا على 940.',
+    link: { label: 'شكاواي', to: CITIZEN_LINKS.complaints },
+  },
+  {
+    intent: 'fine',
+    keywords: ['الحمد لله', 'منيح', 'بخير', 'تمام', 'كويس'],
+    text: ['الحمد لله دايمًا 🌿 كيف أقدر أساعدك؟', 'يارب دايمًا بخير 🤍 شو بتحتاج اليوم؟'],
+    quick: true,
+  },
+  {
+    intent: 'hello',
+    keywords: ['مرحبا', 'مرحبتين', 'هلا', 'اهلين', 'اهلا', 'هاي', 'hello'],
+    text: ['مرحبتين 😊 أهلًا وسهلًا!\nكيف أقدر أساعدك اليوم؟', 'أهلين فيك 🌿 نوّرت!\nشو بتحتاج؟', 'هلا والله 👋 كيف أقدر أساعدك؟'],
+    quick: true,
+  },
+].map((item) => ({ ...item, staff: true, plain: true }))
+
 // Answers for everyone; a keyword is matched after normalizeArabic, so write it without hamza or ta marbuta
 // question = its name in «كل الأسئلة»; early = checked before the tracking words; staff = also for officers and admins
 const FAQ = [
@@ -75,7 +150,9 @@ const FAQ = [
     early: true,
     staff: true,
     keywords: ['حريق', 'اسعاف', 'طوارئ', 'طارئ', 'حادث', 'شرطه', 'دفاع مدني', 'نجده'],
-    text: '🚨 المنصة ليست للحالات الطارئة. اتصل فورًا:\n• الدفاع المدني 113\n• الإسعاف 110\n• الشرطة 112',
+    text: '🚨 سلامتك أولًا! المنصة ليست للحالات الطارئة، اتصل فورًا:\n• الدفاع المدني 113\n• الإسعاف 110\n• الشرطة 112',
+    tone: 'alert',
+    plain: true,
   },
   {
     intent: 'rejected',
@@ -193,6 +270,7 @@ const FAQ = [
     staff: true,
     keywords: ['معاني الحالات', 'الحالات', 'معني', 'شو يعني'],
     text: STATUSES_TEXT,
+    plain: true,
   },
   {
     intent: 'privacy',
@@ -209,19 +287,7 @@ const FAQ = [
     link: { label: 'تواصل معنا', to: '/#contact' },
   },
   { intent: 'menu', staff: true, keywords: ['شو بتعرف', 'شو فيك', 'الاسئله', 'اسئله', 'قائمه', 'ساعدني', 'مساعده'], menu: true },
-  {
-    intent: 'thanks',
-    staff: true,
-    keywords: ['شكرا', 'مشكور', 'يعطيك العافيه', 'تسلم', 'ممنون'],
-    text: 'العفو 🌿 إذا احتجت أي شي، أنا هون.',
-  },
-  {
-    intent: 'hello',
-    staff: true,
-    keywords: ['مرحبا', 'السلام عليكم', 'سلام', 'هلا', 'اهلين', 'صباح الخير', 'مسا الخير', 'مساء الخير'],
-    text: 'أهلًا وسهلًا 🌿 كيف أقدر أساعدك؟',
-    quick: true,
-  },
+  ...SMALL_TALK,
 ]
 
 // Work questions for staff; searched before the answers above, so a staff meaning wins
@@ -388,10 +454,20 @@ const SPECIAL_QUESTIONS = {
   'admin-daily': 'ملخص اليوم',
 }
 
-const ASK_NUMBER = 'اكتب رقم الشكوى، مثل CMP-004817، أو أرقامه فقط مثل 4817.'
-const FALLBACK = 'ما فهمت سؤالك تمامًا 🤔 جرّب كلمات أبسط، أو اختر من الأزرار:'
+const ASK_NUMBER = 'أكيد! 🔎 اكتب لي رقم الشكوى، مثل CMP-004817، أو أرقامه فقط مثل 4817.'
+const FALLBACK = 'ما فهمت عليك تمامًا 🙈\nممكن تكتبها بكلمات تانية؟ أو اختار من هون 👇'
 
 const isStaff = (role) => role === 'officer' || role === 'admin'
+
+// A friendly start for written answers; everyday talk, emergency and lists keep their own words
+const WARM = ['أكيد 😊', 'تكرم عينك 🌿', 'من عيوني 🌷', 'بكل سرور ✨', 'ولا يهمك 👌']
+const pick = (list) => list[Math.floor(Math.random() * list.length)]
+
+// The words of a reply: one of its versions, with a friendly start when it is a written answer
+export function say(reply) {
+  const text = Array.isArray(reply.text) ? pick(reply.text) : reply.text
+  return reply.question && !reply.plain ? `${pick(WARM)}\n${text}` : text
+}
 
 // The answers a role can get: its work answers first, then the shared ones
 const answersFor = (role) => [...(STAFF_FAQ[role] ?? []), ...FAQ.filter((item) => !isStaff(role) || item.staff)]
@@ -437,11 +513,12 @@ export function answerFor(intent, role = 'public') {
 
 // The reply to a tracked complaint, or to a number that matches none
 export function trackText(id, complaint, role = 'public') {
-  if (!complaint) return { intent: 'not-found', text: `لا توجد شكوى بالرقم ${id}. تأكد من الرقم وحاول مرة أخرى.` }
+  if (!complaint) return { intent: 'not-found', text: `ما لقيت شكوى بالرقم ${id} 🤔\nتأكد من الرقم وجرّب مرة تانية.` }
   const { title, status, createdAt } = complaint
   return {
     intent: 'tracked',
-    text: `الشكوى ${id} «${title}»، قُدّمت في ${formatDate(createdAt, DATE_ONLY)}، وحالتها الآن: ${STATUS_LABELS[status] ?? status}.`,
+    text: `لقيتها! 🎯 الشكوى ${id} «${title}»، حالتها الآن: ${STATUS_LABELS[status] ?? status}.`,
+    card: { id, title, status, date: formatDate(createdAt, DATE_ONLY) },
     link: { label: 'عرض التفاصيل', to: `${(ROLE_LINKS[role] ?? CITIZEN_LINKS).complaints}/${id}` },
   }
 }
@@ -456,26 +533,40 @@ const dueText = (dueDate) => {
 
 // Citizen: their complaints that are not finished
 export function citizenOpenText(complaints) {
-  if (!complaints.length) return { text: 'ما عندك شكاوى مفتوحة الآن 👌', link: { label: 'تقديم شكوى', to: CITIZEN_LINKS.newComplaint } }
-  const list = complaints.map(({ id, title, status }) => `• ${id}: ${title} — ${STATUS_LABELS[status] ?? status}`).join('\n')
-  return { text: `شكاواك المفتوحة (${complaints.length}):\n${list}`, link: { label: 'شكاواي', to: CITIZEN_LINKS.complaints } }
+  if (!complaints.length) return { text: 'ما عندك شكاوى مفتوحة الآن 👌 كل شي تمام!', link: { label: 'تقديم شكوى', to: CITIZEN_LINKS.newComplaint } }
+  return {
+    text: `هي شكاواك المفتوحة (${complaints.length}) 👇`,
+    items: complaints.map(({ id, title, status }) => ({ id, title, status })),
+    link: { label: 'شكاواي', to: CITIZEN_LINKS.complaints },
+  }
 }
 
 // Officer: their open complaints, the nearest due date first
 export function officerText({ open, late, first }) {
-  if (!open) return { text: 'ما عندك شكاوى مفتوحة اليوم 👌' }
-  const list = first.map(({ id, title, dueDate }) => `• ${id}: ${title} (${dueText(dueDate)})`).join('\n')
+  if (!open) return { text: 'ما عندك شكاوى مفتوحة اليوم 👌 يعطيك العافية!' }
   return {
-    text: `شكاواك المفتوحة: ${open}، والمتأخرة منها: ${late}.\nالأولى بالمتابعة:\n${list}`,
+    text: late ? 'هذا ملخص شغلك اليوم 👇 ابدأ بالمتأخرة.' : 'هذا ملخص شغلك اليوم 👇 كل شي ضمن المهلة، برافو!',
+    stats: [
+      { label: 'مفتوحة', value: open },
+      { label: 'متأخرة', value: late, alert: late > 0 },
+    ],
+    items: first.map(({ id, title, dueDate }) => ({ id, title, note: dueText(dueDate), alert: daysLeft(dueDate) < 0 })),
     link: { label: 'الشكاوى المسندة إليّ', to: ROLE_LINKS.officer.complaints },
   }
 }
 
 // Admin: today's picture of the whole system
 export function adminText({ newToday, waiting, late, appealsToday, byDepartment }) {
-  const departments = byDepartment.map(({ name, open }) => `• ${name}: ${open}`).join('\n')
   return {
-    text: `ملخص اليوم:\n• شكاوى جديدة اليوم: ${newToday}\n• بانتظار المراجعة والتحويل: ${waiting}\n• متأخرة عن المهلة: ${late}\n• اعتراضات اليوم: ${appealsToday}\nالمفتوحة حسب القسم:\n${departments}`,
+    text: 'هذا ملخص النظام اليوم 👇',
+    stats: [
+      { label: 'جديدة اليوم', value: newToday },
+      { label: 'بانتظار الإسناد', value: waiting },
+      { label: 'متأخرة', value: late, alert: late > 0 },
+      { label: 'اعتراضات اليوم', value: appealsToday },
+    ],
+    title: 'المفتوحة حسب القسم',
+    items: byDepartment.map(({ name, open }) => ({ title: name, note: `${open} مفتوحة` })),
     link: { label: 'إدارة الشكاوى', to: ROLE_LINKS.admin.complaints },
   }
 }
