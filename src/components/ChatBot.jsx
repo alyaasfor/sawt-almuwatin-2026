@@ -2,11 +2,15 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MessageCircle, Send, X } from 'lucide-react'
+import { Bot, MessageCircle, Send, X } from 'lucide-react'
 import { QUICK, answerFor, replyFor, trackText } from '../constants/botReplies'
 import { trackComplaint } from '../services/botApi'
 
-const WELCOME = { from: 'bot', text: 'أهلًا بك في صوت المواطن، كيف أقدر أساعدك؟', quick: true }
+const WELCOME = {
+  from: 'bot',
+  text: 'أهلًا بك 👋 أنا مساعد صوت المواطن الذكي.\nأساعدك تتابع شكواك، وأعرّفك بخطوات التقديم والاعتراض. كيف أقدر أساعدك اليوم؟',
+  quick: true,
+}
 const OFFLINE = 'تعذّر الاتصال الآن، حاول بعد قليل.'
 
 // A short pause before each reply, so the assistant feels like it is typing
@@ -63,11 +67,22 @@ export default function ChatBot() {
     <div className="fixed end-4 bottom-4 z-40 flex flex-col items-end gap-3 md:end-6 md:bottom-6">
       {open && (
         <section
-          aria-label="مساعد صوت المواطن"
+          aria-label="مساعد صوت المواطن الذكي"
           className="flex h-[30rem] max-h-[calc(100dvh-7rem)] w-[22rem] max-w-[calc(100vw-2rem)] animate-fade flex-col overflow-hidden rounded-modal bg-white shadow-modal ring-1 ring-line motion-reduce:animate-none"
         >
           <header className="flex items-center justify-between bg-forest-700 px-4 py-3 text-white">
-            <b className="text-h4">مساعد صوت المواطن</b>
+            <div className="flex items-center gap-3">
+              <span className="flex size-10 items-center justify-center rounded-full bg-wheat-400 text-forest-900">
+                <Bot size={22} />
+              </span>
+              <div>
+                <b className="block text-h4">مساعد صوت المواطن الذكي</b>
+                <span className="flex items-center gap-1.5 text-caption text-white/80">
+                  <span className="size-2 rounded-full bg-wheat-400" />
+                  جاهز لمساعدتك
+                </span>
+              </div>
+            </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="إغلاق" className="rounded-btn-sm p-1 hover:bg-white/10">
               <X size={18} />
             </button>
