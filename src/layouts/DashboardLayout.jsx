@@ -5,6 +5,7 @@ import { Outlet, useNavigate } from 'react-router-dom'
 import Sidebar from './Sidebar'
 import Topbar from './Topbar'
 import BottomNav from './BottomNav'
+import ChatBot from '../components/ChatBot'
 import { AUTH_LINKS } from '../constants/navigation'
 
 export default function DashboardLayout({ user: account, notifications: initialNotifications }) {
@@ -54,6 +55,7 @@ export default function DashboardLayout({ user: account, notifications: initialN
         </main>
         <BottomNav role={user.role} onMoreClick={openDrawer} />
       </div>
+      <ChatBot user={user} />
     </div>
   )
 }
