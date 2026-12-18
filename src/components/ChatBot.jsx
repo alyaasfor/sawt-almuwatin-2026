@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Bot, MessageCircle, Send, X } from 'lucide-react'
+import { Bot, Send, X } from 'lucide-react'
 import { QUICK, answerFor, replyFor, trackText } from '../constants/botReplies'
 import { trackComplaint } from '../services/botApi'
 
@@ -17,12 +17,44 @@ const OFFLINE = 'تعذّر الاتصال الآن، حاول بعد قليل.'
 const TYPING_MS = 700
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
+// The greeting beside the closed button: shown once per visit, a moment after the page opens
+const HINT_KEY = 'chatbot-hint-seen'
+const HINT_DELAY_MS = 1500
+const hintSeen = () => {
+  try {
+    return sessionStorage.getItem(HINT_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
 export default function ChatBot() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState([WELCOME])
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
+  const [hint, setHint] = useState(false)
   const listRef = useRef(null)
+
+  useEffect(() => {
+    if (hintSeen()) return
+    const timer = setTimeout(() => setHint(true), HINT_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [])
+
+  function hideHint() {
+    setHint(false)
+    try {
+      sessionStorage.setItem(HINT_KEY, '1')
+    } catch {
+      // Private browsing may block storage; the greeting then shows again next visit
+    }
+  }
+
+  function toggle() {
+    hideHint()
+    setOpen(!open)
+  }
 
   // Keep the newest message in view
   useEffect(() => {
@@ -149,15 +181,31 @@ export default function ChatBot() {
         </section>
       )}
 
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        aria-label={open ? 'إغلاق المساعد' : 'فتح المساعد'}
-        aria-expanded={open}
-        className="flex size-14 items-center justify-center rounded-full bg-forest-700 text-white shadow-float outline-none hover:bg-forest-900 focus-visible:shadow-focus"
-      >
-        {open ? <X size={24} /> : <MessageCircle size={26} />}
-      </button>
+      <div className="flex items-center gap-3">
+        {hint && !open && (
+          <div className="flex max-w-[15rem] animate-fade items-start gap-1 rounded-card bg-white py-2 ps-3 pe-1 shadow-float ring-1 ring-line motion-reduce:animate-none">
+            <button type="button" onClick={toggle} className="text-start text-label text-ink-2">
+              <b className="block text-body text-forest-700">أهلًا 👋 أنا مساعدك الذكي</b>
+              اسألني عن شكواك أو عن أي خطوة
+            </button>
+            <button type="button" onClick={hideHint} aria-label="إخفاء الترحيب" className="rounded-btn-sm p-1 text-placeholder hover:text-ink">
+              <X size={14} />
+            </button>
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={open ? 'إغلاق المساعد' : 'فتح مساعد صوت المواطن الذكي'}
+          aria-expanded={open}
+          className="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-forest-700 text-white shadow-float outline-none hover:bg-forest-900 focus-visible:shadow-focus"
+        >
+          {hint && !open && <span className="absolute inset-0 animate-ping rounded-full bg-forest-500 opacity-30 motion-reduce:hidden" />}
+          {open ? <X size={24} /> : <Bot size={28} />}
+          {!open && <span className="absolute -top-0.5 -end-0.5 size-3.5 rounded-full border-2 border-white bg-wheat-400" />}
+        </button>
+      </div>
     </div>
   )
 }
