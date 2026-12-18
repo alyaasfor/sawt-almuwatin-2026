@@ -9,6 +9,10 @@ import { trackComplaint } from '../services/botApi'
 const WELCOME = { from: 'bot', text: 'أهلًا بك في صوت المواطن، كيف أقدر أساعدك؟', quick: true }
 const OFFLINE = 'تعذّر الاتصال الآن، حاول بعد قليل.'
 
+// A short pause before each reply, so the assistant feels like it is typing
+const TYPING_MS = 700
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
 export default function ChatBot() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState([WELCOME])
@@ -18,19 +22,21 @@ export default function ChatBot() {
 
   // Keep the newest message in view
   useEffect(() => {
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight })
-  }, [messages, open])
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' })
+  }, [messages, busy, open])
 
   const add = (message) => setMessages((list) => [...list, message])
 
   async function respond(reply) {
-    if (reply.intent !== 'track') {
-      add({ from: 'bot', text: reply.text, link: reply.link, quick: reply.intent === 'fallback' })
-      return
-    }
     setBusy(true)
     try {
-      add({ from: 'bot', ...trackText(reply.id, await trackComplaint(reply.id)) })
+      if (reply.intent === 'track') {
+        const [complaint] = await Promise.all([trackComplaint(reply.id), wait(TYPING_MS)])
+        add({ from: 'bot', ...trackText(reply.id, complaint) })
+      } else {
+        await wait(TYPING_MS)
+        add({ from: 'bot', text: reply.text, link: reply.link, quick: reply.intent === 'fallback' })
+      }
     } catch {
       add({ from: 'bot', text: OFFLINE })
     } finally {
@@ -48,6 +54,7 @@ export default function ChatBot() {
   }
 
   function choose(item) {
+    if (busy) return
     add({ from: 'user', text: item.label })
     respond(answerFor(item.intent))
   }
@@ -68,7 +75,7 @@ export default function ChatBot() {
 
           <div ref={listRef} aria-live="polite" className="flex flex-1 flex-col gap-2 overflow-y-auto bg-page p-3">
             {messages.map((message, index) => (
-              <div key={index} className={`flex flex-col gap-2 ${message.from === 'user' ? 'items-end' : 'items-start'}`}>
+              <div key={index} className={`flex animate-fade flex-col gap-2 motion-reduce:animate-none ${message.from === 'user' ? 'items-end' : 'items-start'}`}>
                 <p
                   className={`max-w-[85%] rounded-card px-3 py-2 text-body whitespace-pre-line ${
                     message.from === 'user' ? 'bg-forest-500 text-white' : 'bg-white text-ink ring-1 ring-line'
@@ -88,7 +95,8 @@ export default function ChatBot() {
                         key={item.intent}
                         type="button"
                         onClick={() => choose(item)}
-                        className="rounded-full border border-wheat-400 bg-white px-3 py-1 text-label text-forest-700 hover:bg-wheat-50"
+                        disabled={busy}
+                        className="rounded-full border border-wheat-400 bg-white px-3 py-1 text-label text-forest-700 transition-colors hover:bg-wheat-50 disabled:opacity-50"
                       >
                         {item.label}
                       </button>
@@ -97,7 +105,13 @@ export default function ChatBot() {
                 )}
               </div>
             ))}
-            {busy && <p className="text-label text-placeholder">يكتب…</p>}
+            {busy && (
+              <div role="status" aria-label="المساعد يكتب" className="flex w-fit animate-fade gap-1 rounded-card bg-white px-4 py-3 ring-1 ring-line">
+                {[0, 150, 300].map((delay) => (
+                  <span key={delay} style={{ animationDelay: `${delay}ms` }} className="size-1.5 animate-bounce rounded-full bg-forest-500 motion-reduce:animate-none" />
+                ))}
+              </div>
+            )}
           </div>
 
           <form onSubmit={send} className="flex gap-2 border-t border-line p-2">
