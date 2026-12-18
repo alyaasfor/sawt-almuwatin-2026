@@ -113,7 +113,7 @@ export default function ChatBot({ user = null }) {
   function choose(item) {
     if (busy) return
     add({ from: 'user', text: item.label })
-    respond(answerFor(item.intent))
+    respond(answerFor(item.intent, role))
   }
 
   // In the dashboards the phone has a bottom menu, so the button sits above it
