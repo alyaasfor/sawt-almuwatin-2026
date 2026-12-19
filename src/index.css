@@ -145,15 +145,11 @@
   --animate-logo: logo-in 2.5s ease-out both;
   --animate-drawer: drawer-in 250ms ease-out;
   --animate-fade: fade-in 200ms ease-out;
-  /* Chat assistant: window, messages, typing dots, attention ring */
+  /* Chat assistant: window, messages, typing dots */
   --animate-chat-in: chat-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-chat-out: chat-out 160ms ease-in forwards;
   --animate-msg-in: msg-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-typing: typing 1.2s ease-in-out infinite;
-  --animate-halo: halo 2.4s ease-out infinite;
-  --animate-glow-spin: glow-spin 4s linear infinite;
-  --animate-shine: shine 4s ease-in-out infinite;
-  --animate-twinkle: twinkle 2.4s ease-in-out infinite;
   @keyframes load {
     from { width: 0; }
     to { width: 100%; }
@@ -209,74 +205,12 @@
       transform: translateY(-4px);
     }
   }
-  @keyframes glow-spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  @keyframes shine {
-    0% {
-      transform: translateX(-130%);
-    }
-    55%, 100% {
-      transform: translateX(130%);
-    }
-  }
-  @keyframes twinkle {
-    0%, 100% {
-      opacity: 0.35;
-      transform: scale(0.8);
-    }
-    50% {
-      opacity: 1;
-      transform: scale(1.1);
-    }
-  }
-  @keyframes halo {
-    0% {
-      opacity: 0.45;
-      transform: scale(1);
-    }
-    100% {
-      opacity: 0;
-      transform: scale(1.6);
-    }
-  }
 }
 
 /* Eight-point star pattern; the element's background color shows through */
 @utility mask-stars {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='black'%3E%3Crect x='18' y='18' width='28' height='28'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 0l12 12M64 0L52 12M0 64l12-12M64 64L52 52'/%3E%3C/g%3E%3C/svg%3E");
   mask-size: 64px;
-}
-
-/* Chat assistant lights: deep green gradients, a soft gold glow, a rotating gold ring and a passing shine */
-@utility chat-night {
-  background:
-    radial-gradient(circle at 12% -30%, color-mix(in srgb, var(--color-wheat-400) 45%, transparent), transparent 55%),
-    linear-gradient(135deg, var(--color-forest-700), var(--color-forest-900));
-}
-@utility chat-day {
-  background: radial-gradient(130% 55% at 50% 0%, var(--color-wheat-50), var(--color-page) 70%);
-}
-@utility chat-leaf {
-  background: linear-gradient(135deg, var(--color-forest-500), var(--color-forest-700));
-}
-@utility light-ring {
-  background: conic-gradient(from 0deg, transparent 0 58%, var(--color-wheat-400) 76%, var(--color-wheat-100) 84%, transparent 94%);
-}
-@utility shine-light {
-  background: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--color-white) 55%, transparent) 50%, transparent 70%);
-}
-@utility glow-gold {
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-wheat-400) 60%, transparent),
-    0 12px 32px -12px color-mix(in srgb, var(--color-wheat-600) 75%, transparent);
-}
-@utility glow-umber {
-  box-shadow:
-    0 0 0 1px var(--color-umber-100),
-    0 12px 32px -12px color-mix(in srgb, var(--color-umber-500) 60%, transparent);
 }
 
 html,
