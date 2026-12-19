@@ -2,13 +2,14 @@
 
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, CalendarDays, MessageCircleQuestion, RotateCcw, SendHorizontal, Sparkles, X } from 'lucide-react'
+import { ArrowLeft, CalendarDays, MessageCircleQuestion, RotateCcw, SendHorizontal, X } from 'lucide-react'
 import { MENU, QUICK, adminText, answerFor, citizenOpenText, officerText, questionOf, replyFor, say, trackText } from '../constants/botReplies'
 import { getAdminSummary, getCitizenOpen, getOfficerSummary, trackComplaint } from '../services/botApi'
 import { formatDate } from '../utils/formatDate'
 import { StatusBadge } from './Badges'
 import { PATTERN } from './styles'
 import logoMark from '../assets/images/logo-mark.png'
+import logoMarkLight from '../assets/images/logo-mark-light.png'
 
 // What the assistant offers each role, after the greeting; public = not logged in
 const INTRO = {
@@ -73,16 +74,11 @@ const hintSeen = () => {
 }
 
 const CHIP =
-  'rounded-full border border-wheat-400 bg-white px-3 py-1.5 text-label text-forest-700 transition hover:-translate-y-px hover:border-wheat-600 hover:glow-gold active:scale-95 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none'
+  'rounded-full border border-wheat-400 bg-white px-3 py-1.5 text-label text-forest-700 transition-colors hover:border-forest-500 hover:bg-forest-50 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none'
 const MOTION = 'animate-msg-in motion-reduce:animate-none'
 const BUBBLE = 'rounded-card rounded-ss-check bg-white px-3.5 py-2.5 text-body whitespace-pre-line text-ink shadow-auth ring-1 ring-line'
 
-// A light that passes over special content now and then
-function Shine() {
-  return <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-shine shine-light opacity-60 motion-reduce:hidden" />
-}
-
-// The municipality mark in a gold-ringed circle; hidden keeps the space under a run of bot messages
+// The municipality mark in a circle; hidden keeps the space under a run of bot messages
 function Avatar({ hidden = false }) {
   return (
     <span className={`flex size-8 shrink-0 items-center justify-center rounded-full bg-white ring-2 ring-wheat-200 ${hidden ? 'invisible' : ''}`}>
@@ -97,7 +93,7 @@ function TypingDots() {
       <Avatar />
       <div className={`flex gap-1 px-4 py-3.5 ${BUBBLE}`}>
         {[0, 160, 320].map((delay) => (
-          <span key={delay} style={{ animationDelay: `${delay}ms` }} className="size-2 animate-typing rounded-full chat-leaf motion-reduce:animate-none" />
+          <span key={delay} style={{ animationDelay: `${delay}ms` }} className="size-2 animate-typing rounded-full bg-forest-500 motion-reduce:animate-none" />
         ))}
       </div>
     </div>
@@ -107,8 +103,7 @@ function TypingDots() {
 // A tracked complaint as a card with its status color
 function ComplaintCard({ card }) {
   return (
-    <div className="relative flex flex-col gap-1.5 overflow-hidden rounded-card bg-white p-3.5 glow-gold">
-      <Shine />
+    <div className="flex flex-col gap-1.5 rounded-card bg-white p-3.5 shadow-auth ring-1 ring-wheat-200">
       <div className="flex items-center justify-between gap-2">
         <span className="text-caption font-medium text-wheat-800">{card.id}</span>
         <StatusBadge status={card.status} />
@@ -122,11 +117,10 @@ function ComplaintCard({ card }) {
   )
 }
 
-// Numbers in gold-lit tiles; a late count turns umber
+// Numbers in tiles; a late count turns umber
 function StatTiles({ stats }) {
   return (
-    <div className="relative grid grid-cols-2 gap-2 overflow-hidden rounded-card bg-white p-2 glow-gold">
-      <Shine />
+    <div className="grid grid-cols-2 gap-2 rounded-card bg-white p-2 shadow-auth ring-1 ring-wheat-200">
       {stats.map(({ label, value, alert }) => (
         <div key={label} className={`flex flex-col items-center rounded-btn py-2 ${alert ? 'bg-umber-50 text-umber-500' : 'bg-forest-50 text-forest-700'}`}>
           <b className="text-h2">{value}</b>
@@ -166,7 +160,7 @@ function Message({ message, role, busy, grouped, onChoose, onLink }) {
   if (message.from === 'user') {
     return (
       <div className={`flex flex-col items-end gap-1 ${MOTION}`}>
-        <p className="max-w-[80%] rounded-card rounded-se-check chat-leaf px-3.5 py-2.5 text-body whitespace-pre-line text-white shadow-float">{message.text}</p>
+        <p className="max-w-[80%] rounded-card rounded-se-check bg-forest-700 px-3.5 py-2.5 text-body whitespace-pre-line text-white">{message.text}</p>
         {time && <span className="text-caption text-placeholder">{time}</span>}
       </div>
     )
@@ -179,16 +173,13 @@ function Message({ message, role, busy, grouped, onChoose, onLink }) {
     <div className={`flex items-start gap-2 ${MOTION}`}>
       <Avatar hidden={grouped} />
       <div className={`flex min-w-0 flex-col gap-2 ${wide ? 'flex-1' : 'max-w-[85%]'}`}>
-        <div className={alert ? 'relative overflow-hidden rounded-card rounded-ss-check border-s-4 border-umber-500 bg-umber-50 px-3.5 py-2.5 text-body whitespace-pre-line text-umber-700 glow-umber' : BUBBLE}>
+        <div className={alert ? 'rounded-card rounded-ss-check border-s-4 border-umber-500 bg-umber-50 px-3.5 py-2.5 text-body whitespace-pre-line text-umber-700 ring-1 ring-umber-100' : BUBBLE}>
           {message.text}
           {message.menu && (
             <div className="mt-3 flex flex-col gap-3">
               {MENU[role].map(({ title, intents }) => (
                 <div key={title} className="flex flex-col gap-1.5">
-                  <b className="flex items-center gap-1 text-label text-wheat-800">
-                    <Sparkles size={12} className="text-wheat-400" />
-                    {title}
-                  </b>
+                  <b className="text-label text-wheat-800">{title}</b>
                   <div className="flex flex-wrap gap-1.5">
                     {intents.map((intent) => (
                       <button key={intent} type="button" disabled={busy} onClick={() => onChoose({ intent, label: questionOf(intent, role) })} className={CHIP}>
@@ -208,7 +199,7 @@ function Message({ message, role, busy, grouped, onChoose, onLink }) {
           <Link
             to={message.link.to}
             onClick={onLink}
-            className="flex w-fit items-center gap-1.5 rounded-full chat-leaf px-3.5 py-1.5 text-label font-medium text-white shadow-float transition hover:-translate-y-px hover:glow-gold motion-reduce:transition-none"
+            className="flex w-fit items-center gap-1.5 rounded-full bg-forest-700 px-3.5 py-1.5 text-label font-medium text-white transition-colors hover:bg-forest-900 motion-reduce:transition-none"
           >
             {message.link.label}
             <ArrowLeft size={14} />
@@ -354,31 +345,21 @@ export default function ChatBot({ user = null }) {
       {open && (
         <section
           aria-label="مساعد صوت المواطن الذكي"
-          className={`flex h-[36rem] max-h-[calc(100dvh-11rem)] w-[24rem] max-w-[calc(100vw-2rem)] origin-bottom-left flex-col overflow-hidden rounded-modal chat-day shadow-modal glow-gold motion-reduce:animate-none md:max-h-[calc(100dvh-7rem)] ${
+          className={`flex h-[36rem] max-h-[calc(100dvh-11rem)] w-[24rem] max-w-[calc(100vw-2rem)] origin-bottom-left flex-col overflow-hidden rounded-modal bg-page shadow-modal ring-1 ring-line motion-reduce:animate-none md:max-h-[calc(100dvh-7rem)] ${
             closing ? 'animate-chat-out' : 'animate-chat-in'
           }`}
         >
-          <header className="relative overflow-hidden chat-night px-4 pt-4 pb-3.5 text-white">
+          <header className="relative overflow-hidden border-b-2 border-wheat-400 bg-forest-700 px-4 pt-4 pb-3.5 text-white">
             <span className={PATTERN} aria-hidden="true" />
-            <Shine />
             <div className="relative flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span className="relative flex size-12 items-center justify-center">
-                  <span aria-hidden="true" className="absolute inset-0 animate-glow-spin rounded-full light-ring motion-reduce:animate-none" />
-                  <span className="relative flex size-11 items-center justify-center rounded-full bg-white">
-                    <img src={logoMark} alt="" className="size-8" />
-                  </span>
+                <span className="flex size-11 items-center justify-center rounded-full bg-white ring-2 ring-wheat-400">
+                  <img src={logoMark} alt="" className="size-8" />
                 </span>
                 <div>
-                  <b className="flex items-center gap-1.5 text-h4">
-                    مساعد صوت المواطن الذكي
-                    <Sparkles size={14} className="animate-twinkle text-wheat-400 motion-reduce:animate-none" />
-                  </b>
+                  <b className="block text-h4">مساعد صوت المواطن الذكي</b>
                   <span className="flex items-center gap-1.5 text-caption text-hero-text">
-                    <span className="relative flex size-2">
-                      <span className="absolute inset-0 animate-halo rounded-full bg-wheat-400 motion-reduce:hidden" />
-                      <span className="relative size-2 rounded-full bg-wheat-400" />
-                    </span>
+                    <span className="size-2 rounded-full bg-wheat-400" />
                     متصل الآن · يرد فورًا
                   </span>
                 </div>
@@ -399,7 +380,6 @@ export default function ChatBot({ user = null }) {
                 </button>
               </div>
             </div>
-            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-linear-to-l from-transparent via-wheat-400 to-transparent" />
           </header>
 
           <div ref={listRef} aria-live="polite" className="flex flex-1 flex-col gap-3 overflow-y-auto px-3 py-4">
@@ -417,7 +397,7 @@ export default function ChatBot({ user = null }) {
             {busy && <TypingDots />}
           </div>
 
-          <form onSubmit={send} className="flex flex-col gap-1.5 border-t border-line bg-white/90 px-3 pt-2.5 pb-2 backdrop-blur">
+          <form onSubmit={send} className="flex flex-col gap-1.5 border-t border-line bg-white px-3 pt-2.5 pb-2">
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -435,13 +415,13 @@ export default function ChatBot({ user = null }) {
                 onChange={(event) => setText(event.target.value)}
                 aria-label="رسالتك"
                 placeholder="اكتب سؤالك أو رقم شكواك…"
-                className="min-w-0 flex-1 rounded-full border border-field bg-page px-4 py-2.5 text-body outline-none transition placeholder:text-placeholder focus:border-wheat-400 focus:bg-white focus:glow-gold motion-reduce:transition-none"
+                className="min-w-0 flex-1 rounded-full border border-field bg-page px-4 py-2.5 text-body outline-none transition placeholder:text-placeholder focus:border-forest-500 focus:bg-white motion-reduce:transition-none"
               />
               <button
                 type="submit"
                 disabled={busy || !text.trim()}
                 aria-label="إرسال"
-                className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full chat-night text-white shadow-float transition hover:glow-gold active:scale-95 disabled:bg-none disabled:bg-disabled disabled:text-disabled-text disabled:shadow-none motion-reduce:transition-none"
+                className="flex size-10 shrink-0 items-center justify-center rounded-full bg-forest-700 text-white transition-colors hover:bg-forest-900 disabled:bg-disabled disabled:text-disabled-text motion-reduce:transition-none"
               >
                 <SendHorizontal size={18} className="-scale-x-100" />
               </button>
@@ -453,16 +433,12 @@ export default function ChatBot({ user = null }) {
 
       <div className="flex flex-col items-end gap-2">
         {hint && !open && (
-          <div className={`relative flex max-w-[16rem] items-start gap-1 overflow-hidden rounded-card rounded-ee-check bg-white py-2.5 ps-3.5 pe-1 glow-gold ${MOTION}`}>
-            <Shine />
-            <button type="button" onClick={toggle} className="relative text-start text-label text-ink-2">
-              <b className="flex items-center gap-1 text-body text-forest-700">
-                أهلًا 👋 أنا مساعدك الذكي
-                <Sparkles size={13} className="animate-twinkle text-wheat-400 motion-reduce:animate-none" />
-              </b>
+          <div className={`flex max-w-[16rem] items-start gap-1 rounded-card rounded-ee-check bg-white py-2.5 ps-3.5 pe-1 shadow-float ring-1 ring-line ${MOTION}`}>
+            <button type="button" onClick={toggle} className="text-start text-label text-ink-2">
+              <b className="block text-body text-forest-700">أهلًا 👋 أنا مساعدك الذكي</b>
               {HINT[role]}
             </button>
-            <button type="button" onClick={hideHint} aria-label="إخفاء الترحيب" className="relative rounded-btn-sm p-1 text-placeholder transition-colors hover:text-ink motion-reduce:transition-none">
+            <button type="button" onClick={hideHint} aria-label="إخفاء الترحيب" className="rounded-btn-sm p-1 text-placeholder transition-colors hover:text-ink motion-reduce:transition-none">
               <X size={14} />
             </button>
           </div>
@@ -475,7 +451,7 @@ export default function ChatBot({ user = null }) {
             onClick={toggle}
             aria-label="إغلاق المساعد"
             aria-expanded="true"
-            className="flex size-13 animate-fade items-center justify-center rounded-full chat-night text-white shadow-float outline-none transition hover:scale-105 hover:glow-gold focus-visible:shadow-focus active:scale-95 motion-reduce:animate-none motion-reduce:transition-none"
+            className="flex size-14 animate-fade items-center justify-center rounded-full bg-forest-700 text-white shadow-float outline-none transition-colors hover:bg-forest-900 focus-visible:shadow-focus motion-reduce:animate-none motion-reduce:transition-none"
           >
             <X size={24} />
           </button>
@@ -486,20 +462,9 @@ export default function ChatBot({ user = null }) {
             onClick={toggle}
             aria-label="فتح مساعد صوت المواطن الذكي"
             aria-expanded="false"
-            className="relative flex animate-fade items-center gap-2.5 overflow-hidden rounded-full chat-night py-2 ps-2 pe-5 text-white shadow-float glow-gold outline-none transition hover:-translate-y-0.5 focus-visible:shadow-focus active:scale-95 motion-reduce:animate-none motion-reduce:transition-none"
+            className="flex size-14 animate-fade items-center justify-center rounded-full bg-forest-700 shadow-float outline-none transition-colors hover:bg-forest-900 focus-visible:shadow-focus motion-reduce:animate-none motion-reduce:transition-none"
           >
-            <Shine />
-            <span className="relative flex size-11 shrink-0 items-center justify-center">
-              <span aria-hidden="true" className="absolute inset-0 animate-glow-spin rounded-full light-ring motion-reduce:animate-none" />
-              <span className="relative flex size-10 items-center justify-center rounded-full bg-white">
-                <img src={logoMark} alt="" className="size-7" />
-              </span>
-            </span>
-            <span className="relative flex flex-col text-start leading-tight">
-              <b className="text-body">اسألني</b>
-              <span className="text-caption text-hero-text">مساعدك الذكي</span>
-            </span>
-            <Sparkles size={16} className="relative animate-twinkle text-wheat-400 motion-reduce:animate-none" />
+            <img src={logoMarkLight} alt="" className="size-9" />
           </button>
         )}
       </div>
